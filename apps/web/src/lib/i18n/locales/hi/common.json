@@ -1,0 +1,117 @@
+{
+  "app": {
+    "name": "वायुनेत्र",
+    "tagline": "हवा पर नज़र"
+  },
+  "nav": {
+    "my_air": "मेरी हवा",
+    "alerts": "अलर्ट",
+    "report": "रिपोर्ट और पूछें",
+    "landing": "होम"
+  },
+  "landing": {
+    "headline": "अपनी हवा को जानें। कारण जानें। समाधान जानें।",
+    "subhead": "हैदराबाद के लिए लाइव प्रदूषण निगरानी, मूल-कारण जांच और समाधान।",
+    "cta_open_map": "शहर का नक्शा खोलें",
+    "cta_open_app": "वायुनेत्र खोलें",
+    "sections": {
+      "what_title": "हवा कैसी है",
+      "where_title": "हॉटस्पॉट कहां हैं",
+      "why_title": "ऐसा क्यों हो रहा है",
+      "next_title": "आगे क्या होगा",
+      "do_title": "हमें क्या करना चाहिए"
+    },
+    "portals": {
+      "citizen": "नागरिक",
+      "citizen_desc": "मेरी हवा, अलर्ट और रिपोर्ट",
+      "authority": "प्राधिकरण",
+      "authority_desc": "जांच और समाधान कमांड सेंटर"
+    },
+    "footer": {
+      "sources": "डेटा स्रोत",
+      "simulated_note": "सिम्युलेटेड और रिप्ले किया गया डेटा हमेशा लेबल किया जाता है।"
+    }
+  },
+  "onboarding": {
+    "location_title": "आप कहाँ हैं?",
+    "location_choose_ward": "अपना वार्ड चुनें",
+    "language_title": "अपनी भाषा चुनें",
+    "alerts_title": "वायु गुणवत्ता अलर्ट पाएं?",
+    "alerts_desc": "आपके आस-पास हवा बदलने पर हम आपको सूचित करेंगे।",
+    "alerts_yes": "हां, मुझे सूचित करें",
+    "alerts_no": "अभी नहीं",
+    "continue": "जारी रखें"
+  },
+  "my_air": {
+    "title": "मेरी हवा",
+    "dominant_pollutant": "प्रमुख प्रदूषक",
+    "forecast_24h": "अगले 24 घंटे",
+    "best_time_outside": "बाहर रहने का सबसे अच्छा समय",
+    "precautions_title": "सावधानियां",
+    "precautions_link": "आधिकारिक सलाह",
+    "cigarette_equivalent": "आज लगभग {{count}} सिगरेट पीने के बराबर (अनुमानित)",
+    "turn_on_alerts": "अलर्ट चालू करें",
+    "hotspots_nearby": "आस-पास के हॉटस्पॉट"
+  },
+  "alerts": {
+    "title": "अलर्ट और मार्ग",
+    "school_commute_title": "स्कूल-यात्रा अलर्ट",
+    "school_commute_setup": "एक सहेजी हुई जगह और समय सेट करें",
+    "festival_title": "त्योहार अलर्ट",
+    "share_whatsapp": "व्हाट्सएप पर शेयर करें"
+  },
+  "report": {
+    "title": "रिपोर्ट और पूछें",
+    "kind_burning": "जलना",
+    "kind_dust": "धूल",
+    "kind_smoke": "धुआं",
+    "kind_other": "अन्य",
+    "consent": "मैं सहमति देता हूं कि यह रिपोर्ट जांच में उपयोग की जाए।",
+    "submit": "रिपोर्ट सबमिट करें",
+    "status_received": "प्राप्त",
+    "status_checked": "जांचा गया",
+    "status_linked": "घटना से जोड़ा गया",
+    "ask_placeholder": "अपनी वायु गुणवत्ता के बारे में पूछें…",
+    "ask_voice": "आवाज़ से पूछें"
+  },
+  "ward_card": {
+    "title": "वार्ड रिपोर्ट कार्ड",
+    "weekly_grade": "इस सप्ताह का ग्रेड",
+    "top_source": "सबसे संभावित स्रोत"
+  },
+  "authority_placeholder": {
+    "title": "प्राधिकरण ऐप से आने वाला",
+    "body": "प्राधिकरण डैशबोर्ड अपने ऐप में है और एकीकरण के बाद यहां लिंक किया जाएगा।"
+  },
+  "states": {
+    "loading": "लोड हो रहा है…",
+    "empty_title": "अभी यहां कुछ नहीं है",
+    "error_title": "कुछ गलत हो गया",
+    "retry": "फिर कोशिश करें",
+    "stale_banner": "हमारे पास आखिरी डेटा दिखा रहे हैं"
+  },
+  "naqi_band": {
+    "good": "अच्छा",
+    "satisfactory": "संतोषजनक",
+    "moderate": "मध्यम",
+    "poor": "खराब",
+    "very_poor": "बहुत खराब",
+    "severe": "गंभीर"
+  },
+  "origin": {
+    "observed": "प्रेक्षित",
+    "modelled": "मॉडलित",
+    "forecast": "पूर्वानुमान",
+    "interpolated": "अंतर्वेशित",
+    "simulated": "सिम्युलेटेड",
+    "replay": "रिप्ले"
+  },
+  "common": {
+    "back": "पीछे",
+    "close": "बंद करें",
+    "language_en": "अंग्रेज़ी",
+    "language_hi": "हिन्दी",
+    "language_te": "तेलुगु",
+    "mock_data_badge": "मॉक डेटा"
+  }
+}

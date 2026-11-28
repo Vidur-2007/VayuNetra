@@ -1,0 +1,10 @@
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_API_MODE?: 'mock' | 'hybrid' | 'live';
+  readonly VITE_DATA_API?: string;
+  readonly VITE_INTEL_API?: string;
+}
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}
