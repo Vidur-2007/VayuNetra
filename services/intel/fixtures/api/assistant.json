@@ -1,0 +1,44 @@
+{
+ "en": {
+  "answer": "Air in Kukatpally got worse tonight mainly because of Diwali firecracker smoke trapped by calm wind. The leading hypothesis is festival smoke (45–65 %), with traffic as an alternative (15–30 %) [inv_diwali_kkp]. NAQI is 359, very poor [naqi_now].",
+  "citations": [
+   "naqi_now",
+   "inv_diwali_kkp",
+   "ev_1",
+   "ev_3"
+  ],
+  "tools_used": [
+   "get_naqi",
+   "incident_hypotheses",
+   "get_wind"
+  ]
+ },
+ "hi": {
+  "answer": "कुकटपल्ली में आज रात हवा मुख्य रूप से दिवाली के पटाखों के धुएँ से खराब हुई, जो शांत हवा में फँस गया। प्रमुख अनुमान त्योहार का धुआँ (45–65 %) है, यातायात दूसरा संभावित स्रोत (15–30 %) [inv_diwali_kkp]। NAQI 359 है, बहुत खराब [naqi_now]।",
+  "citations": [
+   "naqi_now",
+   "inv_diwali_kkp",
+   "ev_1",
+   "ev_3"
+  ],
+  "tools_used": [
+   "get_naqi",
+   "incident_hypotheses",
+   "get_wind"
+  ]
+ },
+ "te": {
+  "answer": "ఈ రాత్రి కూకట్‌పల్లిలో గాలి ప్రధానంగా దీపావళి టపాసుల పొగ వల్ల, ప్రశాంతమైన గాలిలో చిక్కుకుపోవడంతో క్షీణించింది. ప్రధాన పరికల్పన పండుగ పొగ (45–65 %), ట్రాఫిక్ మరొక సంభావ్య మూలం (15–30 %) [inv_diwali_kkp]. NAQI 359, చాలా పేలవం [naqi_now].",
+  "citations": [
+   "naqi_now",
+   "inv_diwali_kkp",
+   "ev_1",
+   "ev_3"
+  ],
+  "tools_used": [
+   "get_naqi",
+   "incident_hypotheses",
+   "get_wind"
+  ]
+ }
+}

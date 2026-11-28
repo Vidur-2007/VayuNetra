@@ -1,0 +1,323 @@
+"""Part B Intelligence API (master §8.2): `router = APIRouter(prefix='/api')`.
+
+B-P0: every endpoint answers from fixtures through the in-memory stub store (store.py); responses are validated
+against the §7 models on the way out, so fixture drift fails loudly. Later tasks swap the store calls for the
+LangGraph run, engines and Postgres without changing these signatures.
+"""
+from __future__ import annotations
+
+import asyncio
+import uuid
+from typing import Any, AsyncIterator
+
+from fastapi import APIRouter, File, Form, Header, Query, Request, Response, UploadFile
+from fastapi.responses import JSONResponse, StreamingResponse
+from pydantic import BaseModel
+
+from . import schemas as S
+from .ai import gateway
+from .ai.fallbacks import Translation
+from .config import get_settings
+from .errors import err, not_found
+from .intake import on_pollution_event
+from .sse import HEARTBEAT, SSE_HEADERS, format_event, intel_bus
+from .store import OPEN_STATUSES, now_iso, store
+
+router = APIRouter(prefix="/api", tags=["intel"])
+AUTHORITY_HEADER = "X-VayuNetra-Role"
+
+
+def out(model: type[BaseModel] | None, data: Any, status: int = 200) -> JSONResponse:
+    """Validate against the contract model, then serialise with unset optionals omitted."""
+    if model is not None:
+        data = [model.model_validate(d) for d in data] if isinstance(data, list) else model.model_validate(data)
+    return JSONResponse(S.dump(data), status_code=status)
+
+
+def _incident(inc_id: str) -> dict:
+    inc = store.incident(inc_id)
+    if inc is None:
+        raise not_found("incident", inc_id)
+    return inc
+
+
+def _sse(gen: AsyncIterator[str]) -> StreamingResponse:
+    return StreamingResponse(gen, media_type="text/event-stream", headers=SSE_HEADERS)
+
+
+# ---------- incidents
+@router.get("/incidents")
+def list_incidents(status: S.IncidentStatus | None = None):
+    return out(S.Incident, store.list_incidents(status))
+
+
+@router.get("/incidents/{incident_id}")
+def get_incident(incident_id: str):
+    inc = _incident(incident_id)
+    data = dict(inc)
+    inv = store.investigation(inc["investigation_id"]) if inc.get("investigation_id") else None
+    if inv:
+        data["investigation"] = inv
+    return out(S.IncidentDetail, data)
+
+
+@router.post("/incidents/{incident_id}/investigate")
+def investigate(incident_id: str):
+    inc = _incident(incident_id)
+    inv = store.investigation(inc["investigation_id"]) if inc.get("investigation_id") else None
+    if inv and inv["status"] in ("running", "awaiting_approval"):
+        return {"investigation_id": inv["id"]}
+    return {"investigation_id": store.start_run(inc)}
+
+
+@router.post("/incidents/{incident_id}/approve")
+def approve(incident_id: str, body: S.ApproveRequest):
+    inc = _incident(incident_id)
+    inv = store.investigation(inc.get("investigation_id") or "")
+    if inv is None or inv["status"] != "awaiting_approval":
+        raise err(409, "not_awaiting_approval", "This investigation is not waiting for approval",
+                  {"status": inv["status"] if inv else None})
+    if body.portfolio_id not in {p["id"] for p in inv.get("portfolios") or []}:
+        raise not_found("portfolio", body.portfolio_id)
+    return out(S.Investigation, store.approve(inc, body.portfolio_id, body.note))
+
+
+@router.post("/incidents/{incident_id}/dismiss")
+def dismiss(incident_id: str, body: S.DismissRequest):
+    inc = _incident(incident_id)
+    if inc["status"] == "closed":
+        raise err(409, "already_closed", "A closed incident cannot be dismissed")
+    return out(S.Incident, store.set_status(inc, "dismissed", f"Dismissed: {body.reason}"))
+
+
+@router.post("/incidents/{incident_id}/assign")
+def assign(incident_id: str, body: S.AssignRequest):
+    inc = _incident(incident_id)
+    if inc["status"] not in OPEN_STATUSES:
+        raise err(409, "incident_not_open", f"Incident is {inc['status']}")
+    pf = next((p for p in store.portfolios_for(inc) if p["id"] == body.portfolio_id), None)
+    if pf is None:
+        raise not_found("portfolio", body.portfolio_id)
+    return out(S.Assignment, store.assign(inc, pf))
+
+
+@router.post("/incidents/{incident_id}/close")
+def close(incident_id: str):
+    inc = _incident(incident_id)
+    if inc["status"] == "dismissed":
+        raise err(409, "already_dismissed", "A dismissed incident cannot be closed")
+    return out(S.Incident, store.set_status(inc, "closed"))
+
+
+# ---------- investigations
+@router.get("/investigations/{investigation_id}")
+def get_investigation(investigation_id: str):
+    inv = store.investigation(investigation_id)
+    if inv is None:
+        raise not_found("investigation", investigation_id)
+    return out(S.Investigation, inv)
+
+
+@router.get("/investigations/{investigation_id}/stream")
+async def stream_investigation(investigation_id: str, request: Request, after: int = Query(0, ge=0),
+                               follow: bool = True, last_event_id: str | None = Header(None)):
+    """SSE of AgentStep (unnamed `data:` messages, `id: <seq>`); heartbeat comment every 15 s.
+    Resumes after `Last-Event-ID` or `?after=`. `follow=false` closes once the run is no longer running."""
+    if store.investigation(investigation_id) is None:
+        raise not_found("investigation", investigation_id)
+    start = int(last_event_id) if (last_event_id or "").isdigit() else after
+    hb = get_settings().sse_heartbeat_s
+    loop = asyncio.get_running_loop()
+
+    async def gen():
+        sent, last_beat = start, loop.time()
+        yield HEARTBEAT
+        while True:
+            if await request.is_disconnected():
+                break
+            inv = store.investigation(investigation_id)
+            new = [s for s in inv["steps"] if s["seq"] > sent]
+            for s in new:
+                yield format_event(S.dump(S.AgentStep.model_validate(s)), id=s["seq"])
+                sent = s["seq"]
+            if not follow and inv["status"] != "running" and not new:
+                break
+            if loop.time() - last_beat >= hb:
+                yield HEARTBEAT
+                last_beat = loop.time()
+            await asyncio.sleep(0.1)
+
+    return _sse(gen())
+
+
+# ---------- mitigation
+@router.get("/mitigation/actions")
+def actions():
+    return out(S.Action, store.actions)
+
+
+@router.post("/mitigation/simulate")
+def simulate(body: S.SimulateRequest):
+    _incident(body.incident_id)
+    return out(S.ScenarioResult, store.scenario)       # B8 computes from body.reductions
+
+
+@router.post("/mitigation/optimise")
+def optimise(body: S.OptimiseRequest):
+    inc = _incident(body.incident_id)
+    acts = {a["id"]: a for a in store.actions}
+    feasible = [p for p in store.portfolios_for(inc)
+                if p["total_cost_inr"] <= body.budget_inr
+                and all(acts.get(a, {}).get("lead_time_h", 0) <= body.max_lead_time_h for a in p["actions"])]
+    if not feasible:
+        raise err(422, "infeasible", "No action portfolio fits this budget and lead time",
+                  {"budget_inr": body.budget_inr, "max_lead_time_h": body.max_lead_time_h})
+    best = dict(max(feasible, key=lambda p: p["total_cost_inr"]))   # B9 replaces with the PuLP optimiser
+    best.update(budget_inr=body.budget_inr, objective=body.objective)
+    return out(S.Portfolio, best)
+
+
+# ---------- verification
+@router.get("/verification/{incident_id}")
+def verification(incident_id: str):
+    _incident(incident_id)
+    v = store.verifications.get(incident_id)
+    if v is None:
+        raise err(404, "no_verification", "No verification yet: actions need post-action data first")
+    return out(S.Verification, v)
+
+
+# ---------- alerts + push
+@router.get("/alerts")
+def list_alerts(ward_id: str | None = None, audience: str | None = Query(None, pattern="^(citizen|authority)$")):
+    rows = [a for a in store.alerts if (ward_id is None or a["ward_id"] == ward_id)
+            and (audience is None or a["audience"] == audience)]
+    return out(S.Alert, sorted(rows, key=lambda a: a["created_at"], reverse=True))
+
+
+@router.post("/alerts", status_code=201)
+def create_alert(body: S.AlertCreateRequest, role: str | None = Header(None, alias=AUTHORITY_HEADER)):
+    if (role or "").lower() != "authority":
+        raise err(403, "forbidden", f"Creating alerts needs the authority role ({AUTHORITY_HEADER}: authority)")
+    tr, meta = gateway.generate("translate_alert", {"text": body.message_en, "glossary": {}}, Translation)
+    alert = {"id": f"al_{uuid.uuid4().hex[:10]}", "audience": "citizen", "ward_id": body.ward_id, "kind": body.kind,
+             "severity": body.severity, "message": {"en": body.message_en, "hi": tr["hi"], "te": tr["te"]},
+             "created_at": now_iso()}
+    store.alerts.append(alert)
+    intel_bus.publish("alert_created", alert)
+    return out(S.Alert, alert, status=201)
+
+
+@router.post("/push/subscribe", status_code=204)
+def push_subscribe(body: S.PushSubscription):
+    if not any(s.get("endpoint") == body.endpoint for s in store.push_subscriptions):
+        store.push_subscriptions.append(body.model_dump())
+    return Response(status_code=204)
+
+
+# ---------- citizen reports
+MAX_PHOTO_BYTES = 8 * 1024 * 1024
+
+
+@router.post("/reports", status_code=201)
+async def create_report(kind: str = Form(...), lat: float = Form(..., ge=-90, le=90),
+                        lng: float = Form(..., ge=-180, le=180), lang: S.Lang = Form("en"),
+                        consent: bool = Form(False), text: str | None = Form(None),
+                        photo: UploadFile | None = File(None)):
+    if not consent:
+        raise err(422, "consent_required", "Consent is required to submit a report")
+    if kind not in ("burning", "dust", "smoke", "other"):
+        raise err(422, "validation_error", "kind must be burning, dust, smoke or other")
+    if photo is not None:
+        data = await photo.read(MAX_PHOTO_BYTES + 1)
+        if len(data) > MAX_PHOTO_BYTES:
+            raise err(413, "photo_too_large", "Photo must be 8 MB or smaller")
+        # B17: EXIF strip, Supabase storage upload, Gemini vision label. Stub keeps no photo.
+    rep = {"id": f"rpt_{uuid.uuid4().hex[:10]}", "kind": kind, "lat": lat, "lng": lng, "lang": lang,
+           "created_at": now_iso(), "status": "received"}
+    if text:
+        rep["text"] = text[:1000]
+    inc = store.link_report(lat, lng)
+    if inc:
+        rep.update(status="linked", incident_id=inc["id"])
+    store.reports[rep["id"]] = rep
+    return out(S.CitizenReport, rep, status=201)
+
+
+@router.get("/reports")
+def list_reports(ids: str | None = None):
+    if ids:
+        wanted = [i for i in (x.strip() for x in ids.split(",")) if i]
+        rows = [store.reports[i] for i in wanted if i in store.reports]
+    else:
+        rows = sorted(store.reports.values(), key=lambda r: r["created_at"], reverse=True)
+    return out(S.CitizenReport, rows)
+
+
+# ---------- assistant, brief, metrics
+@router.post("/assistant/ask")
+async def ask(body: S.AskRequest):
+    """SSE: `data: {"delta": "..."}` … then `data: {"done": true, "citations": [...], "tools_used": [...]}`."""
+    ans = store.assistant.get(body.lang) or store.assistant["en"]
+
+    async def gen():
+        words = ans["answer"].split(" ")
+        for i in range(0, len(words), 4):
+            chunk = " ".join(words[i:i + 4]) + (" " if i + 4 < len(words) else "")
+            yield format_event({"delta": chunk})
+            await asyncio.sleep(0.03)
+        yield format_event({"done": True, "citations": ans["citations"], "tools_used": ans["tools_used"]})
+
+    return _sse(gen())
+
+
+@router.get("/brief/today")
+def brief_today():
+    return out(S.Report, store.brief)
+
+
+@router.get("/intel/metrics")
+def intel_metrics():
+    return out(S.ModelMetric, store.metrics)
+
+
+async def intel_events(q: asyncio.Queue, heartbeat_s: float, limit: int | None = None) -> AsyncIterator[str]:
+    yield HEARTBEAT
+    n = 0
+    while limit is None or n < limit:
+        try:
+            event, data = await asyncio.wait_for(q.get(), timeout=heartbeat_s)
+        except asyncio.TimeoutError:
+            yield HEARTBEAT
+            continue
+        model = S.Alert if event == "alert_created" else S.Incident
+        yield format_event(S.dump(model.model_validate(data)), event=event)
+        n += 1
+
+
+@router.get("/intel/stream")
+async def intel_stream():
+    """SSE named events: incident_opened, incident_updated (Incident), alert_created (Alert)."""
+    q = intel_bus.subscribe()
+
+    async def gen():
+        try:
+            async for chunk in intel_events(q, get_settings().sse_heartbeat_s):
+                yield chunk
+        finally:
+            intel_bus.unsubscribe(q)
+
+    return _sse(gen())
+
+
+# ---------- dev
+@router.post("/intel/dev/inject-event")
+def inject_event(body: S.PollutionEvent | None = None):
+    """Dev only (ENABLE_DEV_ROUTES): inject a PollutionEvent. No body = the Diwali fixture event, stamped now."""
+    if not get_settings().enable_dev_routes:
+        raise err(404, "not_found", "Dev routes are disabled")
+    if body is None:
+        ev = dict(store.pollution_event)
+        ev.update(id=f"evt_inj_{uuid.uuid4().hex[:8]}", detected_at=now_iso())
+        body = S.PollutionEvent.model_validate(ev)
+    return out(S.Incident, on_pollution_event(body).model_dump(mode="json"))

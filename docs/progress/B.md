@@ -1,0 +1,65 @@
+# Progress — Part B (AI Intelligence)
+
+Branch `feat/intel` · Folder `services/intel/` · Dev server `uvicorn vayunetra_intel.dev_app:app --port 8001`
+Status key (master §14): **Working** / **Partial** / **Mocked** / **Not built**, checked in the running app.
+
+Last updated: 2026-11-28 (end of B-P0)
+
+## B-P0 · Own scaffold
+
+| # | Task | R/S | Status | Notes |
+|---|---|---|---|---|
+| B0.1 | Package `vayunetra_intel`: config, db, schemas, `api.router`, `dev_app`, requirements, `.env.example` | R | Working | `schemas.py` = master §7 with `extra='forbid'`; unset optionals omitted from JSON |
+| B0.2 | `ports.py` with §9.2 signatures; `stub` / `http` / `inproc` adapters; `PORTS_MODE` | R | Working | stub = own fixtures; http tested against a mocked A; inproc raises a clear error until integration |
+| B0.3 | `supabase/migrations/1001_intel.sql` | R | Partial | Parses with the Postgres grammar (pglast); **not yet applied** to the team Supabase project (no credentials on this clone yet) |
+| B0.4 | LLM gateway (Gemini + Groq), prompt files, cache, call log, `DEMO_MODE`, PII masking | R | Working | Tested with providers mocked at `httpx.post`; no live key used yet |
+| B0.5 | Every §8.2 endpoint stubbed from fixtures; `tests/test_contract.py` | R | Working | 27/27 endpoint smoke checks on the live dev server; 88 pytest tests green |
+
+## B-P1 · Investigation loop
+
+| # | Task | R/S | Status | Notes |
+|---|---|---|---|---|
+| B1 | Tools `tools/*.py` via ports | R | Not built | |
+| B2 | Evidence fusion `engines/evidence.py` | R | Not built | |
+| B3 | Attribution `engines/attribution.py` (XGBoost on synthetic events) | R | Not built | |
+| B4 | LangGraph graph `agents/graph.py` | R | Not built | Stub store replays a fixture run over SSE meanwhile |
+| B5 | Event intake `on_pollution_event` (dedupe, start run; stub + http subscriber) | R | Not built | Stub version exists (dedupe same ward + pollutant ≤ 3 h, inject-event); A-stream subscriber not built |
+| B6 | Incident + investigation APIs, SSE with heartbeat, `/api/intel/stream` | R | Not built | Endpoints answer from the stub store |
+| B7 | Action catalogue `data/actions/actions.json` (14 actions) | R | Not built | 6 fixture actions only |
+| B8 | Scenario engine `engines/mitigation.py`, `/api/mitigation/simulate` | R | Not built | Returns the fixture scenario |
+
+## B-P2 · Decisions
+
+| # | Task | R/S | Status | Notes |
+|---|---|---|---|---|
+| B9 | Optimiser `engines/optimiser.py` (PuLP) + greedy comparison | R | Not built | Picks the largest feasible fixture portfolio |
+| B10 | Verifier rules (≥ 2 evidence kinds, numbers in evidence, wording check, loop) | R | Not built | Deterministic wording/number check exists in `ai/fallbacks.check_wording` |
+| B11 | Approval → resume → assignments → reporter; en/hi/te alerts | R | Not built | Stub approve returns fixture report + alerts |
+| B12 | RAG over CPCB/WHO/CAQM/NCAP documents | R | Not built | |
+| B13 | Alerts + Web Push (VAPID) | R | Not built | `/api/push/subscribe` stores in memory; no push sent |
+| B14 | Verification engine (DiD + bootstrap CI) | R | Not built | Fixture verification for the Bhogi incident |
+| B15 | Daily brief `/api/brief/today` | R | Not built | Fixture brief |
+| B16 | Assistant `/api/assistant/ask` (SSE, tools, en/hi/te) | R | Not built | Streams a fixture answer per language |
+| B17 | Citizen reports (storage, EXIF strip, consent, vision, duplicates, link) | R | Not built | Stub enforces consent and links to an open incident ≤ 2 km; photo not stored |
+| B18 | Agent evaluation (20 scenarios) → `/api/intel/metrics` | R | Not built | Fixture metrics are zeros with `split: "fixture"` |
+| B19 | MCP server | S | Not built | |
+| B20 | Langfuse tracing | S | Not built | |
+
+## B-P3 · Completion
+
+| Item | Status |
+|---|---|
+| DEMO_MODE cache warmed (Diwali run twice) | Not built |
+| Run completes with both providers forced off | Not built (gateway-level fallbacks tested for every task) |
+| Completion checklist ticked | Not built |
+
+## How to run
+
+```bash
+# Python 3.11+. On laptop 1 the venv lives outside OneDrive: ~/.venvs/vayunetra-intel
+pip install -r services/intel/requirements.txt
+cd services/intel
+uvicorn vayunetra_intel.dev_app:app --port 8001     # PORTS_MODE=stub by default
+python -m pytest                                      # LLM providers are mocked
+python scripts/make_fixtures.py                       # regenerate fixtures (deterministic)
+```

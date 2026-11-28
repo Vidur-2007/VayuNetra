@@ -1,0 +1,18 @@
+{
+ "id": "evt_diwali_kkp_20251020",
+ "ward_id": "kukatpally",
+ "lat": 17.4849,
+ "lng": 78.4138,
+ "pollutant": "pm25",
+ "value": 224.0,
+ "baseline": 61.0,
+ "z": 6.8,
+ "detected_at": "2025-10-20T16:30:00Z",
+ "station_ids": [
+  "ls_kukatpally_01",
+  "ls_kukatpally_02",
+  "sanathnagar_tspcb"
+ ],
+ "severity": "severe",
+ "is_replay": true
+}

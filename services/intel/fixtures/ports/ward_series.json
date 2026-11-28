@@ -1,0 +1,4112 @@
+{
+ "_default": [
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 63.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-18T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-18T16:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 64.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-18T17:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-18T17:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 72.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-18T18:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-18T18:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 73.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-18T19:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-18T19:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 69.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-18T20:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-18T20:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 70.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-18T21:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-18T21:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 70.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-18T22:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-18T22:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 72.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-18T23:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-18T23:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 69.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T00:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T00:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 71.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T01:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T01:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 65.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T02:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T02:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 64.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T03:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T03:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 67.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T04:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T04:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 58.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T05:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T05:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 58.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T06:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 53.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T07:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T07:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 53.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T08:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T08:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 54.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T09:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T09:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 52.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T10:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T10:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 50.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T11:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T11:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 54.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T12:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T12:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 59.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T13:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T13:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 56.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T14:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T14:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 60.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T15:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T15:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 60.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T16:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 70.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T17:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T17:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 66.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T18:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T18:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 73.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T19:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T19:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 74.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T20:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T20:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 72.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T21:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T21:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 73.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T22:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T22:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 74.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-19T23:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-19T23:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 70.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T00:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T00:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 68.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T01:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T01:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 71.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T02:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T02:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 67.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T03:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T03:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 63.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T04:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T04:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 59.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T05:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T05:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 56.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T06:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 53.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T07:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T07:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 52.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T08:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T08:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 56.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T09:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T09:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 53.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T10:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T10:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 55.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T11:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T11:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 54.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T12:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T12:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 57.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T13:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T13:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 58.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T14:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T14:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 61.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T15:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T15:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 63.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T16:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 59.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T17:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T17:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 66.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T18:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T18:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 64.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T19:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T19:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 70.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T20:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T20:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 74.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T21:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T21:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 67.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T22:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T22:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 67.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T23:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-20T23:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 67.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T00:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T00:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 70.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T01:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T01:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 70.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T02:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T02:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 67.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T03:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T03:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 64.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T04:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T04:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 57.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T05:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T05:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 58.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T06:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 57.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T07:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T07:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 49.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T08:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T08:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 49.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T09:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T09:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 49.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T10:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T10:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 48.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T11:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T11:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 55.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T12:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T12:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 55.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T13:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T13:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 55.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T14:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T14:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:kukatpally",
+   "pollutant": "pm25",
+   "value": 60.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:diwali_2025",
+    "is_simulated": false,
+    "generated_at": "2025-10-21T15:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2025-10-21T15:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  }
+ ],
+ "malkajgiri": [
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 120.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T01:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T01:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 123.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T02:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T02:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 119.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T03:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T03:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 121.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T04:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T04:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 127.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T05:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T05:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 124.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T06:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 130.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T07:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T07:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 130.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T08:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T08:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 125.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T09:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T09:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 124.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T10:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T10:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 124.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T11:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T11:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 123.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T12:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T12:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 114.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T13:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T13:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 119.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T14:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T14:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 112.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T15:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T15:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 107.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T16:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 112.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T17:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T17:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 112.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T18:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T18:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 104.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T19:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T19:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 109.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T20:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T20:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 113.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T21:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T21:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 108.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T22:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T22:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 112.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T23:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T23:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 114.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T00:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T00:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 118.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T01:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T01:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 117.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T02:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T02:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 119.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T03:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T03:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 123.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T04:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T04:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 123.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T05:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T05:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 130.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T06:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 127.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T07:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T07:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 131.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T08:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T08:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 130.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T09:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T09:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 121.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T10:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T10:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 119.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T11:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T11:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 117.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T12:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T12:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 118.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T13:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T13:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 115.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T14:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T14:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 110.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T15:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T15:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 113.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T16:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 108.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T17:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T17:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 111.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T18:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T18:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 106.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T19:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T19:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 108.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T20:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T20:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 112.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T21:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T21:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 108.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T22:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T22:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 113.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T23:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T23:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 113.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T00:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T00:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 86.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T01:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T01:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 85.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T02:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T02:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 92.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T03:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T03:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 95.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T04:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T04:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 95.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T05:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T05:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 96.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T06:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 94.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T07:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T07:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 97.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T08:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T08:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 96.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T09:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T09:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 91.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T10:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T10:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 88.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T11:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T11:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 90.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T12:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T12:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 85.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T13:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T13:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 83.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T14:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T14:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 78.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T15:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T15:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 82.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T16:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 78.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T17:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T17:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 78.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T18:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T18:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 77.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T19:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T19:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 76.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T20:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T20:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 79.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T21:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T21:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 81.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T22:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T22:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 79.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T23:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T23:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:malkajgiri",
+   "pollutant": "pm25",
+   "value": 80.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-15T00:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-15T00:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  }
+ ],
+ "uppal": [
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 95.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T01:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T01:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 97.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T02:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T02:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 100.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T03:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T03:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 102.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T04:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T04:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 104.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T05:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T05:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 103.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T06:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 100.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T07:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T07:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 102.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T08:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T08:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 102.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T09:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T09:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 99.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T10:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T10:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 96.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T11:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T11:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 91.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T12:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T12:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 95.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T13:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T13:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 86.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T14:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T14:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 88.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T15:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T15:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 82.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T16:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 83.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T17:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T17:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 80.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T18:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T18:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 78.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T19:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T19:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 86.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T20:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T20:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 80.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T21:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T21:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 80.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T22:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T22:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 88.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-12T23:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-12T23:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 88.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T00:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T00:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 89.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T01:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T01:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 96.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T02:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T02:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 93.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T03:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T03:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 100.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T04:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T04:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 102.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T05:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T05:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 103.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T06:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 102.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T07:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T07:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 98.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T08:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T08:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 101.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T09:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T09:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 99.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T10:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T10:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 94.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T11:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T11:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 90.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T12:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T12:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 95.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T13:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T13:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 86.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T14:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T14:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 86.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T15:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T15:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 81.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T16:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 80.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T17:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T17:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 80.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T18:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T18:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 81.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T19:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T19:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 80.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T20:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T20:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 82.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T21:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T21:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 82.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T22:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T22:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 83.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-13T23:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-13T23:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 87.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T00:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T00:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 90.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T01:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T01:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 94.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T02:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T02:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 90.7,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T03:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T03:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 91.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T04:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T04:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 94.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T05:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T05:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 94.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T06:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 100.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T07:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T07:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 97.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T08:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T08:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 92.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T09:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T09:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 99.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T10:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T10:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 95.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T11:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T11:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 94.3,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T12:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T12:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 88.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T13:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T13:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 84.1,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T14:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T14:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 80.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T15:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T15:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 80.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T16:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 79.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T17:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T17:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 75.4,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T18:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T18:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 75.2,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T19:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T19:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 75.0,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T20:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T20:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 82.9,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T21:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T21:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 80.5,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T22:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T22:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 81.6,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-14T23:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-14T23:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  },
+  {
+   "station_id": "ward:uppal",
+   "pollutant": "pm25",
+   "value": 83.8,
+   "unit": "ug/m3",
+   "provenance": {
+    "origin": "replay",
+    "provider": "fixture:bhogi_2026",
+    "is_simulated": false,
+    "generated_at": "2026-01-15T00:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "observed_at": "2026-01-15T00:30:00Z",
+    "averaging_period": "1h",
+    "quality_score": 0.8
+   }
+  }
+ ]
+}

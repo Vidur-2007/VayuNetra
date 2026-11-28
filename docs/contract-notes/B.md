@@ -1,0 +1,83 @@
+# Contract notes — Part B (Intelligence API, `services/intel`)
+
+For C and D (frontends) and A (ports). Contract changes are additive only and logged here.
+
+## Running B
+
+- Dev server: `cd services/intel && uvicorn vayunetra_intel.dev_app:app --port 8001`, so `VITE_INTEL_API=http://localhost:8001/api`
+- CORS allows `http://localhost:5173`, `:5174` and their `127.0.0.1` forms.
+- `PORTS_MODE=stub` (default) needs nothing from A. `PORTS_MODE=http` reads A on `DATA_API_URL` (default `http://localhost:8000/api`).
+- Dev-only `GET /api/health` on :8001 reports `ports_mode` and LLM provider status. After integration, A's `/api/health` replaces it.
+
+## Stub data (what the frontends see now)
+
+All stub data is replay or fixture data. `is_replay=true`, and provenance carries `origin='replay'` or `'simulated'` with provider `fixture:<episode>`.
+
+| Id | What |
+|---|---|
+| `inc_diwali_kkp` / `inv_diwali_kkp` | Diwali 2025 night PM2.5 spike, ward `kukatpally`, **awaiting_approval**, portfolios `pf_diwali_300k`, `pf_diwali_600k` |
+| `inc_bhogi_mkg` / `inv_bhogi_mkg` | Bhogi 2026 morning, ward `malkajgiri`, **closed**, with report + verification (control ward `uppal`) |
+| `inc_fault_snt` / `inv_fault_snt` | Flatlined simulated sensor, ward `sanathnagar`, **dismissed** |
+
+Ward ids used: `kukatpally`, `sanathnagar`, `malkajgiri`, `uppal`. Station ids: `ls_kukatpally_01`, `ls_kukatpally_02`, `sanathnagar_tspcb`, `ls_sanathnagar_03`. **A:** if your ward or station ids differ, tell me and I'll align the fixtures. In http mode ids come from you anyway.
+
+`POST /api/intel/dev/inject-event` with no body injects the Diwali event stamped *now*. That opens a new incident, and its run streams 36 agent steps about 0.35 s apart (`STUB_STEP_DELAY_S`) until `awaiting_approval`.
+
+## Conventions
+
+- **Optional fields are omitted, never `null`** (TS `field?:`).
+- **Units:** `Hypothesis.contribution_low/high` are percent (0–100). `Action.effect_low/high` are fractions (0–1) of the targeted sources' contribution removed. `ScenarioResult.immediate`, `per_action[]` and `Portfolio.greedy_comparison.reduction_mid` are PM2.5 reductions in µg/m³. `naqi_after` is an NAQI range.
+- **Verification `before`/`after` as `ForecastPoint[]`:** `observed` is the treated ward's value, and `p10/p50/p90` are the counterfactual band from the control ward. `horizon_h` is 0.
+- **Errors:** `{"error": {"code", "message", "detail?"}}`. Codes used so far: `not_found`, `validation_error`, `not_awaiting_approval`, `incident_not_open`, `already_closed`, `already_dismissed`, `infeasible`, `no_verification`, `consent_required`, `photo_too_large`, `forbidden`.
+
+## Status transitions (stub; the LangGraph run follows the same ones)
+
+`detected → investigating → awaiting_approval →` **approve** `{portfolio_id, note}` `→ action_assigned` → **close** `→ closed`. **dismiss** works from any open status.
+- Approve creates the report, the assignments for the approved portfolio and a citizen `incident` alert, then returns the `Investigation` (`status: finished`).
+- **assign** `{portfolio_id}` replaces the incident's assignments with that portfolio's.
+- `verifying` is set by the verification engine (B14) once post-action data exist.
+
+## Server-sent events
+
+| Stream | Format |
+|---|---|
+| `GET /api/investigations/{id}/stream` | Unnamed messages (`onmessage`): `id: <seq>` + `data: <AgentStep>`. Resumes from `Last-Event-ID` or `?after=<seq>`. `?follow=false` closes once the run is no longer `running` (tests); by default it stays open |
+| `GET /api/intel/stream` | **Named** events (`addEventListener`): `incident_opened` and `incident_updated` (data = `Incident`), `alert_created` (data = `Alert`) |
+| `POST /api/assistant/ask` | Unnamed: `data: {"delta": "…"}` repeated, then `data: {"done": true, "citations": [...], "tools_used": [...]}`. It's a POST, so read it with `fetch` + a stream reader, not `EventSource` |
+
+Heartbeat on every stream: an SSE comment `: heartbeat` every 15 s (and one on connect).
+
+## Additive details
+
+- `POST /api/alerts` needs the header **`X-VayuNetra-Role: authority`** (demo role, no real auth); otherwise `403 forbidden`. B translates `message_en` into hi/te.
+- `POST /api/reports` is multipart: `kind`, `lat`, `lng`, `lang`, `consent` (must be `true`, otherwise `422 consent_required`), optional `text` and `photo` (≤ 8 MB).
+- `POST /api/push/subscribe` body is the browser `PushSubscription` JSON (`endpoint`, `keys`).
+- Table `reports` (approved plans + daily briefs) is in `1001_intel.sql` alongside the §9.1 list.
+
+## Ports: what B needs from A (master §9.2)
+
+B's `http` adapter maps the ports onto §8.1 as follows:
+
+| Port | A endpoint used |
+|---|---|
+| `naqi_now` | `/air/now?ward_id=` → `.naqi` |
+| `readings_near` | `/air/stations` filtered by distance, then `/air/series` per pollutant |
+| `series` | `/air/series` |
+| `weather_at` | `/weather/now` (A's virtual clock makes "now" the replay time) |
+| `fires_near` | `/fires?since_h=`, filtered by distance |
+| `features_near` | `/meta/features?kind=`, filtered by distance |
+| `forecast` / `episode` / `hotspots` | `/forecast`, `/episodes` (filtered by ward), `/hotspots` |
+| `ward_series` | stations in the ward, then `/air/series` |
+| `replay_clock` | `/replay/state` `.clock` (falls back to now when replay is inactive) |
+
+**Requests to A (additive):**
+1. `GET /api/weather/history?lat=&lng=&hours=` → `Weather[]` hourly, for `wind_history` and the back-trajectory. Until it exists, B uses the current weather only.
+2. `GET /api/trend/weather-normalised?ward_id=&pollutant=&hours=` → `ForecastPoint[]` (A16), for `weather_normalised`.
+
+At integration, `PORTS_MODE=inproc` calls `vayunetra_api.engines.ports_impl.<fn>` directly. Results may be dicts or Pydantic models, and B validates them against its own §7 models.
+
+## Integration hooks (laptop 3 §I2)
+
+- `from vayunetra_intel import router, on_pollution_event`
+- `app.include_router(router)`: every route is under `/api`.
+- `on_pollution_event(event)` accepts a `PollutionEvent` dict or model.

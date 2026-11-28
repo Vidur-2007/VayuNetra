@@ -1,0 +1,21 @@
+[
+ {
+  "id": "firms_20251020_0815_a",
+  "lat": 17.92,
+  "lng": 78.11,
+  "detected_at": "2025-10-20T08:30:00Z",
+  "frp": 6.4,
+  "confidence": "nominal",
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/nasa-firms",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T16:30:00Z",
+   "resolution": "grid-1km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T08:30:00Z"
+  }
+ }
+]

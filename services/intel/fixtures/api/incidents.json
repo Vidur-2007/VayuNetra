@@ -1,0 +1,47 @@
+[
+ {
+  "id": "inc_diwali_kkp",
+  "kind": "spike",
+  "ward_id": "kukatpally",
+  "lat": 17.4849,
+  "lng": 78.4138,
+  "pollutant": "pm25",
+  "peak_value": 224.0,
+  "detected_at": "2025-10-20T16:30:00Z",
+  "status": "awaiting_approval",
+  "severity": "severe",
+  "is_replay": true,
+  "investigation_id": "inv_diwali_kkp",
+  "summary": "Diwali-night PM2.5 spike in Kukatpally; leading hypothesis: festival firecracker smoke (45–65 %)."
+ },
+ {
+  "id": "inc_bhogi_mkg",
+  "kind": "spike",
+  "ward_id": "malkajgiri",
+  "lat": 17.4534,
+  "lng": 78.5287,
+  "pollutant": "pm25",
+  "peak_value": 171.0,
+  "detected_at": "2026-01-14T01:30:00Z",
+  "status": "closed",
+  "severity": "warning",
+  "is_replay": true,
+  "investigation_id": "inv_bhogi_mkg",
+  "summary": "Bhogi-morning bonfire smoke in Malkajgiri; burning patrol assigned; verified reduction."
+ },
+ {
+  "id": "inc_fault_snt",
+  "kind": "spike",
+  "ward_id": "sanathnagar",
+  "lat": 17.459,
+  "lng": 78.434,
+  "pollutant": "pm25",
+  "peak_value": 41.0,
+  "detected_at": "2025-10-19T06:30:00Z",
+  "status": "dismissed",
+  "severity": "warning",
+  "is_replay": true,
+  "investigation_id": "inv_fault_snt",
+  "summary": "Dismissed: low-cost sensor ls_sanathnagar_03 is flatlined; neighbours show no rise."
+ }
+]
