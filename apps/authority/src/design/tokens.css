@@ -328,3 +328,38 @@
     display: none;
   }
 }
+.vn-ev {
+  background: none;
+  border: none;
+}
+.vn-ev span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--text-2);
+  color: var(--text);
+  font: 500 12px/1 var(--font-numbers);
+}
+.vn-ev.is-focused span {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+/* Agent graph text is in viewBox units: enlarge on phones so it renders at ≥ 12 px (§12.4). */
+.vn-graph .lbl {
+  font-size: 13px;
+}
+.vn-graph .sub {
+  font-size: 12px;
+}
+@media (max-width: 480px) {
+  .vn-graph .lbl {
+    font-size: 15.5px;
+  }
+  .vn-graph .sub {
+    font-size: 14.5px;
+  }
+}

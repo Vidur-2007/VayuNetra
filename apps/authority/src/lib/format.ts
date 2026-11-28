@@ -26,6 +26,12 @@ const nf1 = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 1 });
 export const fmt = (n: number | undefined | null, digits: 0 | 1 = 0) =>
   n === undefined || n === null || Number.isNaN(n) ? '–' : (digits ? nf1 : nf0).format(n);
 
+/** Evidence-style value: keeps two decimals for small numbers (a 0.78 ratio stays 0.78). */
+export const fmtValue = (n: number) => (Math.abs(n) < 10 ? new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(n) : fmt(n, 1));
+
+/** Contract units → display units (ug/m3 → µg/m³). */
+export const unitLabel = (u?: string) => (u ? u.replace('ug/m3', 'µg/m³').replace(/m3\b/, 'm³') : '');
+
 export const fmtInr = (n: number) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
 

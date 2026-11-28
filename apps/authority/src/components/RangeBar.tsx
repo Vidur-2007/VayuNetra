@@ -20,12 +20,12 @@ export function RangeBar({ low, high, max = 100, unit = '%', emphasis, label, cl
   return (
     <div className={cn('flex items-center gap-3', className)} data-testid="range-bar">
       <div
-        className="bg-surface-2 relative h-2 flex-1 rounded-[3px]"
+        className="bg-line relative h-2 flex-1 rounded-[3px]"
         role="img"
         aria-label={`${label ? `${label}: ` : ''}between ${Math.round(low)} and ${Math.round(high)}${unit === '%' ? ' percent' : ` ${unit}`}`}
       >
         {[25, 50, 75].map((t) => (
-          <span key={t} aria-hidden className="bg-line absolute inset-y-0 w-px" style={{ left: `${(t / max) * 100}%` }} />
+          <span key={t} aria-hidden className="bg-bg absolute inset-y-0 w-px" style={{ left: `${(t / max) * 100}%` }} />
         ))}
         <span
           aria-hidden
