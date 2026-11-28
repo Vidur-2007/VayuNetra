@@ -46,7 +46,10 @@ def test_unit_conversion():
 def test_open_meteo_weather_and_cams(rec):
     r, st = rec
     runner.ingest_open_meteo(st)
-    assert len(st.weather_cells) == len(st.cams_cells) == len(openmeteo.grid_cells()) == 30
+    assert len(st.weather_cells) == len(openmeteo.grid_cells()) == 30
+    assert len(st.cams_cells) == len(openmeteo.cams_cells()) == 9
+    grid_stations = [m for m in st.stations.values() if m.kind == "grid"]
+    assert len(grid_stations) == 9 and all(m.provider == "open-meteo-cams" and not m.is_simulated for m in grid_stations)
     now = clock.now()
     ws = st.weather[openmeteo.grid_cells()[0].id].window(None, now + clock.timedelta(hours=5)) \
         if hasattr(clock, "timedelta") else None
@@ -57,9 +60,12 @@ def test_open_meteo_weather_and_cams(rec):
     for t, w in pts:
         assert (w.provenance.origin == "forecast") == (t > now)
         assert w.provenance.provider == "open-meteo-weather" and w.provenance.resolution == "grid-11km"
-    co = st.cams[(openmeteo.grid_cells()[0].id, "co")].window(None, now)[-1][1]
+    c0 = openmeteo.cams_cells()[0]
+    co = st.cams[(c0.id, "co")].window(None, now)[-1][1]
     assert co.unit == "mg/m3" and co.value == pytest.approx(0.45)
-    assert (openmeteo.grid_cells()[0].id, "nh3") not in st.cams  # all-null series is skipped, never zero-filled
+    assert (c0.id, "nh3") not in st.cams  # all-null series is skipped, never zero-filled
+    grid_pm = st.series(openmeteo.grid_station_id(c0), "pm25", 24)
+    assert grid_pm and all(r.provenance.origin == "modelled" for r in grid_pm)  # forecast hours never become readings
     assert st.status["open-meteo-cams"].ok and st.status["open-meteo-weather"].ok
     req = next(q for q in r.requests if q.url.host == "api.open-meteo.com")
     assert req.url.params["wind_speed_unit"] == "ms" and req.url.params["timezone"] == "GMT"
@@ -120,7 +126,7 @@ def test_live_endpoints_after_ingest(rec, keys, client):
         w = client.get("/api/weather/now?lat=17.44&lng=78.47")
         assert w.status_code == 200 and s.Weather.model_validate(w.json()).provenance.origin == "modelled"
         stations = client.get("/api/air/stations").json()
-        assert {x["id"] for x in stations} == {"openaq-101", "openaq-202"}
+        assert {x["id"] for x in stations if x["kind"] != "grid"} == {"openaq-101", "openaq-202"}
         ser = client.get("/api/air/series?station_id=openaq-101&pollutant=pm25&hours=3").json()
         assert len(ser) == 2  # hourly means are labelled by their start hour: 2 complete hours in a 3 h window
         assert len(client.get("/api/fires?since_h=24").json()) == 2

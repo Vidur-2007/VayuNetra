@@ -17,6 +17,8 @@ def geo_built_at() -> datetime:
 
 
 def process(store: Store, upto: datetime) -> None:
+    from .engines import airquality
     upto = hour_floor(upto)
+    airquality.compute_all(store, upto)
     with store.lock:
         store.processed_until = upto

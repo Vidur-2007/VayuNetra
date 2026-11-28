@@ -71,7 +71,7 @@ def test_golden_snapshot_used_when_no_runtime_cache(env):
     runner.run_all(store.reset_live())
     (tmp / "cache").rename(tmp / "golden")              # only committed snapshots remain
     r.fail_hosts.add("air-quality-api.open-meteo.com")
-    f = runner.openmeteo.fetch_cams(runner.openmeteo.grid_cells())
+    f = runner.openmeteo.fetch_cams(runner.openmeteo.cams_cells())
     assert f.stale and f.source == "snapshot-golden"
 
 

@@ -215,7 +215,7 @@
     "pm10": 98,
     "no2": 30,
     "so2": 13,
-    "co": 32,
+    "co": 33,
     "o3": 45,
     "nh3": 3
    },
@@ -410,11 +410,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 113,
+    "pm25": 111,
     "pm10": 116,
     "no2": 42,
     "so2": 16,
-    "co": 46,
+    "co": 47,
     "o3": 37,
     "nh3": 4
    },
@@ -613,7 +613,7 @@
     "pm10": 107,
     "no2": 33,
     "so2": 18,
-    "co": 38,
+    "co": 39,
     "o3": 43,
     "nh3": 4
    },
@@ -812,7 +812,7 @@
     "pm10": 100,
     "no2": 29,
     "so2": 16,
-    "co": 34,
+    "co": 35,
     "o3": 44,
     "nh3": 3
    },
@@ -1002,17 +1002,17 @@
    "lng": 78.4138
   },
   "naqi": {
-   "value": 137,
+   "value": 136,
    "band": "moderate",
    "dominant": "pm25",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 137,
-    "pm10": 123,
+    "pm25": 136,
+    "pm10": 124,
     "no2": 47,
     "so2": 20,
-    "co": 51,
-    "o3": 34,
+    "co": 50,
+    "o3": 35,
     "nh3": 5
    },
    "provenance": {
@@ -1029,8 +1029,8 @@
     "quality_score": 0.8,
     "uncertainty": {
      "kind": "interval",
-     "low": 112.3,
-     "high": 161.7,
+     "low": 111.4,
+     "high": 160.6,
      "note": "IDW from 4 nearest reference stations; nearest 3.8 km"
     }
    }
@@ -1206,7 +1206,7 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 114,
+    "pm25": 112,
     "pm10": 117,
     "no2": 42,
     "so2": 19,
@@ -1400,16 +1400,16 @@
    "lng": 78.4258
   },
   "naqi": {
-   "value": 167,
+   "value": 166,
    "band": "moderate",
    "dominant": "pm25",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 167,
+    "pm25": 166,
     "pm10": 132,
     "no2": 51,
     "so2": 21,
-    "co": 54,
+    "co": 51,
     "o3": 31,
     "nh3": 5
    },
@@ -1427,8 +1427,8 @@
     "quality_score": 0.9,
     "uncertainty": {
      "kind": "interval",
-     "low": 143.9,
-     "high": 190.1,
+     "low": 143.0,
+     "high": 189.0,
      "note": "IDW from 4 nearest reference stations; nearest 1.2 km"
     }
    }
@@ -1608,7 +1608,7 @@
     "pm10": 107,
     "no2": 34,
     "so2": 13,
-    "co": 51,
+    "co": 50,
     "o3": 40,
     "nh3": 5
    },
@@ -1798,16 +1798,16 @@
    "lng": 78.4071
   },
   "naqi": {
-   "value": 127,
+   "value": 125,
    "band": "moderate",
    "dominant": "pm25",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 127,
-    "pm10": 120,
+    "pm25": 125,
+    "pm10": 121,
     "no2": 47,
     "so2": 17,
-    "co": 52,
+    "co": 50,
     "o3": 35,
     "nh3": 5
    },
@@ -1825,8 +1825,8 @@
     "quality_score": 0.8,
     "uncertainty": {
      "kind": "interval",
-     "low": 103.1,
-     "high": 150.9,
+     "low": 101.3,
+     "high": 148.7,
      "note": "IDW from 4 nearest reference stations; nearest 3.8 km"
     }
    }
@@ -1997,16 +1997,16 @@
    "lng": 78.4347
   },
   "naqi": {
-   "value": 116,
+   "value": 117,
    "band": "moderate",
-   "dominant": "pm25",
+   "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 116,
-    "pm10": 116,
+    "pm25": 114,
+    "pm10": 117,
     "no2": 53,
     "so2": 14,
-    "co": 60,
+    "co": 57,
     "o3": 34,
     "nh3": 5
    },
@@ -2024,8 +2024,8 @@
     "quality_score": 0.85,
     "uncertainty": {
      "kind": "interval",
-     "low": 95.1,
-     "high": 136.9,
+     "low": 96.0,
+     "high": 138.0,
      "note": "IDW from 4 nearest reference stations; nearest 2.4 km"
     }
    }
@@ -2196,16 +2196,16 @@
    "lng": 78.4482
   },
   "naqi": {
-   "value": 133,
+   "value": 131,
    "band": "moderate",
    "dominant": "pm25",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 133,
+    "pm25": 131,
     "pm10": 122,
     "no2": 52,
-    "so2": 16,
-    "co": 59,
+    "so2": 17,
+    "co": 55,
     "o3": 33,
     "nh3": 5
    },
@@ -2223,8 +2223,8 @@
     "quality_score": 0.85,
     "uncertainty": {
      "kind": "interval",
-     "low": 110.7,
-     "high": 155.3,
+     "low": 108.9,
+     "high": 153.1,
      "note": "IDW from 4 nearest reference stations; nearest 2.4 km"
     }
    }
@@ -2400,11 +2400,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 112,
+    "pm25": 110,
     "pm10": 115,
     "no2": 49,
     "so2": 14,
-    "co": 57,
+    "co": 54,
     "o3": 34,
     "nh3": 5
    },
@@ -2599,11 +2599,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 109,
+    "pm25": 106,
     "pm10": 115,
     "no2": 45,
-    "so2": 14,
-    "co": 52,
+    "so2": 15,
+    "co": 51,
     "o3": 36,
     "nh3": 5
    },
@@ -2798,11 +2798,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 107,
+    "pm25": 105,
     "pm10": 114,
-    "no2": 48,
+    "no2": 49,
     "so2": 14,
-    "co": 57,
+    "co": 53,
     "o3": 35,
     "nh3": 5
    },
@@ -2997,11 +2997,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 115,
+    "pm25": 113,
     "pm10": 117,
     "no2": 50,
     "so2": 16,
-    "co": 57,
+    "co": 53,
     "o3": 35,
     "nh3": 5
    },
@@ -3191,16 +3191,16 @@
    "lng": 78.4664
   },
   "naqi": {
-   "value": 128,
+   "value": 126,
    "band": "moderate",
    "dominant": "pm25",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 128,
-    "pm10": 120,
-    "no2": 53,
+    "pm25": 126,
+    "pm10": 121,
+    "no2": 52,
     "so2": 16,
-    "co": 59,
+    "co": 55,
     "o3": 33,
     "nh3": 5
    },
@@ -3218,8 +3218,8 @@
     "quality_score": 0.82,
     "uncertainty": {
      "kind": "interval",
-     "low": 105.0,
-     "high": 151.0,
+     "low": 103.1,
+     "high": 148.9,
      "note": "IDW from 4 nearest reference stations; nearest 3.2 km"
     }
    }
@@ -3390,13 +3390,13 @@
    "lng": 78.539
   },
   "naqi": {
-   "value": 112,
+   "value": 113,
    "band": "moderate",
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
     "pm25": 99,
-    "pm10": 112,
+    "pm10": 113,
     "no2": 45,
     "so2": 19,
     "co": 50,
@@ -3417,8 +3417,8 @@
     "quality_score": 0.86,
     "uncertainty": {
      "kind": "interval",
-     "low": 91.8,
-     "high": 132.2,
+     "low": 92.7,
+     "high": 133.3,
      "note": "IDW from 4 nearest reference stations; nearest 2.2 km"
     }
    }
@@ -3589,16 +3589,16 @@
    "lng": 78.528
   },
   "naqi": {
-   "value": 114,
+   "value": 115,
    "band": "moderate",
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 106,
-    "pm10": 114,
+    "pm25": 103,
+    "pm10": 115,
     "no2": 47,
     "so2": 18,
-    "co": 52,
+    "co": 50,
     "o3": 36,
     "nh3": 5
    },
@@ -3616,8 +3616,8 @@
     "quality_score": 0.78,
     "uncertainty": {
      "kind": "interval",
-     "low": 90.5,
-     "high": 137.5,
+     "low": 91.4,
+     "high": 138.6,
      "note": "IDW from 4 nearest reference stations; nearest 4.3 km"
     }
    }
@@ -3797,7 +3797,7 @@
     "pm10": 113,
     "no2": 41,
     "so2": 16,
-    "co": 52,
+    "co": 51,
     "o3": 38,
     "nh3": 5
    },
@@ -3992,7 +3992,7 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 103,
+    "pm25": 101,
     "pm10": 112,
     "no2": 41,
     "so2": 14,
@@ -4191,11 +4191,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 100,
+    "pm25": 99,
     "pm10": 110,
     "no2": 39,
     "so2": 14,
-    "co": 48,
+    "co": 49,
     "o3": 36,
     "nh3": 5
    },
@@ -4390,11 +4390,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 106,
+    "pm25": 104,
     "pm10": 114,
     "no2": 47,
     "so2": 14,
-    "co": 56,
+    "co": 53,
     "o3": 35,
     "nh3": 5
    },
@@ -4589,7 +4589,7 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 105,
+    "pm25": 103,
     "pm10": 112,
     "no2": 42,
     "so2": 14,
@@ -4788,11 +4788,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 108,
+    "pm25": 105,
     "pm10": 114,
     "no2": 49,
     "so2": 14,
-    "co": 57,
+    "co": 54,
     "o3": 35,
     "nh3": 5
    },
@@ -4987,11 +4987,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 103,
+    "pm25": 101,
     "pm10": 113,
     "no2": 49,
     "so2": 14,
-    "co": 57,
+    "co": 54,
     "o3": 35,
     "nh3": 5
    },
@@ -5186,11 +5186,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 103,
+    "pm25": 101,
     "pm10": 113,
     "no2": 46,
     "so2": 15,
-    "co": 54,
+    "co": 51,
     "o3": 36,
     "nh3": 5
    },
@@ -5385,11 +5385,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 106,
+    "pm25": 104,
     "pm10": 114,
     "no2": 47,
     "so2": 14,
-    "co": 56,
+    "co": 53,
     "o3": 35,
     "nh3": 5
    },
@@ -5584,11 +5584,11 @@
    "dominant": "pm10",
    "sufficient": true,
    "sub_indices": {
-    "pm25": 104,
+    "pm25": 102,
     "pm10": 113,
     "no2": 46,
-    "so2": 14,
-    "co": 56,
+    "so2": 15,
+    "co": 52,
     "o3": 35,
     "nh3": 5
    },

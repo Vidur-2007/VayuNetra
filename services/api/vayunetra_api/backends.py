@@ -13,6 +13,7 @@ from . import fixtures as fx
 from . import geodata, store
 from . import schemas as s
 from .core import clock
+from .engines import airquality
 from .core.config import get_settings
 from .core.errors import ApiException, not_found
 from .geo import haversine_km
@@ -128,12 +129,67 @@ class LiveBackend(FixtureBackend):
         if geodata.nearest_ward(lat, lng)[1] > MAX_WARD_DISTANCE_KM:
             raise outside_coverage(lat, lng)
 
+    # -- A4 NAQI
     def stations(self) -> list[s.Station]:
         st = store.current()
+        cur = airquality.current(st, clock.now())
         with st.lock:
             metas = sorted(st.stations.values(), key=lambda m: m.id)
         return [s.Station(id=m.id, name=m.name, lat=m.lat, lng=m.lng, ward_id=m.ward_id, kind=m.kind, provider=m.provider,
-                          is_simulated=m.is_simulated, health=m.health) for m in metas]
+                          is_simulated=m.is_simulated, health=m.health, naqi=cur["station"].get(m.id)) for m in metas]
+
+    def air_wards(self) -> list[s.WardNaqi]:
+        cur = airquality.current(store.current(), clock.now())
+        return [s.WardNaqi(ward_id=wid, naqi=n) for wid, n in sorted(cur["ward"].items())]
+
+    def _resolve_ward(self, ward_id: str | None, lat: float | None, lng: float | None) -> tuple[str, float, float]:
+        if ward_id is not None:
+            w = geodata.ward(ward_id)
+            if w is None:
+                raise not_found(f"ward {ward_id!r}")
+            return ward_id, w.lat, w.lng
+        wid = geodata.ward_for_point(lat, lng)
+        if wid is None:
+            wid, km = geodata.nearest_ward(lat, lng)
+            if km > MAX_WARD_DISTANCE_KM:
+                raise outside_coverage(lat, lng)
+        return wid, lat, lng
+
+    def air_now(self, ward_id: str | None, lat: float | None, lng: float | None) -> s.AirNow:
+        wid, plat, plng = self._resolve_ward(ward_id, lat, lng)
+        st = store.current()
+        now = clock.now()
+        cur = airquality.current(st, now)
+        n = cur["ward"].get(wid)
+        weather = weather_at(st, plat, plng, now)
+        if n is None or weather is None:
+            raise ApiException(503, "no_data", "No air-quality data for this ward yet (ingestion has not completed).")
+        readings = self._latest_readings(st, plat, plng, now)
+        mix = cur["mix"].get(wid)
+        pm25 = mix.conc.get("pm25") if mix else None
+        return s.AirNow(place=s.Place(ward_id=wid, name=geodata.ward(wid).name, lat=plat, lng=plng), naqi=n,
+                        readings=readings, weather=weather,
+                        cigarettes_equiv=round(pm25 / 22, 1) if pm25 is not None else None)
+
+    def _latest_readings(self, st: store.Store, lat: float, lng: float, now) -> list[s.Reading]:
+        """Latest hourly reading per pollutant: nearest healthy reference station within 10 km, else nearest CAMS cell."""
+        with st.lock:
+            metas = list(st.stations.values())
+        ranked = sorted(((haversine_km(lat, lng, m.lat, m.lng), m) for m in metas), key=lambda x: x[0])
+        out = []
+        for pol in s.POLLUTANTS:
+            pick = None
+            for d, m in ranked:
+                ok_ref = m.kind == "reference" and m.health not in airquality.UNHEALTHY and d <= airquality.REF_RADIUS_KM
+                if ok_ref or m.kind == "grid":
+                    r = st.latest(m.id, pol, now)
+                    if r is not None and (ok_ref or pick is None):
+                        pick = r
+                        if ok_ref:
+                            break
+            if pick is not None:
+                out.append(pick)
+        return out
 
     def series(self, station_id: str, pollutant: str, hours: int) -> list[s.Reading]:
         st = store.current()

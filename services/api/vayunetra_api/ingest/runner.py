@@ -37,9 +37,9 @@ def _status(store: Store, provider: str, ok: bool, fetched_at=None, stale: bool 
 
 
 def ingest_open_meteo(store: Store) -> None:
-    cells = openmeteo.grid_cells()
-    for provider, fetch_fn, parse_fn in (("open-meteo-weather", openmeteo.fetch_weather, openmeteo.parse_weather),
-                                         ("open-meteo-cams", openmeteo.fetch_cams, openmeteo.parse_cams)):
+    for provider, cells, fetch_fn, parse_fn in (
+            ("open-meteo-weather", openmeteo.grid_cells(), openmeteo.fetch_weather, openmeteo.parse_weather),
+            ("open-meteo-cams", openmeteo.cams_cells(), openmeteo.fetch_cams, openmeteo.parse_cams)):
         try:
             f = fetch_fn(cells)
             n = parse_fn(store, cells, f)
