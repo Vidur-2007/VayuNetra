@@ -8,48 +8,93 @@ Part A's branch is **`feat/data-ai`** (the master spec's `feat/data`). Read from
 
 ```bash
 cd services/api
-python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt   # once (Windows path; use .venv/bin on macOS/Linux)
+python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt   # once (macOS/Linux: .venv/bin/python)
+cp .env.example .env                                                              # once; keys optional, see below
 .venv/Scripts/python -m uvicorn vayunetra_api.main:app --port 8000
 ```
-OpenAPI docs: http://127.0.0.1:8000/docs. Use `127.0.0.1`, not `localhost`, on Windows (localhost adds ~200 ms per request).
+OpenAPI docs: http://127.0.0.1:8000/docs. On Windows use `127.0.0.1`, not `localhost` (localhost adds ~200 ms).
 CORS allows `http://localhost:5173`, `:5174` and their `127.0.0.1` forms.
 
-## Current mode: fixtures (P0)
+`DATA_MODE=live` (default) ingests on start (~1 min in the background) and then hourly. Until the first run finishes,
+data endpoints answer 503 `no_data`. `DATA_MODE=fixtures` serves the P0 fixtures only (offline frontend work).
 
-`/api/health` → `mode: "fixtures"`. Every endpoint returns contract-exact data from `data/fixtures/*.json`.
-Fixture values are plausible for Hyderabad but **not measurements**: every provenance carries `lineage: ["fixture:<file>"]`.
-The fixture "now" is `2026-11-28T06:30:00Z`; `since_h` / `hours` filters are relative to it.
+Keys in `services/api/.env` (never committed): `OPENAQ_API_KEY` (ground stations), `FIRMS_MAP_KEY` (fires),
+`DATABASE_URL` (Supabase write-through). Without them the API still runs: CAMS grid + simulated sensors, no fires.
+
+## For Part B: ports are live — switch to `PORTS_MODE=http`
+
+Every §9.2 function except `weather_normalised` (A16, P2) is implemented in `vayunetra_api/engines/ports_impl.py`.
+For http mode A adds one **additive dev endpoint** that runs exactly those functions:
+
+| Method | Path | Body | Returns |
+|---|---|---|---|
+| GET | `/api/ports` | — | `[{ name, params, live }]` |
+| POST | `/api/ports/{name}` | the function's keyword arguments as JSON (`at` as ISO 8601) | its return value as JSON (`replay_clock` → `{ "now": iso }`) |
+
+Errors: unknown function or id → 404 `not_found`; missing/unexpected/bad arguments → 422 `validation_error`;
+`weather_normalised` → 501 `not_implemented`.
+
+| Port | Status | Notes |
+|---|---|---|
+| `naqi_now(ward_id)` | live | CPCB NAQI; IDW of healthy reference stations ≤ 10 km, else CAMS (`origin` interpolated / modelled) |
+| `readings_near(lat, lng, radius_km, hours)` | live | All stations in radius **incl. CAMS grid cells** (`origin` modelled) and simulated sensors (`is_simulated`) |
+| `series(station_id, pollutant, hours)` | live | Hourly, oldest first; hour labelled by its start |
+| `weather_at(lat, lng, at)` | live | Nearest 0.1° cell, nearest hour within 3 h (past or forecast) |
+| `wind_history(lat, lng, hours)` | live | Hourly, oldest first |
+| `fires_near(lat, lng, radius_km, hours)` | live | Empty until `FIRMS_MAP_KEY` is set |
+| `features_near(lat, lng, radius_km, kinds)` | live | GeoJSON; industrial and construction features carry **no names** |
+| `forecast(kind, id, pollutant)` | **interim** | `model_version: cams-passthrough@p1`: CAMS served directly; p10–p90 is an assumed band (provenance says so). A14 replaces it |
+| `episode(ward_id)` | **interim** | From the interim forecast. A15 replaces it |
+| `hotspots()` | live | Highest exposure priority first |
+| `ward_series(ward_id, pollutant, hours)` | live | 1 km grid estimate at the ward centroid per hour; `station_id = "ward:<id>"` |
+| `weather_normalised(ward_id, pollutant, hours)` | not built | A16 (P2) |
+| `replay_clock()` | live | Virtual "now" during replay |
+
+Events: subscribe to `GET /api/stream` and handle `pollution_event`. All ports read the virtual clock, so during a
+replay they see the episode's hour.
 
 ## Decisions the spec leaves open
 
 | Topic | Decision |
 |---|---|
-| `centroid: [number, number]` (Ward, Hotspot) | **`[lng, lat]`**, GeoJSON order, same as every polygon/point coordinate. Leaflet needs `[lat, lng]`: swap on the client. |
-| SSE path | **`/api/stream`** (§8.1 table). §4.1 mentions `/api/events`; that name is not served. |
-| SSE framing | `id: <n>` / `event: <name>` / `data: <json>`; `retry: 5000`; `: heartbeat` comment every 15 s. Events: `pollution_event` (PollutionEvent), `naqi_updated`, `replay_tick` (ReplayState). |
+| `centroid: [number, number]` (Ward, Hotspot) | **`[lng, lat]`**, GeoJSON order, like every coordinate. Leaflet needs `[lat, lng]`: swap on the client. |
+| SSE path | **`/api/stream`** (§8.1). §4.1 mentions `/api/events`; that name is not served. |
+| SSE framing | `id: <n>` / `event: <name>` / `data: <json>`; `retry: 5000`; `: heartbeat` every 15 s. |
+| SSE payloads | `pollution_event` = PollutionEvent · `naqi_updated` = `{ at, wards: { ward_id, naqi: Naqi }[] }` (same items as `/api/air/wards`; after every ingestion run and replay step) · `replay_tick` = ReplayState |
 | Optional fields | Absent, never `null`. |
-| Timestamps | ISO 8601 UTC with `Z`, second precision. |
-| Errors | `ApiError`. Codes: `validation_error` (422), `not_found` (404), `outside_coverage` (404, place > 25 km from every ward), `replay_inactive` (409, step without start), `method_not_allowed`, `rate_limited`, `not_implemented` (501), `internal_error`. |
+| Timestamps | ISO 8601 UTC with `Z`. Hourly values are labelled by the hour they **start**. |
+| Errors | `ApiError`. Codes: `validation_error` 422, `not_found` 404, `outside_coverage` 404 (> 25 km from every ward), `replay_inactive` 409, `episode_not_built` 409, `no_data` 503 (ingestion not finished), `not_implemented` 501, `method_not_allowed`, `rate_limited`, `internal_error`. |
 | `/api/health` | `{ ok, mode: "fixtures" \| "live", replay: ReplayState, versions: { api, contract, fixtures } }` |
-| `/api/meta/features` | `kind` is required. Feature properties: `{ id, kind, name?, source }`. |
-| `/api/air/grid` | Point features `{ value, provenance }`. Fixtures cover `pm25` and `pm10`; other pollutants return an empty FeatureCollection. |
-| `/api/weather/wind-field` | leaflet-velocity array `[U, V]`; headers `parameterCategory 2`, `parameterNumber 2` (U) / `3` (V), `nx, ny, lo1, la1, lo2, la2, dx, dy, refTime`. Rows north→south, west→east. |
-| `/api/forecast` | Pollutants with a model: `pm25`, `pm10`, `naqi`; others → 404 with `detail.available`. `drivers` only when `explain=true`. In fixtures mode the template is retargeted to the requested `kind`/`id`. |
-| `/api/air/series` | `hours` 1–720 (default 24); oldest first. Fixtures: `pm25`, `pm10` for every station, 48 h. |
-| Replay | Episodes: `diwali_2025`, `bhogi_2026`, `construction_synthetic` (see `data/replay/episodes.json`). `step` clamps at the episode end; `stop` returns `{ active: false }`. |
+| `/api/meta/features` | `kind` required. Properties `{ id, kind, name?, source }`; industrial/construction have no `name`. |
+| `/api/air/grid` | 1 km points `{ value, provenance }` (461 cells inside GHMC), any pollutant; interval in `provenance.uncertainty`. |
+| `/api/weather/wind-field` | leaflet-velocity `[U, V]`, 6 × 5 at 0.1°, rows north→south, columns west→east. |
+| `/api/forecast` | `pm25`, `pm10`, `naqi` (others 404). Interim CAMS pass-through in P1; `drivers` arrive with A20. NAQI forecast uses the PM2.5/PM10 sub-indices only. |
+| `/api/trust/metrics` | `[]` until A13/A18 evaluate the models (no placeholder numbers in live mode). |
+| `Ward.population` | Not served: the GHMC boundaries carry no population. Hotspots use a labelled equal-share estimate (`population_est`). |
 
-## Fixture ids (stable until A1 replaces wards with GHMC boundaries)
+## Ids (live mode)
 
-- Wards: 30 demo wards `W-<zone>-<nn>` (e.g. `W-KKP-03` Moosapet, `W-CHR-01` Charminar), Voronoi cells of locality centroids, labelled approximate.
-- Stations: 11 reference `st-*` (e.g. `st-sanathnagar`, `st-zoo-park`) + simulated `sim-01`, `sim-02` (flatline).
-- Event `evt-fx-0001`: PM2.5 spike 182 µg/m³ at `st-sanathnagar`, ward `W-KKP-03`, 2 h before fixture now.
+- Wards: **`W` + GHMC ward number**, e.g. `W091` Khairatabad (144 wards from OSM). *Fixtures mode still uses the P0 demo ids `W-KKP-03` etc.*
+- Stations: `openaq-<location id>` (reference / lowcost), `cams-<lat>_<lng>` (`kind: grid`, CAMS cells, modelled), `sim-01`…`sim-12` (`kind: simulated`; `sim-07` drifts, `sim-11` flatlines by design), `syn-con-1/2` (synthetic replay only).
+- Events: `evt-<ward>-<yyyymmddhh>`; replay events `evt-replay-<ward>-<yyyymmddhh>`, `is_replay: true`.
+- Hotspots: `hs-<yyyymmddhh>-<n>`, kept while the hotspot persists.
 
-## Port functions (§9.2) — status for Part B
+## Replay
 
-None live yet: every function in `vayunetra_api/engines/ports_impl.py` raises `NotImplementedError`. Keep `PORTS_MODE=stub`.
-For `PORTS_MODE=http`, the §8.1 endpoints already return contract-shaped data. A10 will list each port as it goes live.
+| Episode | Status |
+|---|---|
+| `construction_synthetic` | **Built.** Real archived weather + CAMS, synthetic coarse-dust spike from two labelled sensors (`is_simulated: true`). Start + 4 steps → one `pollution_event` (PM10, ward W059), then a tracked hotspot. |
+| `diwali_2025`, `bhogi_2026` | **Not built yet**: need Hyderabad station history (OpenAQ key once). `/api/replay/start` answers 409 `episode_not_built`. |
+
+Every replay row has `origin: replay`, `provider: replay:<episode>`, original source in `lineage`.
+
+## Known limitations (state them in the UI)
+
+- Without `OPENAQ_API_KEY` there are no ground stations: ward NAQI is CAMS-only (`origin: modelled`), and CAMS ozone
+  over Hyderabad reads high (~130 µg/m³ max 8 h), so NAQI is O3-dominated "Moderate". Labelled "not bias-corrected".
+- CAMS global is 0.4° (~45 km): neighbouring wards share values when no station is near.
 
 ## Database (0001_core.sql)
 
-A's tables per §9.1, plus one addition: **`grid_values`** (gridded CAMS/IDW values per cell, variable and hour), which A2 needs.
-All A tables have RLS on with no policies; the API uses the service role. B references A rows by text id only.
+A's tables per §9.1, plus **`grid_values`** (gridded CAMS/IDW values). RLS on, no policies; the API uses the service
+role. B references A rows by text id only. Write-through is built but not yet verified against Supabase.

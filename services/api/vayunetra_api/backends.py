@@ -13,7 +13,7 @@ from . import fixtures as fx
 from . import geodata, store
 from . import schemas as s
 from .core import clock
-from .engines import airquality, hotspots
+from .engines import airquality, forecast_interim, hotspots, windfield
 from .core.config import get_settings
 from .core.errors import ApiException, not_found
 from .geo import haversine_km
@@ -210,6 +210,31 @@ class LiveBackend(FixtureBackend):
         with st.lock:
             fires = list(st.fires.values())
         return sorted((f for f in fires if since < clock.parse(f.detected_at) <= clock.now()), key=lambda f: f.detected_at)
+
+    # -- A10 interim forecast / episodes (CAMS-based until A12-A15), A17 wind field, A13 metrics
+    def wind_field(self) -> list[s.VelocityRecord]:
+        wf = windfield.wind_field(store.current())
+        if wf is None:
+            raise ApiException(503, "no_data", "No wind data yet (ingestion has not completed).")
+        return wf
+
+    def forecast(self, kind: str, id: str, pollutant: str, explain: bool) -> s.Forecast:  # noqa: A002
+        st = store.current()
+        known = geodata.ward(id) is not None if kind == "ward" else id in st.stations
+        if not known:
+            raise not_found(f"{kind} {id!r}")
+        if pollutant not in ("pm25", "pm10", "naqi"):
+            raise not_found(f"forecast for {pollutant}", {"available": ["pm25", "pm10", "naqi"]})
+        fc = forecast_interim.forecast(st, kind, id, pollutant)
+        if fc is None:
+            raise ApiException(503, "no_data", "No CAMS forecast available yet (ingestion has not completed).")
+        return fc  # drivers (explain=true) arrive with A20
+
+    def episodes(self) -> list[s.Episode]:
+        return forecast_interim.episodes(store.current())
+
+    def metrics(self) -> list[s.ModelMetric]:
+        return []  # no model evaluated yet: A13 (forecast vs persistence/CAMS) and A18 (anomaly/episode) fill this
 
     # -- A9 grid and hotspots
     def grid(self, pollutant: str) -> s.GridCollection:
