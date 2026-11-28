@@ -206,9 +206,9 @@ def synthetic_construction(cams: dict, t0: datetime, start: datetime, end: datet
                 if b is not None:
                     h = (t - spike_start).total_seconds() / 3600
                     bump = 0.0
-                    if 0 <= h <= 8:                       # 8 h work-day plume, coarse dominated (PM2.5/PM10 ~ 0.25)
+                    if 0 <= h <= 8:                       # 8 h work-day plume, coarse dominated (PM2.5/PM10 ~ 0.2)
                         shape = math.sin(math.pi * h / 8) ** 0.7
-                        bump = shape * (240 if pol == "pm10" else 55) * share
+                        bump = shape * (420 if pol == "pm10" else 80) * share
                     v = max(0.0, b * 1.1 * (1 + rng.gauss(0, 0.06)) + bump)
                     rows.append([hour_iso(t), round(v, 1)])
                 t += timedelta(hours=1)

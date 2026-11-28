@@ -13,7 +13,7 @@ from . import fixtures as fx
 from . import geodata, store
 from . import schemas as s
 from .core import clock
-from .engines import airquality
+from .engines import airquality, hotspots
 from .core.config import get_settings
 from .core.errors import ApiException, not_found
 from .geo import haversine_km
@@ -210,6 +210,15 @@ class LiveBackend(FixtureBackend):
         with st.lock:
             fires = list(st.fires.values())
         return sorted((f for f in fires if since < clock.parse(f.detected_at) <= clock.now()), key=lambda f: f.detected_at)
+
+    # -- A9 grid and hotspots
+    def grid(self, pollutant: str) -> s.GridCollection:
+        return hotspots.grid_geojson(store.current(), pollutant, clock.now())
+
+    def hotspots(self) -> list[s.Hotspot]:
+        st = store.current()
+        with st.lock:
+            return list(st.hotspots)
 
     def events_recent(self, hours: int) -> list[s.PollutionEvent]:
         now = clock.now()

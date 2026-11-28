@@ -40,10 +40,12 @@ def process(store: Store, upto: datetime, detect_from: datetime | None = None) -
     from .engines import anomaly
     simulator.run(store, since, upto)
     detect_from = store.derived.get("detect_from")
+    from .engines import hotspots
     for h in hours_between(since, upto):        # first live run: only the latest hour is scanned
         health.check_all(store, h)
         if detect_from is None or h >= detect_from:
             anomaly.detect(store, h)
+        hotspots.detect(store, h)
     cur = airquality.compute_all(store, upto)
     with store.lock:
         store.processed_until = upto
