@@ -2,7 +2,7 @@
 
 Three adapters, chosen by PORTS_MODE:
 - `stub`   — B's own fixtures in services/intel/fixtures/ports/ (default; works offline from minute one).
-- `http`   — A's dev API on DATA_API_URL (default http://localhost:8000/api), mapped onto the §8.1 endpoints.
+- `http`   — A's dev API on DATA_API_URL (default http://127.0.0.1:8000/api), mapped onto the §8.1 endpoints.
 - `inproc` — imports `vayunetra_api.engines.ports_impl` (only after integration; never imported before merge).
 
 Every adapter returns B's own contract models (schemas.py), so a contract drift on either side fails loudly here.

@@ -20,8 +20,9 @@ class Settings(BaseSettings):
 
     # ports (master §4.1)
     ports_mode: Literal["stub", "http", "inproc"] = "stub"
-    data_api_url: str = "http://localhost:8000/api"
+    data_api_url: str = "http://127.0.0.1:8000/api"   # 127.0.0.1: localhost is slow on Windows
     data_api_timeout_s: float = 8.0
+    subscribe_data_stream: bool = True    # http mode: follow A's /api/stream for pollution_event
 
     # database — empty = local SQLite; Postgres schema comes from supabase/migrations/10xx_*
     database_url: str = ""

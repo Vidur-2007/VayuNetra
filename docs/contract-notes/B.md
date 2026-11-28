@@ -6,7 +6,7 @@ For C and D (frontends) and A (ports). Contract changes are additive only and lo
 
 - Dev server: `cd services/intel && uvicorn vayunetra_intel.dev_app:app --port 8001`, so `VITE_INTEL_API=http://localhost:8001/api`
 - CORS allows `http://localhost:5173`, `:5174` and their `127.0.0.1` forms.
-- `PORTS_MODE=stub` (default) needs nothing from A. `PORTS_MODE=http` reads A on `DATA_API_URL` (default `http://localhost:8000/api`).
+- `PORTS_MODE=stub` (default) needs nothing from A. `PORTS_MODE=http` reads A on `DATA_API_URL` (default `http://127.0.0.1:8000/api`). In http mode B also follows A's `/api/stream` and opens one incident per `pollution_event` (dedupe: same event id ignored; same ward + pollutant within 3 h updates the open incident).
 - Dev-only `GET /api/health` on :8001 reports `ports_mode` and LLM provider status. After integration, A's `/api/health` replaces it.
 
 ## Stub data (what the frontends see now)

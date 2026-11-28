@@ -22,10 +22,27 @@ app.add_middleware(CORSMiddleware, allow_origins=s.origins, allow_credentials=Tr
                    allow_methods=["*"], allow_headers=["*"])
 install(app)
 app.include_router(router)
+_subscriber = None
+
+
+@app.on_event("startup")
+def _start_subscriber():
+    """PORTS_MODE=http: follow A's /api/stream so A's pollution_events open incidents (B5)."""
+    global _subscriber
+    if s.ports_mode == "http" and s.subscribe_data_stream:
+        from .intake import StreamSubscriber
+        _subscriber = StreamSubscriber().start()
+
+
+@app.on_event("shutdown")
+def _stop_subscriber():
+    if _subscriber:
+        _subscriber.stop()
 
 
 @app.get("/api/health")
 def health():
     """Dev-only health (A owns /api/health after integration)."""
     return {"ok": True, "service": "vayunetra-intel", "version": __version__, "ports_mode": s.ports_mode,
-            "ai": gateway.status(), "port_functions": list(ports.PORT_FUNCTIONS)}
+            "ai": gateway.status(), "port_functions": list(ports.PORT_FUNCTIONS),
+            "data_stream": {"subscribed": bool(_subscriber), "events_handled": _subscriber.handled if _subscriber else 0}}
