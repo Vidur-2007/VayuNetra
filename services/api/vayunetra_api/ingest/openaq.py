@@ -91,18 +91,23 @@ def parse_hours(store: Store, station_id: str, pollutant: str, f: Fetched, kind:
     return n
 
 
-def ingest(store: Store, backfill_h: int = 72, pace: float | None = None) -> int:
-    """Stations + hourly readings since the last stored hour (or backfill_h). Returns readings stored."""
+def ingest(store: Store, backfill_h: int = 72, pace: float | None = None) -> tuple[int, bool, datetime]:
+    """Stations + hourly readings since the last stored hour (or backfill_h).
+    Returns (readings stored, any response served from a stale snapshot, when the station list was fetched)."""
     bbox = geodata.city_bbox()
-    sensors = parse_locations(store, fetch_locations((bbox[0] - 0.12, bbox[1] - 0.08, bbox[2] + 0.08, bbox[3] + 0.08)))
+    loc = fetch_locations((bbox[0] - 0.12, bbox[1] - 0.08, bbox[2] + 0.08, bbox[3] + 0.08))
+    sensors = parse_locations(store, loc)
+    stale = loc.stale
     now = clock.now()
     total = 0
     for sensor_id, (sid, pol) in sensors.items():
         last = store.latest(sid, pol, now, max_age_h=backfill_h)
         since = clock.parse(last.provenance.observed_at) if last else now - timedelta(hours=backfill_h)
         try:
-            total += parse_hours(store, sid, pol, fetch_hours(sensor_id, since, now), store.stations[sid].kind)
+            f = fetch_hours(sensor_id, since, now)
+            stale = stale or f.stale
+            total += parse_hours(store, sid, pol, f, store.stations[sid].kind)
         except ProviderError as e:
             log.warning("%s", e)
         time.sleep(PACE_S if pace is None else pace)
-    return total
+    return total, stale, loc.fetched_at

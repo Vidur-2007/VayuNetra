@@ -56,8 +56,8 @@ def ingest_openaq(store: Store) -> None:
         log.warning("openaq: OPENAQ_API_KEY not set; no ground stations")
         return
     try:
-        n = openaq.ingest(store)
-        _status(store, "openaq", True, clock.now())
+        n, stale, fetched_at = openaq.ingest(store)
+        _status(store, "openaq", True, fetched_at, stale)
         log.info("openaq: %d readings from %d stations", n, sum(1 for x in store.stations.values() if x.provider == "openaq"))
     except ProviderError as e:
         _status(store, "openaq", False)

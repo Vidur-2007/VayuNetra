@@ -55,7 +55,7 @@ def fetch_cams(cells: list[Cell], past_days: int = 3, forecast_days: int = 5) ->
 
 def parse_weather(store: Store, cells: list[Cell], f: Fetched, *, origin_override: str | None = None,
                   provider: str = "open-meteo-weather") -> int:
-    now, n = clock.now(), 0
+    now, n = f.fetched_at, 0  # forecast vs modelled is judged at fetch time (matters for stale snapshots)
     for cell, loc in zip(cells, _locations(f.payload)):
         h = loc["hourly"]
         for i, ts in enumerate(h["time"]):
@@ -76,7 +76,7 @@ def parse_weather(store: Store, cells: list[Cell], f: Fetched, *, origin_overrid
 
 def parse_cams(store: Store, cells: list[Cell], f: Fetched, *, origin_override: str | None = None,
                provider: str = "open-meteo-cams") -> int:
-    now, n = clock.now(), 0
+    now, n = f.fetched_at, 0  # forecast vs modelled is judged at fetch time (matters for stale snapshots)
     for cell, loc in zip(cells, _locations(f.payload)):
         h = loc["hourly"]
         for api_var, var in AQ_VARS.items():

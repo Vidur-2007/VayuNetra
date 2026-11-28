@@ -168,7 +168,7 @@ def nearest_cell(cells, lat: float, lng: float):
     return min(cells, key=lambda c: haversine_km(lat, lng, c.lat, c.lng)) if cells else None
 
 
-def weather_at(st: store.Store, lat: float, lng: float, at, max_age_h: float = 3) -> s.Weather | None:
+def weather_at(st: store.Store, lat: float, lng: float, at, max_age_h: float = 48) -> s.Weather | None:
     with st.lock:
         cell = nearest_cell(list(st.weather_cells.values()), lat, lng)
         if cell is None:

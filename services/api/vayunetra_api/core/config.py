@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     rate_limit: str = "300/minute"
     enable_scheduler: bool = True           # live mode: ingest on start, then hourly
     sse_heartbeat_s: float = 15.0
+    snapshot_cache_dir: str = str(API_DIR / ".cache" / "snapshots")  # last good provider responses (A3)
 
     # Hyderabad demo bounding box (lng_min, lat_min, lng_max, lat_max)
     city_bbox: tuple[float, float, float, float] = (78.20, 17.20, 78.70, 17.60)
