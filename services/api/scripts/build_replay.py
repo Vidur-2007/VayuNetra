@@ -1,6 +1,7 @@
 """A6: build replay datasets data/replay/<episode_id>.json.gz from real history (plus one labelled synthetic episode).
 
-Each dataset covers 72 h before the episode start (baseline for NAQI, anomalies and simulated sensors) to its end:
+Each dataset covers 72 h before the episode start (baseline for NAQI, anomalies and simulated sensors) to its end
+(weather and CAMS to 72 h after it, so the forecast has a horizon at every step):
   weather   Open-Meteo archive (ERA5), 30-cell 0.1 deg grid                      no key
   cams      Open-Meteo air-quality history (CAMS global), 3x3 grid               no key
   stations  OpenAQ S3 archive (openaq-data-archive, public), Hyderabad stations   no key for the files; the station
@@ -42,6 +43,7 @@ ARCHIVE_WEATHER = "https://archive-api.open-meteo.com/v1/archive"
 S3 = "https://openaq-data-archive.s3.amazonaws.com/records/csv.gz"
 LOCATIONS_FILE = REPLAY_DIR / "openaq_locations.json"
 PRE_H = 72
+POST_H = 72   # weather + CAMS beyond the episode end, so forecasts work up to the last step
 UA = {"User-Agent": "vayunetra-build-replay/0.1"}
 POLLUTANTS = {"pm25", "pm10", "no2", "so2", "co", "o3", "nh3"}
 
@@ -225,8 +227,9 @@ def build(episode_id: str) -> Path | None:
     tmp = Path(tempfile.mkdtemp(prefix=f"vn-replay-{episode_id}-"))
     print(f"{episode_id}: {clock.iso(t0)} .. {clock.iso(end)}  (downloads -> {tmp})")
     with httpx.Client(timeout=120, headers=UA, follow_redirects=True) as c:
-        weather = fetch_weather(c, t0, end)
-        cams = fetch_cams(c, t0, end)
+        horizon = end + timedelta(hours=POST_H)   # archived hours after the clock play the forecast (labelled replay)
+        weather = fetch_weather(c, t0, horizon)
+        cams = fetch_cams(c, t0, horizon)
         sources = [{"provider": "open-meteo-weather", "detail": "Open-Meteo archive (ERA5)", "licence": "CC BY 4.0"},
                    {"provider": "open-meteo-cams", "detail": "Open-Meteo air quality history (CAMS global)", "licence": "CC BY 4.0"}]
         note = ""
