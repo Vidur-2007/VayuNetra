@@ -1,7 +1,8 @@
 # Part A · contract notes
 
 What Parts B, C and D need to know about the Data API beyond master §7–§9. Additive changes only.
-Read from another branch with: `git show origin/feat/data-ai:docs/contract-notes/A.md`
+Part A's branch is **`feat/data-ai`** (the master spec's `feat/data`). Read from another branch with:
+`git fetch && git show origin/feat/data-ai:docs/contract-notes/A.md`
 
 ## Running A's dev server (laptop 1)
 

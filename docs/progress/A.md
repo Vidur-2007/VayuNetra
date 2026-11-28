@@ -1,6 +1,6 @@
 # Part A · Data & ML — progress
 
-Branch `feat/data-ai` (shared with Part B on laptop 1). Status per master §14: **Working / Partial / Mocked / Not built**, checked in the running app.
+Branch `feat/data-ai` (Part A only; Part B works on `feat/intel`). Status per master §14: **Working / Partial / Mocked / Not built**, checked in the running app.
 Last update: 2026-11-28 · P0 complete.
 
 Run: `cd services/api && .venv/Scripts/python -m uvicorn vayunetra_api.main:app --port 8000` · tests: `.venv/Scripts/python -m pytest`
