@@ -1,0 +1,36 @@
+# Part C · contract notes (authority app)
+
+What C assumes about A's and B's APIs beyond master §7–§9. C never changes the contract; mismatches found in hybrid mode are logged here (C9).
+
+## Where C reads the other parts
+
+- Part A's branch is **`feat/data-ai`**, not `feat/data` as the master spec says. C's fixture sync reads `origin/feat/data-ai`.
+- Part B's branch is `feat/intel`.
+- `apps/authority/scripts/sync-fixtures.mjs` copies A's `data/fixtures/*`, `data/geo/features/*` and `data/replay/episodes.json`, plus B's `services/intel/fixtures/api/*`, into `src/mocks/fixtures`. It also turns B's recorded investigation steps into JSON-lines streams. Re-run it with `npm run sync:fixtures` whenever A or B update their fixtures.
+
+## Mismatches between A and B (for A and B to settle; C remaps in its mocks only)
+
+| Topic | A | B | What C's mocks do |
+|---|---|---|---|
+| Ward ids | `W-<zone>-<nn>` (`W-KKP-01` Kukatpally, `W-SEC-04` Malkajgiri, `W-LBN-04` Uppal) | `kukatpally`, `malkajgiri`, `uppal`, `sanathnagar` | Remap B → A: `kukatpally→W-KKP-01`, `malkajgiri→W-SEC-04`, `uppal→W-LBN-04`, `sanathnagar→W-KKP-03` (the ward holding `st-sanathnagar`; A has no Sanathnagar ward) |
+| Station ids | `st-sanathnagar`, `sim-01`, `sim-02`, … | `sanathnagar_tspcb`, `ls_kukatpally_01`, … | Remap `sanathnagar_tspcb→st-sanathnagar` only. B's `ls_*` ids stay as they are, because A has no matching simulated stations |
+
+In hybrid mode C shows whatever ids the servers return. Ward names come from A's `/api/meta/wards`, so B's short ids display as raw ids until the two parts align.
+
+## Conventions C relies on (from A's and B's notes)
+
+- `centroid` is `[lng, lat]` (GeoJSON order). C swaps it for Leaflet with `toLatLng`.
+- SSE paths:
+  - A: `/api/stream`, named events `pollution_event`, `naqi_updated` and `replay_tick`.
+  - B: `/api/intel/stream`, named events `incident_opened`, `incident_updated` and `alert_created`.
+  - B: `/api/investigations/{id}/stream`, unnamed `AgentStep` messages that resume with `?after=<seq>` or `Last-Event-ID`.
+- Optional fields are omitted, never `null`.
+- `Hypothesis.contribution_low/high` are percentages (0–100). `Action.effect_low/high` are fractions (0–1) of the targeted share. Scenario reductions are in µg/m³.
+- `POST /api/alerts` needs the header `X-VayuNetra-Role: authority`. C's client sends it.
+- `GET /api/forecast` models `pm25`, `pm10` and `naqi`; other pollutants return 404 with `detail.available`.
+
+## C-specific choices
+
+- In mock mode the Diwali incident (`inc_diwali_kkp`) is **not** open at cold start. The mock data stream fires `pollution_event` 7 s after the shell mounts, then `incident_opened`. The recorded run then replays its 36 steps at realistic pace up to `awaiting_approval`. Opening `/incident/inc_diwali_kkp` directly also opens it.
+- Mock `approve` replays B's recorded reporter steps, then marks the incident `action_assigned` and emits an `alert_created`.
+- Hybrid fallback covers network errors, timeouts (12 s for GET, 25 s for POST), 404 and 501, and an SSE stream that never opens. Each fallback is counted in the "Mock data" badge.

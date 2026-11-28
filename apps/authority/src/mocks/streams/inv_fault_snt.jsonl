@@ -1,0 +1,7 @@
+{"delay_ms":650,"step":{"seq":1,"agent":"supervisor","kind":"step_started","at":"2025-10-19T06:30:05.270Z"}}
+{"delay_ms":650,"step":{"seq":2,"agent":"data_agent","kind":"step_started","at":"2025-10-19T06:30:05.540Z"}}
+{"delay_ms":650,"step":{"seq":3,"agent":"sensor_validation","kind":"step_started","at":"2025-10-19T06:30:05.810Z"}}
+{"delay_ms":550,"step":{"seq":4,"agent":"sensor_validation","kind":"tool_called","at":"2025-10-19T06:30:06.080Z","tool":"get_station_health","input":{"station_ids":["ls_sanathnagar_03"]}}}
+{"delay_ms":450,"step":{"seq":5,"agent":"sensor_validation","kind":"tool_result","at":"2025-10-19T06:30:06.233Z","tool":"get_station_health","output":{"health":"flatline","hours_constant":9},"ms":33,"ok":true}}
+{"delay_ms":1100,"step":{"seq":6,"agent":"sensor_validation","kind":"finding","at":"2025-10-19T06:30:06.503Z","output":{"real_event":false,"reason":"flatlined low-cost sensor; neighbours show no rise"}}}
+{"delay_ms":600,"step":{"seq":7,"agent":"supervisor","kind":"run_finished","at":"2025-10-19T06:30:06.773Z"}}

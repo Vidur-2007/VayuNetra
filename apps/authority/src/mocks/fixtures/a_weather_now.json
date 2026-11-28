@@ -1,0 +1,1 @@
+{"temp_c":28.4,"rh":48,"wind_speed_ms":2.4,"wind_dir_deg":75,"pressure_hpa":1013.2,"blh_m":820,"precip_mm":0,"provenance":{"origin":"modelled","provider":"open-meteo-weather","is_simulated":false,"generated_at":"2026-11-28T06:30:00Z","resolution":"grid-11km","lineage":["fixture:weather_now.json"],"observed_at":"2026-11-28T06:30:00Z","averaging_period":"1h"}}

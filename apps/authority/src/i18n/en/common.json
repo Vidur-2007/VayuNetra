@@ -1,0 +1,41 @@
+{
+  "app": { "name": "VayuNetra", "portal": "Authority" },
+  "nav": {
+    "main": "Main",
+    "map": "City Map",
+    "command": "Command Center",
+    "forecast": "Forecast",
+    "mitigation": "Mitigation",
+    "incidents": "Incidents",
+    "trust": "Trust Centre"
+  },
+  "shell": {
+    "search": "Search wards, incidents, pages",
+    "search_short": "Search",
+    "open_menu": "Open menu",
+    "notifications": "Notifications",
+    "no_notifications": "No new events",
+    "sign_out": "Sign out",
+    "skip": "Skip to content",
+    "replay": "Replay",
+    "live": "Live",
+    "mock": "Mock stream",
+    "connecting": "Connecting",
+    "offline": "Offline"
+  },
+  "signin": {
+    "title": "VayuNetra for authorities",
+    "body": "Monitor the city's air, follow agent investigations, forecast episodes and approve mitigation. This demo has no real accounts.",
+    "enter": "Enter as authority",
+    "note": "Demo sign-in. Nothing reaches citizens without your approval."
+  },
+  "palette": {
+    "title": "Command palette",
+    "description": "Jump to a page, ward or incident",
+    "placeholder": "Type a ward, incident or page",
+    "pages": "Pages",
+    "wards": "Wards",
+    "incidents": "Incidents",
+    "empty": "No match"
+  }
+}

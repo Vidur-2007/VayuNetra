@@ -1,0 +1,5 @@
+{"delay_ms":650,"step":{"seq":1,"agent":"reporter","kind":"step_started","at":"2025-10-20T16:50:00.270Z"}}
+{"delay_ms":550,"step":{"seq":2,"agent":"reporter","kind":"tool_called","at":"2025-10-20T16:50:00.540Z","tool":"search_regulations","input":{"query":"festival firecracker time limits PM2.5 standard"}}}
+{"delay_ms":480,"step":{"seq":3,"agent":"reporter","kind":"tool_result","at":"2025-10-20T16:50:00.780Z","tool":"search_regulations","output":{"chunks":3},"ms":120,"ok":true}}
+{"delay_ms":1200,"step":{"seq":4,"agent":"reporter","kind":"report_ready","at":"2025-10-20T16:50:01.050Z","output":{"report_id":"rep_diwali_kkp"}}}
+{"delay_ms":600,"step":{"seq":5,"agent":"supervisor","kind":"run_finished","at":"2025-10-20T16:50:01.320Z"}}

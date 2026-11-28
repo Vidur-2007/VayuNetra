@@ -1,0 +1,213 @@
+/* VayuNetra design tokens — master spec §12.4–12.6. Authority app = ink theme.
+ * Values are identical to the citizen app's (paper is listed for parity, unused here).
+ * Tailwind names: bg-bg, bg-surface, bg-surface-2, border-line, text-text, text-text-2, text-accent, text-ai,
+ *                 bg-aqi-good … bg-aqi-severe (+ text-on-aqi-*). AQI colours are for data only.
+ */
+@import 'tailwindcss';
+@import './fonts.css';
+
+@custom-variant ink (&:where([data-theme='ink'], [data-theme='ink'] *));
+@custom-variant paper (&:where([data-theme='paper'], [data-theme='paper'] *));
+
+:root,
+[data-theme='ink'] {
+  color-scheme: dark;
+  --bg: #0f1214;
+  --surface: #161a1d;
+  --surface-2: #1d2226;
+  --line: #283035;
+  --text: #e9e7e2;
+  --text-2: #9aa4aa;
+  --accent: #6e93ff;
+  --ai: #b9c6ff;
+  --focus: var(--accent);
+  --on-accent: #0f1214;
+}
+
+[data-theme='paper'] {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-2: #ece9e2;
+  --line: #ddd8ce;
+  --text: #16191b;
+  --text-2: #5d666b;
+  --accent: #2f5bd9;
+  --ai: #3f4fa8;
+  --on-accent: #ffffff;
+}
+
+:root {
+  /* AQI bands (§12.5): the only colour scale; always shown with the band name. */
+  --aqi-good: #55a84f;
+  --aqi-satisfactory: #a3c853;
+  --aqi-moderate: #fff833;
+  --aqi-poor: #f29c33;
+  --aqi-very-poor: #e93f33;
+  --aqi-severe: #af2d24;
+  --on-aqi-dark: #0f1214;
+  --on-aqi-light: #ffffff;
+
+  /* Motion (§12.7): 120–240 ms ease-out; page 280 ms. */
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+  --dur-page: 280ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-ai: var(--ai);
+
+  --color-aqi-good: var(--aqi-good);
+  --color-aqi-satisfactory: var(--aqi-satisfactory);
+  --color-aqi-moderate: var(--aqi-moderate);
+  --color-aqi-poor: var(--aqi-poor);
+  --color-aqi-very-poor: var(--aqi-very-poor);
+  --color-aqi-severe: var(--aqi-severe);
+
+  /* shadcn/ui semantic names mapped onto the VayuNetra tokens */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--on-accent);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--text-2);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--focus);
+
+  /* Shape (§12.6): 6 for inputs/chips, 10 for cards/drawers. No pills except the NAQI chip. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 10px;
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-numbers);
+
+  /* Type scale (§12.4) */
+  --text-display: 48px;
+  --text-display--line-height: 52px;
+  --text-h1: 28px;
+  --text-h1--line-height: 34px;
+  --text-h2: 20px;
+  --text-h2--line-height: 28px;
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-size: 16px;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 24px;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-family: var(--font-numbers);
+    font-variant-numeric: tabular-nums;
+  }
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  /* §12.6 textured backgrounds — never gradients. */
+  .bg-contours {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64' viewBox='0 0 240 64'%3E%3Cg fill='none' stroke='%23E9E7E2' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0 40c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3Cpath d='M0 28c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3Cpath d='M0 16c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3Cpath d='M0 52c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 240px 64px;
+  }
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgb(233 231 226 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(233 231 226 / 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-body);
+  background: var(--surface-2);
+}
+
+/* Map chrome on ink: darken the OSM basemap so AQI colour stays the loudest thing (§12.3 60-30-10). */
+[data-theme='ink'] .vn-tiles {
+  filter: grayscale(1) invert(1) brightness(0.62) contrast(1.15);
+}
+.leaflet-tooltip.vn-tip {
+  background: var(--surface-2);
+  color: var(--text);
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
+  font-size: 13px;
+}
+.leaflet-tooltip.vn-tip::before {
+  display: none;
+}
+.leaflet-bar a {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+.leaflet-control-attribution {
+  background: color-mix(in oklab, var(--bg) 70%, transparent) !important;
+  color: var(--text-2) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--text-2) !important;
+}
