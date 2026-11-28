@@ -45,6 +45,20 @@ ai_cache = Table(
     Column("expires_at", DateTime(timezone=True)),
 )
 
+agent_steps = Table(
+    "agent_steps", metadata,
+    Column("investigation_id", String(80), primary_key=True),
+    Column("seq", Integer, primary_key=True),
+    Column("agent", String(40), nullable=False),
+    Column("kind", String(40), nullable=False),
+    Column("tool", String(60)),
+    Column("input", JSON),
+    Column("output", JSON),
+    Column("ms", Float),
+    Column("ok", Boolean),
+    Column("at", DateTime(timezone=True), nullable=False),
+)
+
 intel_metrics = Table(
     "intel_metrics", metadata,
     Column("id", Integer, primary_key=True, autoincrement=True),

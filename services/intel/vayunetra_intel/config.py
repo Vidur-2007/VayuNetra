@@ -52,7 +52,8 @@ class Settings(BaseSettings):
     )
     enable_dev_routes: bool = True        # /api/intel/dev/* — off in production
     sse_heartbeat_s: float = 15.0
-    stub_step_delay_s: float = 0.35       # pacing of fixture investigation replay over SSE
+    agent_step_delay_s: float = 0.25      # demo pacing between agent steps (0 in tests); never changes results
+    run_inline: bool = False              # run investigations in the request thread (tests)
 
     @field_validator("database_url")
     @classmethod

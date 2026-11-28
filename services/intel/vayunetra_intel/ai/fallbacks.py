@@ -104,11 +104,15 @@ SOURCE_LABEL = {
     "traffic": "traffic", "construction_dust": "construction dust", "industry": "industry",
     "waste_burning": "waste burning", "biomass_burning": "biomass burning", "road_dust": "road dust",
     "natural_dust": "natural dust", "regional_transport": "regional transport", "household": "household fuel",
-    "other": "other sources",
+    "other": "other combustion such as festival fireworks",
 }
 
 
 # ---------- fallbacks
+def _fmt(x: Any) -> str:
+    return f"{x:g}" if isinstance(x, (int, float)) else str(x)
+
+
 def _supervisor(v: dict) -> dict:
     done = set(_load(v.get("completed")) or [])
     order = [["data_agent"], ["sensor_validation"], ["weather_transport", "source_attribution", "forecast_agent"],
@@ -130,7 +134,7 @@ def _explain(v: dict) -> dict:
         cites = " ".join(f"[{e}]" for e in h.get("evidence_for", [])[:4])
         against = h.get("evidence_against", [])
         text = (f"{lead}: {label} is a probable source, with an evidence-weighted contribution of "
-                f"{h.get('contribution_low')}–{h.get('contribution_high')} % and {h.get('strength')} strength. "
+                f"{_fmt(h.get('contribution_low'))}–{_fmt(h.get('contribution_high'))} % and {h.get('strength')} strength. "
                 f"Evidence suggests this from {cites or 'limited evidence'}")
         text += f"; evidence against: {' '.join(f'[{e}]' for e in against[:3])}." if against else "."
         out.append({"source": src, "text": text})

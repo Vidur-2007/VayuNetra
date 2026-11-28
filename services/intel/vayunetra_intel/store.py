@@ -10,7 +10,6 @@ from __future__ import annotations
 import copy
 import json
 import threading
-import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any
@@ -55,7 +54,7 @@ class StubStore:
             self.pollution_event: dict = _load("pollution_event")
             self.push_subscriptions: list[dict] = []
             self._template = copy.deepcopy(self.investigations[TEMPLATE_INV])
-            self.runs: dict[str, dict] = {}     # inv_id -> {started, steps, final}
+            self.event_stations: dict[str, list[str]] = {}     # incident id -> station ids of its events
 
     # ---------- runs
     def _rewrite(self, obj: Any, inc_id: str, inv_id: str) -> Any:
@@ -66,52 +65,18 @@ class StubStore:
         return json.loads(s)
 
     def start_run(self, incident: dict) -> str:
-        with self.lock:
-            inv_id = f"inv_{incident['id'].removeprefix('inc_')}_{uuid.uuid4().hex[:6]}"
-            final = self._rewrite(self._template, incident["id"], inv_id)
-            final["incident_id"] = incident["id"]
-            self.investigations[inv_id] = {"id": inv_id, "incident_id": incident["id"], "status": "running",
-                                           "steps": [], "evidence": [], "hypotheses": []}
-            self.runs[inv_id] = {"started": time.monotonic(), "started_wall": datetime.now(timezone.utc),
-                                 "steps": final["steps"], "final": final}
-            incident["investigation_id"] = inv_id
-            incident["status"] = "investigating"
-        self.refresh(inv_id)
-        return inv_id
+        """Start a LangGraph investigation (agents/runs.py) for the incident."""
+        from .agents import runs
+        inc = dict(incident)
+        inc["station_ids"] = self.event_stations.get(incident["id"], [])
+        return runs.start(inc)
 
     def refresh(self, inv_id: str) -> dict | None:
-        """Reveal the steps whose time has come; finish the run when all are out."""
-        with self.lock:
-            inv = self.investigations.get(inv_id)
-            run = self.runs.get(inv_id)
-            if inv is None or run is None or inv["status"] != "running":
-                return inv
-            delay = get_settings().stub_step_delay_s
-            total = len(run["steps"])
-            n = total if delay <= 0 else min(total, int((time.monotonic() - run["started"]) / delay) + 1)
-            if n > len(inv["steps"]):
-                for i in range(len(inv["steps"]), n):
-                    step = dict(run["steps"][i])
-                    step["at"] = (run["started_wall"] + timedelta(seconds=i * max(delay, 0))).isoformat(
-                        timespec="milliseconds").replace("+00:00", "Z")
-                    inv["steps"].append(step)
-            if n >= total:
-                final = run["final"]
-                for k in ("evidence", "hypotheses", "forecast", "episode", "portfolios"):
-                    if k in final:
-                        inv[k] = final[k]
-                inv["status"] = "awaiting_approval"
-                inc = self.incidents.get(inv["incident_id"])
-                if inc and inc["status"] == "investigating":
-                    inc["status"] = "awaiting_approval"
-                    intel_bus.publish("incident_updated", inc)
-            return inv
+        return self.investigations.get(inv_id)
 
     # ---------- incidents
     def list_incidents(self, status: str | None) -> list[dict]:
         with self.lock:
-            for inv_id in list(self.runs):
-                self.refresh(inv_id)
             rows = [i for i in self.incidents.values() if status is None or i["status"] == status]
             return sorted(rows, key=lambda i: i["detected_at"], reverse=True)
 
@@ -135,6 +100,8 @@ class StubStore:
                         and abs((parse_dt(inc["detected_at"]) - t).total_seconds()) <= 3 * 3600):
                     if event["value"] > inc["peak_value"]:
                         inc["peak_value"] = event["value"]
+                    stations = self.event_stations.setdefault(inc["id"], [])
+                    stations += [s for s in event.get("station_ids") or [] if s not in stations]
                     intel_bus.publish("incident_updated", inc)
                     return inc, False
             inc = {"id": f"inc_{event['id'].removeprefix('evt_')}", "kind": "spike", "ward_id": event["ward_id"],
@@ -144,11 +111,17 @@ class StubStore:
             if inc["id"] in self.incidents:
                 inc["id"] = f"{inc['id']}_{uuid.uuid4().hex[:4]}"
             self.incidents[inc["id"]] = inc
-            intel_bus.publish("incident_opened", inc)
-            self.start_run(inc)
-            return inc, True
+            self.event_stations[inc["id"]] = list(event.get("station_ids") or [])
+            intel_bus.publish("incident_opened", dict(inc))
+        self.start_run(inc)
+        return inc, True
 
     def approve(self, inc: dict, portfolio_id: str, note: str | None) -> dict:
+        from .agents import runs
+        if inc["investigation_id"] in runs.RUNS:
+            runs.resume(inc["investigation_id"], {"portfolio_id": portfolio_id, "note": note})
+            runs.wait(inc["investigation_id"])
+            return self.investigations[inc["investigation_id"]]
         with self.lock:
             inv = self.investigations[inc["investigation_id"]]
             pf = next(p for p in inv.get("portfolios", []) if p["id"] == portfolio_id)
@@ -201,7 +174,6 @@ class StubStore:
             inv = self.investigations.get(inc.get("investigation_id") or "")
             if status == "dismissed" and inv and inv["status"] in ("running", "awaiting_approval"):
                 inv["status"] = "finished"
-                self.runs.pop(inv["id"], None)
             intel_bus.publish("incident_updated", inc)
             return inc
 

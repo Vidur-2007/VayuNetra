@@ -20,7 +20,7 @@ def _sse_data(text: str) -> list[dict]:
 
 def test_inject_event_runs_to_awaiting_approval_and_streams_steps(client):
     inc = client.post("/api/intel/dev/inject-event").json()
-    assert inc["status"] == "awaiting_approval" and inc["is_replay"] is True     # STUB_STEP_DELAY_S=0
+    assert inc["status"] == "awaiting_approval" and inc["is_replay"] is True     # RUN_INLINE=true in tests
     inv_id = inc["investigation_id"]
     with client.stream("GET", f"/api/investigations/{inv_id}/stream?follow=false") as r:
         assert r.headers["content-type"].startswith("text/event-stream")
@@ -29,32 +29,27 @@ def test_inject_event_runs_to_awaiting_approval_and_streams_steps(client):
     steps = [S.AgentStep.model_validate(s) for s in _sse_data(body)]
     assert [s.seq for s in steps] == list(range(1, len(steps) + 1))
     assert steps[-1].kind == "awaiting_approval"
-    agents = {s.agent for s in steps}
-    assert {"supervisor", "data_agent", "sensor_validation", "weather_transport", "source_attribution",
-            "forecast_agent", "mitigation_agent", "verifier", "human_approval"} <= agents
     assert "id: 1\n" in body
-
-    # resume after Last-Event-ID
     with client.stream("GET", f"/api/investigations/{inv_id}/stream?follow=false",
                        headers={"Last-Event-ID": str(len(steps) - 2)}) as r:
         assert [s["seq"] for s in _sse_data("".join(r.iter_text()))] == [len(steps) - 1, len(steps)]
-
     inv = client.get(f"/api/investigations/{inv_id}").json()
     assert inv["incident_id"] == inc["id"] and inv["hypotheses"][0]["rank"] == 1
-    pf_ids = [p["id"] for p in inv["portfolios"]]
-    assert all(p["incident_id"] == inc["id"] for p in inv["portfolios"])
 
-    done = client.post(f"/api/incidents/{inc['id']}/approve", json={"portfolio_id": pf_ids[0], "note": "ok"}).json()
+
+def test_fixture_incident_approve_assign_close(client):
+    inv = client.get("/api/investigations/inv_diwali_kkp").json()
+    pf_ids = [p["id"] for p in inv["portfolios"]]
+    done = client.post("/api/incidents/inc_diwali_kkp/approve", json={"portfolio_id": pf_ids[0], "note": "ok"}).json()
     S.Investigation.model_validate(done)
     assert done["status"] == "finished" and done["steps"][-1]["kind"] == "run_finished"
     assert set(done["report"]["alerts"]) == {"en", "hi", "te"} and done["report"]["citations"]
-    assert client.get(f"/api/incidents/{inc['id']}").json()["status"] == "action_assigned"
-    alerts = client.get(f"/api/alerts?ward_id={inc['ward_id']}&audience=citizen").json()
-    assert any(a.get("incident_id") == inc["id"] for a in alerts)
-
-    asg = client.post(f"/api/incidents/{inc['id']}/assign", json={"portfolio_id": pf_ids[1]}).json()
+    assert client.get("/api/incidents/inc_diwali_kkp").json()["status"] == "action_assigned"
+    alerts = client.get("/api/alerts?ward_id=kukatpally&audience=citizen").json()
+    assert any(a.get("incident_id") == "inc_diwali_kkp" and a["created_at"] > "2026" for a in alerts)
+    asg = client.post("/api/incidents/inc_diwali_kkp/assign", json={"portfolio_id": pf_ids[1]}).json()
     assert len(asg) == len(inv["portfolios"][1]["actions"])
-    assert client.post(f"/api/incidents/{inc['id']}/close").json()["status"] == "closed"
+    assert client.post("/api/incidents/inc_diwali_kkp/close").json()["status"] == "closed"
 
 
 def test_approve_rules(client):

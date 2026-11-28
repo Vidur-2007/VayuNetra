@@ -8,7 +8,7 @@ TMP = tempfile.mkdtemp(prefix="vn-intel-test-")
 os.environ.update(
     PORTS_MODE="stub", DATABASE_URL=f"sqlite:///{Path(TMP, 'test.db').as_posix()}", GEMINI_API_KEY="",
     GROQ_API_KEY="", DEMO_MODE="false", FORCE_FAIL_GEMINI="false", FORCE_FAIL_GROQ="false",
-    STUB_STEP_DELAY_S="0", ENABLE_DEV_ROUTES="true", SSE_HEARTBEAT_S="15",
+    AGENT_STEP_DELAY_S="0", RUN_INLINE="true", ENABLE_DEV_ROUTES="true", SSE_HEARTBEAT_S="15",
 )
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
