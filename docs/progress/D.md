@@ -19,7 +19,7 @@ Legend: **Working** · **Partial** · **Mocked** · **Not built**. Checked in th
 
 | # | Task | Status | Notes |
 |---|---|---|---|
-| D1 | Onboarding (location/ward, language, alerts opt-in) | Partial | One-question-per-step flow built and persists to localStorage; not yet screenshot-reviewed at 360/768/1440 against master §12.9, no Taste-skill pass done yet |
+| D1 | Onboarding (location/ward, language, alerts opt-in) | Working | One-question-per-step flow, persists to localStorage; choice tiles get a press/entrance micro-animation (Taste skill rule 5) and a per-step fade/rise transition; reviewed at 360/768/1440 — no §12.9 items, equal centring, 44px targets held |
 | D2 | My Air | Partial | Big NAQI, forecast strip, cigarette-equivalent, precautions link, hotspots list and "Turn on alerts" all render from mocks; best-time-outside computed; nearby-hotspots list has no empty-state copy beyond the generic one; real hybrid-mode check pending (D11) |
 | D3 | Alerts | Partial | List + WhatsApp share working; school-commute alert **setup form** not built (card is a placeholder today) |
 | D4 | PWA | Partial | Manifest + service worker + icons in place and installable; Web Push subscribe endpoint is wired in `endpoints.ts` but no subscribe UI yet |
