@@ -1,0 +1,249 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4138,
+      17.4849
+     ],
+     [
+      78.4258,
+      17.4636
+     ],
+     [
+      78.4482,
+      17.4375
+     ],
+     [
+      78.4664,
+      17.4447
+     ]
+    ]
+   },
+   "properties": {
+    "id": "rd-fx-1",
+    "kind": "roads_major",
+    "name": "Major road (fixture) Kukatpally-Ameerpet",
+    "source": "fixture"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.4312,
+      17.3959
+     ],
+     [
+      78.476,
+      17.392
+     ],
+     [
+      78.5247,
+      17.3688
+     ],
+     [
+      78.5522,
+      17.3457
+     ]
+    ]
+   },
+   "properties": {
+    "id": "rd-fx-2",
+    "kind": "roads_major",
+    "name": "Major road (fixture) Mehdipatnam-LB Nagar",
+    "source": "fixture"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       78.428,
+       17.46
+      ],
+      [
+       78.44,
+       17.46
+      ],
+      [
+       78.44,
+       17.452
+      ],
+      [
+       78.428,
+       17.452
+      ],
+      [
+       78.428,
+       17.46
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "ind-fx-1",
+    "kind": "industrial",
+    "name": "Industrial area (fixture) near Sanathnagar",
+    "source": "fixture"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       78.554,
+       17.434
+      ],
+      [
+       78.566,
+       17.434
+      ],
+      [
+       78.566,
+       17.425
+      ],
+      [
+       78.554,
+       17.425
+      ],
+      [
+       78.554,
+       17.434
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "ind-fx-2",
+    "kind": "industrial",
+    "name": "Industrial area (fixture) near Nacharam",
+    "source": "fixture"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.429,
+     17.461
+    ]
+   },
+   "properties": {
+    "id": "con-fx-1",
+    "kind": "construction",
+    "name": "Construction site (fixture) near Moosapet",
+    "source": "fixture"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.352,
+     17.438
+    ]
+   },
+   "properties": {
+    "id": "con-fx-2",
+    "kind": "construction",
+    "name": "Construction site (fixture) near Gachibowli",
+    "source": "fixture"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.435,
+     17.4575
+    ]
+   },
+   "properties": {
+    "id": "sch-fx-1",
+    "kind": "school",
+    "name": "School (fixture) near Sanathnagar",
+    "source": "fixture"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.485,
+     17.539
+    ]
+   },
+   "properties": {
+    "id": "sch-fx-2",
+    "kind": "school",
+    "name": "School (fixture) near Kompally",
+    "source": "fixture"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.473,
+     17.363
+    ]
+   },
+   "properties": {
+    "id": "sch-fx-3",
+    "kind": "school",
+    "name": "School (fixture) near Charminar",
+    "source": "fixture"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.424,
+     17.465
+    ]
+   },
+   "properties": {
+    "id": "hos-fx-1",
+    "kind": "hospital",
+    "name": "Hospital (fixture) near Moosapet",
+    "source": "fixture"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.499,
+     17.438
+    ]
+   },
+   "properties": {
+    "id": "hos-fx-2",
+    "kind": "hospital",
+    "name": "Hospital (fixture) near Secunderabad",
+    "source": "fixture"
+   }
+  }
+ ]
+}

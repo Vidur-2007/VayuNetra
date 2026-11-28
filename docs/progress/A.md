@@ -1,0 +1,65 @@
+# Part A · Data & ML — progress
+
+Branch `feat/data-ai` (shared with Part B on laptop 1). Status per master §14: **Working / Partial / Mocked / Not built**, checked in the running app.
+Last update: 2026-11-28 · P0 complete.
+
+Run: `cd services/api && .venv/Scripts/python -m uvicorn vayunetra_api.main:app --port 8000` · tests: `.venv/Scripts/python -m pytest`
+
+## A-P0 · Own scaffold
+
+| # | Task | R/S | Status | Notes |
+|---|---|---|---|---|
+| A0.1 | `vayunetra_api` package: core config/db/errors/ratelimit/clock/events, main (CORS 5173/5174, `/api/health`), schemas, requirements, `.env.example` | R | Working | DB engine is lazy: the API runs without `DATABASE_URL` in fixtures mode |
+| A0.2 | `supabase/migrations/0001_core.sql` (PostGIS, pgvector, A tables, provenance columns, indexes) | R | Partial | Written; not yet applied — no Supabase `DATABASE_URL` on this machine. Apply with `scripts/apply_migrations.py` |
+| A0.3 | Every §8.1 endpoint served from `data/fixtures/*.json`; `tests/test_contract.py` | R | Mocked | All 22 routes return contract-exact fixtures (validated at startup and in tests). Mocked by design until P1 |
+| A0.4 | `engines/ports_impl.py` with §9.2 signatures | R | Working | All 13 raise `NotImplementedError` until filled; signatures tested against the spec |
+
+## A-P1 · Real data and the event
+
+| # | Task | R/S | Status | Notes |
+|---|---|---|---|---|
+| A1 | Geo layer: GHMC wards + OSM features, `/api/meta/*` | R | Mocked | Endpoints serve 30 demo wards (Voronoi of locality centroids) and fixture features |
+| A2 | Ingestion: OpenAQ, Open-Meteo weather + CAMS, FIRMS, provenance per row | R | Not built | |
+| A3 | Snapshots + stale fallback | R | Not built | `snapshots` table exists in 0001 |
+| A4 | NAQI engine (§11) + station/ward NAQI endpoints | R | Partial | `engines/naqi.py` + breakpoint tests done; endpoints still serve fixtures |
+| A5 | Sensor simulator + health checks | R | Not built | Fixtures include 2 simulated stations (one flatline) to show the shape |
+| A6 | Replay episodes + `/api/replay/*` | R | Partial | Virtual clock, start/step/stop/state and `replay_tick` work; episode index in `data/replay/episodes.json`; episode readings not built |
+| A7 | Anomaly engine → `pollution_event` | R | Not built | |
+| A8 | `/api/stream` SSE + `/api/events/recent` | R | Partial | SSE live (bus → stream, heartbeat 15 s, verified with replay_tick); `events/recent` from fixtures |
+| A9 | Hotspots (IDW grid + DBSCAN), `/api/hotspots`, `/api/air/grid` | R | Mocked | |
+| A10 | Fill `ports_impl.py`; document in contract-notes | R | Not built | |
+
+## A-P2 · Forecast and evaluation
+
+| # | Task | R/S | Status | Notes |
+|---|---|---|---|---|
+| A11 | Training dataset (Kaggle + archive weather + CAMS) | R | Not built | |
+| A12 | LightGBM quantile forecast PM2.5/PM10 | R | Not built | |
+| A13 | Baselines + metrics → `model_metrics` | R | Not built | `/api/trust/metrics` serves placeholder fixtures (split labelled "fixture") |
+| A14 | `/api/forecast` serving + CAMS fallback | R | Mocked | |
+| A15 | Episodes + graded stage, `/api/episodes` | R | Mocked | |
+| A16 | Weather-normalised trend + `ward_series`, `weather_normalised` ports | R | Not built | |
+| A17 | Wind field for leaflet-velocity | R | Mocked | Fixture is a valid leaflet-velocity U/V pair (6×5, 0.1°) |
+| A18 | Anomaly and episode evaluation | R | Not built | |
+| A19 | `/api/trust/sources` real values | R | Mocked | |
+| A20 | SHAP drivers (`explain=true`) | S | Mocked | `explain` toggles fixture drivers |
+| A21 | Weekly backtest + drift | S | Not built | |
+| A22 | Sensor placement suggestions | S | Not built | |
+
+## A-P3 · Completion
+
+| Item | Status |
+|---|---|
+| `services/api/scripts/demo_reset.py` | Not built |
+| `/api/air/now` < 300 ms cached | Not measured on live data (fixtures: ~3 ms) |
+| All R tasks Working | No |
+| `pytest` green | Yes — 148 passed |
+
+## Completion checklist
+- [ ] Every endpoint in master §8.1 returns contract-exact JSON with provenance (contract-exact: yes; real data: no)
+- [ ] Replay `diwali_2025` emits one `pollution_event` on the bus and `/api/stream`
+- [ ] NAQI matches CPCB examples in tests
+- [ ] Forecast metrics vs persistence and CAMS stored and served
+- [ ] Every port function in master §9.2 implemented in `ports_impl.py`
+- [ ] Works with network off (snapshots, stale flags)
+- [ ] `pytest` green; `docs/progress/A.md` final

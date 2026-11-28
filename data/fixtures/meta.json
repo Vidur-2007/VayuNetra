@@ -1,0 +1,5 @@
+{
+ "fixture_clock": "2026-11-28T06:30:00Z",
+ "generator": "build_fixtures@1",
+ "note": "Stub data for DATA_MODE=fixtures. Plausible, NOT measurements. Every provenance has lineage fixture:<file>."
+}

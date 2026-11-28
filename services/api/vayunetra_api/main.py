@@ -1,0 +1,45 @@
+"""VayuNetra Data API (Part A). Run from services/api:  uvicorn vayunetra_api.main:app --port 8000"""
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from slowapi.middleware import SlowAPIASGIMiddleware
+
+from . import __version__
+from . import fixtures as fx
+from .core import errors
+from .core.config import get_settings
+from .core.ratelimit import limiter
+from .routers import air, analysis, meta, replay, stream
+
+logging.basicConfig(level=logging.INFO, format='{"t":"%(asctime)s","lvl":"%(levelname)s","log":"%(name)s","msg":"%(message)s"}')
+logging.getLogger("httpx").setLevel(logging.WARNING)  # its INFO lines carry full request URLs (and API keys in query strings)
+log = logging.getLogger("vayunetra")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    settings = get_settings()
+    if settings.data_mode == "fixtures":
+        for name in fx.FIXTURES:  # fail fast if a fixture drifted from the contract
+            fx.load(name)
+    log.info("VayuNetra Data API %s started in %s mode", __version__, settings.data_mode)
+    yield
+
+
+app = FastAPI(title="VayuNetra Data API", version=__version__, lifespan=lifespan,
+              description="Part A: readings with provenance, Indian NAQI, forecasts, episodes, events, hotspots, replay.")
+app.state.limiter = limiter
+errors.install(app)
+app.add_middleware(SlowAPIASGIMiddleware)
+app.add_middleware(CORSMiddleware, allow_origins=get_settings().origins, allow_credentials=True,
+                   allow_methods=["*"], allow_headers=["*"])
+
+for r in (meta.router, air.router, analysis.router, replay.router, stream.router):
+    app.include_router(r)
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return {"name": "VayuNetra Data API", "version": __version__, "docs": "/docs", "health": "/api/health"}

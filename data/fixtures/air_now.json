@@ -1,0 +1,5972 @@
+[
+ {
+  "place": {
+   "ward_id": "W-SLP-01",
+   "name": "Gachibowli",
+   "lat": 17.4401,
+   "lng": 78.3489
+  },
+  "naqi": {
+   "value": 97,
+   "band": "satisfactory",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 76,
+    "pm10": 97,
+    "no2": 29,
+    "so2": 12,
+    "co": 32,
+    "o3": 45,
+    "nh3": 3
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.84,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 77.2,
+     "high": 116.8,
+     "note": "IDW from 4 nearest reference stations; nearest 2.7 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-central-university",
+    "pollutant": "pm25",
+    "value": 28.6,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "pm10",
+    "value": 53.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "no2",
+    "value": 15.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "so2",
+    "value": 6.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "co",
+    "value": 0.41,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "o3",
+    "value": 33.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "nh3",
+    "value": 8.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 1.9
+ },
+ {
+  "place": {
+   "ward_id": "W-SLP-02",
+   "name": "Kondapur",
+   "lat": 17.4699,
+   "lng": 78.3578
+  },
+  "naqi": {
+   "value": 98,
+   "band": "satisfactory",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 78,
+    "pm10": 98,
+    "no2": 30,
+    "so2": 13,
+    "co": 32,
+    "o3": 45,
+    "nh3": 3
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.84,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 78.0,
+     "high": 118.0,
+     "note": "IDW from 4 nearest reference stations; nearest 2.7 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-central-university",
+    "pollutant": "pm25",
+    "value": 28.6,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "pm10",
+    "value": 53.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "no2",
+    "value": 15.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "so2",
+    "value": 6.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "co",
+    "value": 0.41,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "o3",
+    "value": 33.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "nh3",
+    "value": 8.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 1.9
+ },
+ {
+  "place": {
+   "ward_id": "W-SLP-03",
+   "name": "Madhapur",
+   "lat": 17.4483,
+   "lng": 78.3915
+  },
+  "naqi": {
+   "value": 116,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 113,
+    "pm10": 116,
+    "no2": 42,
+    "so2": 16,
+    "co": 46,
+    "o3": 37,
+    "nh3": 4
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.77,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 92.0,
+     "high": 140.0,
+     "note": "IDW from 4 nearest reference stations; nearest 4.5 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "pm25",
+    "value": 149.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "pm10",
+    "value": 231.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "no2",
+    "value": 28.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "so2",
+    "value": 12.3,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "co",
+    "value": 0.77,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "o3",
+    "value": 21.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "nh3",
+    "value": 15.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 3.7
+ },
+ {
+  "place": {
+   "ward_id": "W-SLP-04",
+   "name": "Miyapur",
+   "lat": 17.4968,
+   "lng": 78.3614
+  },
+  "naqi": {
+   "value": 107,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 89,
+    "pm10": 107,
+    "no2": 33,
+    "so2": 18,
+    "co": 38,
+    "o3": 43,
+    "nh3": 4
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.76,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 83.2,
+     "high": 130.8,
+     "note": "IDW from 4 nearest reference stations; nearest 4.8 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-bollaram",
+    "pollutant": "pm25",
+    "value": 42.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-bollaram",
+    "pollutant": "pm10",
+    "value": 89.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-bollaram",
+    "pollutant": "no2",
+    "value": 18.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-bollaram",
+    "pollutant": "so2",
+    "value": 12.8,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-bollaram",
+    "pollutant": "co",
+    "value": 0.61,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-bollaram",
+    "pollutant": "o3",
+    "value": 31.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-bollaram",
+    "pollutant": "nh3",
+    "value": 10.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.6
+ },
+ {
+  "place": {
+   "ward_id": "W-SLP-05",
+   "name": "Lingampally",
+   "lat": 17.4925,
+   "lng": 78.317
+  },
+  "naqi": {
+   "value": 100,
+   "band": "satisfactory",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 80,
+    "pm10": 100,
+    "no2": 29,
+    "so2": 16,
+    "co": 34,
+    "o3": 44,
+    "nh3": 3
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.79,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 77.9,
+     "high": 122.1,
+     "note": "IDW from 4 nearest reference stations; nearest 4.0 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-central-university",
+    "pollutant": "pm25",
+    "value": 28.6,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "pm10",
+    "value": 53.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "no2",
+    "value": 15.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "so2",
+    "value": 6.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "co",
+    "value": 0.41,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "o3",
+    "value": 33.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-central-university",
+    "pollutant": "nh3",
+    "value": 8.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 1.9
+ },
+ {
+  "place": {
+   "ward_id": "W-KKP-01",
+   "name": "Kukatpally",
+   "lat": 17.4849,
+   "lng": 78.4138
+  },
+  "naqi": {
+   "value": 137,
+   "band": "moderate",
+   "dominant": "pm25",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 137,
+    "pm10": 123,
+    "no2": 47,
+    "so2": 20,
+    "co": 51,
+    "o3": 34,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.8,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 112.3,
+     "high": 161.7,
+     "note": "IDW from 4 nearest reference stations; nearest 3.8 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "pm25",
+    "value": 149.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "pm10",
+    "value": 231.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "no2",
+    "value": 28.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "so2",
+    "value": 12.3,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "co",
+    "value": 0.77,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "o3",
+    "value": 21.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "nh3",
+    "value": 15.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 3.7
+ },
+ {
+  "place": {
+   "ward_id": "W-KKP-02",
+   "name": "KPHB Colony",
+   "lat": 17.4935,
+   "lng": 78.399
+  },
+  "naqi": {
+   "value": 117,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 114,
+    "pm10": 117,
+    "no2": 42,
+    "so2": 19,
+    "co": 47,
+    "o3": 38,
+    "nh3": 4
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.73,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 91.3,
+     "high": 142.7,
+     "note": "IDW from 4 nearest reference stations; nearest 5.5 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "pm25",
+    "value": 149.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "pm10",
+    "value": 231.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "no2",
+    "value": 28.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "so2",
+    "value": 12.3,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "co",
+    "value": 0.77,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "o3",
+    "value": 21.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "nh3",
+    "value": 15.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 3.7
+ },
+ {
+  "place": {
+   "ward_id": "W-KKP-03",
+   "name": "Moosapet",
+   "lat": 17.4636,
+   "lng": 78.4258
+  },
+  "naqi": {
+   "value": 167,
+   "band": "moderate",
+   "dominant": "pm25",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 167,
+    "pm10": 132,
+    "no2": 51,
+    "so2": 21,
+    "co": 54,
+    "o3": 31,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.9,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 143.9,
+     "high": 190.1,
+     "note": "IDW from 4 nearest reference stations; nearest 1.2 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "pm25",
+    "value": 149.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "pm10",
+    "value": 231.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "no2",
+    "value": 28.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "so2",
+    "value": 12.3,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "co",
+    "value": 0.77,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "o3",
+    "value": 21.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "nh3",
+    "value": 15.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 3.7
+ },
+ {
+  "place": {
+   "ward_id": "W-KKP-04",
+   "name": "Kompally",
+   "lat": 17.536,
+   "lng": 78.487
+  },
+  "naqi": {
+   "value": 107,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 90,
+    "pm10": 107,
+    "no2": 34,
+    "so2": 13,
+    "co": 51,
+    "o3": 40,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.91,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 88.9,
+     "high": 125.1,
+     "note": "IDW from 4 nearest reference stations; nearest 1.0 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-kompally",
+    "pollutant": "pm25",
+    "value": 37.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "pm10",
+    "value": 81.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "no2",
+    "value": 19.3,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "so2",
+    "value": 7.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "co",
+    "value": 0.72,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "o3",
+    "value": 28.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "nh3",
+    "value": 12.8,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.4
+ },
+ {
+  "place": {
+   "ward_id": "W-KHB-01",
+   "name": "Jubilee Hills",
+   "lat": 17.4325,
+   "lng": 78.4071
+  },
+  "naqi": {
+   "value": 127,
+   "band": "moderate",
+   "dominant": "pm25",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 127,
+    "pm10": 120,
+    "no2": 47,
+    "so2": 17,
+    "co": 52,
+    "o3": 35,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.8,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 103.1,
+     "high": 150.9,
+     "note": "IDW from 4 nearest reference stations; nearest 3.8 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "pm25",
+    "value": 149.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "pm10",
+    "value": 231.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "no2",
+    "value": 28.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "so2",
+    "value": 12.3,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "co",
+    "value": 0.77,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "o3",
+    "value": 21.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-sanathnagar",
+    "pollutant": "nh3",
+    "value": 15.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 3.7
+ },
+ {
+  "place": {
+   "ward_id": "W-KHB-02",
+   "name": "Banjara Hills",
+   "lat": 17.4156,
+   "lng": 78.4347
+  },
+  "naqi": {
+   "value": 116,
+   "band": "moderate",
+   "dominant": "pm25",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 116,
+    "pm10": 116,
+    "no2": 53,
+    "so2": 14,
+    "co": 60,
+    "o3": 34,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.85,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 95.1,
+     "high": 136.9,
+     "note": "IDW from 4 nearest reference stations; nearest 2.4 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm25",
+    "value": 41.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm10",
+    "value": 86.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "no2",
+    "value": 31.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "so2",
+    "value": 6.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "co",
+    "value": 0.91,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "o3",
+    "value": 24.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "nh3",
+    "value": 13.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-KHB-03",
+   "name": "Ameerpet",
+   "lat": 17.4375,
+   "lng": 78.4482
+  },
+  "naqi": {
+   "value": 133,
+   "band": "moderate",
+   "dominant": "pm25",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 133,
+    "pm10": 122,
+    "no2": 52,
+    "so2": 16,
+    "co": 59,
+    "o3": 33,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.85,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 110.7,
+     "high": 155.3,
+     "note": "IDW from 4 nearest reference stations; nearest 2.4 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm25",
+    "value": 41.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm10",
+    "value": 86.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "no2",
+    "value": 31.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "so2",
+    "value": 6.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "co",
+    "value": 0.91,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "o3",
+    "value": 24.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "nh3",
+    "value": 13.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-KHB-04",
+   "name": "Mehdipatnam",
+   "lat": 17.3959,
+   "lng": 78.4312
+  },
+  "naqi": {
+   "value": 115,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 112,
+    "pm10": 115,
+    "no2": 49,
+    "so2": 14,
+    "co": 57,
+    "o3": 34,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.8,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 92.3,
+     "high": 137.7,
+     "note": "IDW from 4 nearest reference stations; nearest 3.7 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm25",
+    "value": 41.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm10",
+    "value": 86.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "no2",
+    "value": 31.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "so2",
+    "value": 6.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "co",
+    "value": 0.91,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "o3",
+    "value": 24.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "nh3",
+    "value": 13.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-KHB-05",
+   "name": "Tolichowki",
+   "lat": 17.3986,
+   "lng": 78.414
+  },
+  "naqi": {
+   "value": 115,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 109,
+    "pm10": 115,
+    "no2": 45,
+    "so2": 14,
+    "co": 52,
+    "o3": 36,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.75,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 90.2,
+     "high": 139.8,
+     "note": "IDW from 4 nearest reference stations; nearest 5.0 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm25",
+    "value": 41.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm10",
+    "value": 86.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "no2",
+    "value": 31.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "so2",
+    "value": 6.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "co",
+    "value": 0.91,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "o3",
+    "value": 24.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "nh3",
+    "value": 13.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-KHB-06",
+   "name": "Nampally",
+   "lat": 17.389,
+   "lng": 78.468
+  },
+  "naqi": {
+   "value": 114,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 107,
+    "pm10": 114,
+    "no2": 48,
+    "so2": 14,
+    "co": 57,
+    "o3": 35,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.82,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 91.9,
+     "high": 136.1,
+     "note": "IDW from 4 nearest reference stations; nearest 3.3 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm25",
+    "value": 41.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm10",
+    "value": 86.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "no2",
+    "value": 31.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "so2",
+    "value": 6.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "co",
+    "value": 0.91,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "o3",
+    "value": 24.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "nh3",
+    "value": 13.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-SEC-01",
+   "name": "Secunderabad",
+   "lat": 17.4399,
+   "lng": 78.4983
+  },
+  "naqi": {
+   "value": 117,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 115,
+    "pm10": 117,
+    "no2": 50,
+    "so2": 16,
+    "co": 57,
+    "o3": 35,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.75,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 92.1,
+     "high": 141.9,
+     "note": "IDW from 4 nearest reference stations; nearest 5.0 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm25",
+    "value": 41.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm10",
+    "value": 86.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "no2",
+    "value": 31.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "so2",
+    "value": 6.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "co",
+    "value": 0.91,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "o3",
+    "value": 24.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "nh3",
+    "value": 13.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-SEC-02",
+   "name": "Begumpet",
+   "lat": 17.4447,
+   "lng": 78.4664
+  },
+  "naqi": {
+   "value": 128,
+   "band": "moderate",
+   "dominant": "pm25",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 128,
+    "pm10": 120,
+    "no2": 53,
+    "so2": 16,
+    "co": 59,
+    "o3": 33,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.82,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 105.0,
+     "high": 151.0,
+     "note": "IDW from 4 nearest reference stations; nearest 3.2 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm25",
+    "value": 41.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm10",
+    "value": 86.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "no2",
+    "value": 31.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "so2",
+    "value": 6.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "co",
+    "value": 0.91,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "o3",
+    "value": 24.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "nh3",
+    "value": 13.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-SEC-03",
+   "name": "Tarnaka",
+   "lat": 17.4281,
+   "lng": 78.539
+  },
+  "naqi": {
+   "value": 112,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 99,
+    "pm10": 112,
+    "no2": 45,
+    "so2": 19,
+    "co": 50,
+    "o3": 38,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.86,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 91.8,
+     "high": 132.2,
+     "note": "IDW from 4 nearest reference stations; nearest 2.2 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "pm25",
+    "value": 44.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "pm10",
+    "value": 86.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "no2",
+    "value": 24.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "so2",
+    "value": 11.3,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "co",
+    "value": 0.67,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "o3",
+    "value": 27.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "nh3",
+    "value": 14.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.6
+ },
+ {
+  "place": {
+   "ward_id": "W-SEC-04",
+   "name": "Malkajgiri",
+   "lat": 17.453,
+   "lng": 78.528
+  },
+  "naqi": {
+   "value": 114,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 106,
+    "pm10": 114,
+    "no2": 47,
+    "so2": 18,
+    "co": 52,
+    "o3": 36,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.78,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 90.5,
+     "high": 137.5,
+     "note": "IDW from 4 nearest reference stations; nearest 4.3 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "pm25",
+    "value": 44.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "pm10",
+    "value": 86.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "no2",
+    "value": 24.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "so2",
+    "value": 11.3,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "co",
+    "value": 0.67,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "o3",
+    "value": 27.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "nh3",
+    "value": 14.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.6
+ },
+ {
+  "place": {
+   "ward_id": "W-SEC-05",
+   "name": "Alwal",
+   "lat": 17.503,
+   "lng": 78.509
+  },
+  "naqi": {
+   "value": 113,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 100,
+    "pm10": 113,
+    "no2": 41,
+    "so2": 16,
+    "co": 52,
+    "o3": 38,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.74,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 88.1,
+     "high": 137.9,
+     "note": "IDW from 4 nearest reference stations; nearest 5.3 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-kompally",
+    "pollutant": "pm25",
+    "value": 37.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "pm10",
+    "value": 81.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "no2",
+    "value": 19.3,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "so2",
+    "value": 7.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "co",
+    "value": 0.72,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "o3",
+    "value": 28.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-kompally",
+    "pollutant": "nh3",
+    "value": 12.8,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.4
+ },
+ {
+  "place": {
+   "ward_id": "W-CHR-01",
+   "name": "Charminar",
+   "lat": 17.3616,
+   "lng": 78.4747
+  },
+  "naqi": {
+   "value": 112,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 103,
+    "pm10": 112,
+    "no2": 41,
+    "so2": 14,
+    "co": 50,
+    "o3": 36,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.84,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 90.8,
+     "high": 133.2,
+     "note": "IDW from 4 nearest reference stations; nearest 2.8 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "pm25",
+    "value": 44.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "pm10",
+    "value": 84.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "no2",
+    "value": 19.6,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "so2",
+    "value": 8.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "co",
+    "value": 0.63,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "o3",
+    "value": 25.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "nh3",
+    "value": 13.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.7
+ },
+ {
+  "place": {
+   "ward_id": "W-CHR-02",
+   "name": "Falaknuma",
+   "lat": 17.3313,
+   "lng": 78.473
+  },
+  "naqi": {
+   "value": 110,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 100,
+    "pm10": 110,
+    "no2": 39,
+    "so2": 14,
+    "co": 48,
+    "o3": 36,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.83,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 88.5,
+     "high": 131.5,
+     "note": "IDW from 4 nearest reference stations; nearest 3.1 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "pm25",
+    "value": 44.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "pm10",
+    "value": 84.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "no2",
+    "value": 19.6,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "so2",
+    "value": 8.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "co",
+    "value": 0.63,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "o3",
+    "value": 25.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "nh3",
+    "value": 13.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.7
+ },
+ {
+  "place": {
+   "ward_id": "W-CHR-03",
+   "name": "Malakpet",
+   "lat": 17.373,
+   "lng": 78.5
+  },
+  "naqi": {
+   "value": 114,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 106,
+    "pm10": 114,
+    "no2": 47,
+    "so2": 14,
+    "co": 56,
+    "o3": 35,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.91,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 95.3,
+     "high": 132.7,
+     "note": "IDW from 4 nearest reference stations; nearest 1.0 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "pm25",
+    "value": 49.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "pm10",
+    "value": 88.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "no2",
+    "value": 27.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "so2",
+    "value": 7.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "co",
+    "value": 0.81,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "o3",
+    "value": 24.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "nh3",
+    "value": 14.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-CHR-04",
+   "name": "Attapur",
+   "lat": 17.3724,
+   "lng": 78.4307
+  },
+  "naqi": {
+   "value": 112,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 105,
+    "pm10": 112,
+    "no2": 42,
+    "so2": 14,
+    "co": 50,
+    "o3": 35,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.82,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 90.1,
+     "high": 133.9,
+     "note": "IDW from 4 nearest reference stations; nearest 3.3 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "pm25",
+    "value": 44.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "pm10",
+    "value": 84.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "no2",
+    "value": 19.6,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "so2",
+    "value": 8.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "co",
+    "value": 0.63,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "o3",
+    "value": 25.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-zoo-park",
+    "pollutant": "nh3",
+    "value": 13.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.7
+ },
+ {
+  "place": {
+   "ward_id": "W-CHR-05",
+   "name": "Abids",
+   "lat": 17.392,
+   "lng": 78.476
+  },
+  "naqi": {
+   "value": 114,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 108,
+    "pm10": 114,
+    "no2": 49,
+    "so2": 14,
+    "co": 57,
+    "o3": 35,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.81,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 91.7,
+     "high": 136.3,
+     "note": "IDW from 4 nearest reference stations; nearest 3.4 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm25",
+    "value": 41.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm10",
+    "value": 86.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "no2",
+    "value": 31.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "so2",
+    "value": 6.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "co",
+    "value": 0.91,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "o3",
+    "value": 24.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "nh3",
+    "value": 13.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-CHR-06",
+   "name": "Himayatnagar",
+   "lat": 17.401,
+   "lng": 78.487
+  },
+  "naqi": {
+   "value": 113,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 103,
+    "pm10": 113,
+    "no2": 49,
+    "so2": 14,
+    "co": 57,
+    "o3": 35,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.8,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 90.5,
+     "high": 135.5,
+     "note": "IDW from 4 nearest reference stations; nearest 3.6 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm25",
+    "value": 41.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "pm10",
+    "value": 86.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "no2",
+    "value": 31.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "so2",
+    "value": 6.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "co",
+    "value": 0.91,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "o3",
+    "value": 24.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-somajiguda",
+    "pollutant": "nh3",
+    "value": 13.5,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-LBN-01",
+   "name": "LB Nagar",
+   "lat": 17.3457,
+   "lng": 78.5522
+  },
+  "naqi": {
+   "value": 113,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 103,
+    "pm10": 113,
+    "no2": 46,
+    "so2": 15,
+    "co": 54,
+    "o3": 36,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.73,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 87.8,
+     "high": 138.2,
+     "note": "IDW from 4 nearest reference stations; nearest 5.4 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "pm25",
+    "value": 49.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "pm10",
+    "value": 88.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "no2",
+    "value": 27.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "so2",
+    "value": 7.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "co",
+    "value": 0.81,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "o3",
+    "value": 24.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "nh3",
+    "value": 14.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-LBN-02",
+   "name": "Dilsukhnagar",
+   "lat": 17.3688,
+   "lng": 78.5247
+  },
+  "naqi": {
+   "value": 114,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 106,
+    "pm10": 114,
+    "no2": 47,
+    "so2": 14,
+    "co": 56,
+    "o3": 35,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.88,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 94.4,
+     "high": 133.6,
+     "note": "IDW from 4 nearest reference stations; nearest 1.6 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "pm25",
+    "value": 49.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "pm10",
+    "value": 88.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "no2",
+    "value": 27.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "so2",
+    "value": 7.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "co",
+    "value": 0.81,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "o3",
+    "value": 24.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "nh3",
+    "value": 14.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-LBN-03",
+   "name": "Saroornagar",
+   "lat": 17.353,
+   "lng": 78.532
+  },
+  "naqi": {
+   "value": 113,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 104,
+    "pm10": 113,
+    "no2": 46,
+    "so2": 14,
+    "co": 56,
+    "o3": 35,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.82,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 91.1,
+     "high": 134.9,
+     "note": "IDW from 4 nearest reference stations; nearest 3.2 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "pm25",
+    "value": 49.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "pm10",
+    "value": 88.2,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "no2",
+    "value": 27.0,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "so2",
+    "value": 7.9,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "co",
+    "value": 0.81,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "o3",
+    "value": 24.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-new-malakpet",
+    "pollutant": "nh3",
+    "value": 14.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.8
+ },
+ {
+  "place": {
+   "ward_id": "W-LBN-04",
+   "name": "Uppal",
+   "lat": 17.4058,
+   "lng": 78.5591
+  },
+  "naqi": {
+   "value": 112,
+   "band": "moderate",
+   "dominant": "pm10",
+   "sufficient": true,
+   "sub_indices": {
+    "pm25": 98,
+    "pm10": 112,
+    "no2": 44,
+    "so2": 19,
+    "co": 50,
+    "o3": 38,
+    "nh3": 5
+   },
+   "provenance": {
+    "origin": "interpolated",
+    "provider": "vayunetra-idw@v0",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "24h",
+    "quality_score": 0.85,
+    "uncertainty": {
+     "kind": "interval",
+     "low": 91.2,
+     "high": 132.8,
+     "note": "IDW from 4 nearest reference stations; nearest 2.6 km"
+    }
+   }
+  },
+  "readings": [
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "pm25",
+    "value": 44.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "pm10",
+    "value": 86.4,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "no2",
+    "value": 24.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "so2",
+    "value": 11.3,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "co",
+    "value": 0.67,
+    "unit": "mg/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "o3",
+    "value": 27.1,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   },
+   {
+    "station_id": "st-nacharam",
+    "pollutant": "nh3",
+    "value": 14.7,
+    "unit": "ug/m3",
+    "provenance": {
+     "origin": "observed",
+     "provider": "openaq",
+     "is_simulated": false,
+     "generated_at": "2026-11-28T06:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "fixture:air_now.json"
+     ],
+     "observed_at": "2026-11-28T06:30:00Z",
+     "averaging_period": "1h",
+     "quality_score": 0.92
+    }
+   }
+  ],
+  "weather": {
+   "temp_c": 28.4,
+   "rh": 48,
+   "wind_speed_ms": 2.4,
+   "wind_dir_deg": 75,
+   "pressure_hpa": 1013.2,
+   "blh_m": 820,
+   "precip_mm": 0,
+   "provenance": {
+    "origin": "modelled",
+    "provider": "open-meteo-weather",
+    "is_simulated": false,
+    "generated_at": "2026-11-28T06:30:00Z",
+    "resolution": "grid-11km",
+    "lineage": [
+     "fixture:air_now.json"
+    ],
+    "observed_at": "2026-11-28T06:30:00Z",
+    "averaging_period": "1h"
+   }
+  },
+  "cigarettes_equiv": 2.6
+ }
+]

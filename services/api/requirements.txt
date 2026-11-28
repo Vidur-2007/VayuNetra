@@ -1,0 +1,11 @@
+# Part A · VayuNetra Data API (services/api). Python 3.10+.
+# P0 scaffold. ML and ingestion packages (pandas, scikit-learn, lightgbm, apscheduler, ...) are added by the tasks that need them.
+fastapi>=0.114
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+httpx>=0.27
+sqlalchemy>=2.0.30
+psycopg[binary]>=3.2
+slowapi>=0.1.9
+pytest>=8.2,<9   # pytest 9.2 crashes at session start (INTERNALERROR NodeId._str_cache)
