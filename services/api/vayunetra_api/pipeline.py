@@ -36,8 +36,13 @@ def process(store: Store, upto: datetime, detect_from: datetime | None = None) -
             store.derived["detect_from"] = hour_floor(detect_from)
     if since is not None and since >= upto:
         return
+    from .engines import anomaly
     simulator.run(store, since, upto)
-    health.check_all(store, upto)
+    detect_from = store.derived.get("detect_from")
+    for h in hours_between(since, upto):        # first live run: only the latest hour is scanned
+        health.check_all(store, h)
+        if detect_from is None or h >= detect_from:
+            anomaly.detect(store, h)
     airquality.compute_all(store, upto)
     with store.lock:
         store.processed_until = upto

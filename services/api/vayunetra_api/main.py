@@ -26,6 +26,7 @@ async def lifespan(app: FastAPI):
     log.info("VayuNetra Data API %s started in %s mode", __version__, settings.data_mode)
     if settings.data_mode == "live":
         from . import persist, store
+        from .engines import anomaly  # noqa: F401  (imports scikit-learn now, not on the first replay step)
         from .ingest import runner
         persist.submit("wards", persist.ward_rows())
         if settings.enable_scheduler:

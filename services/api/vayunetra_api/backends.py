@@ -211,6 +211,14 @@ class LiveBackend(FixtureBackend):
             fires = list(st.fires.values())
         return sorted((f for f in fires if since < clock.parse(f.detected_at) <= clock.now()), key=lambda f: f.detected_at)
 
+    def events_recent(self, hours: int) -> list[s.PollutionEvent]:
+        now = clock.now()
+        since = now - timedelta(hours=hours)
+        st = store.current()
+        with st.lock:
+            evs = list(st.events)
+        return sorted((e for e in evs if since < clock.parse(e.detected_at) <= now), key=lambda e: e.detected_at)
+
     def sources(self) -> list[s.SourceStatus]:
         now = clock.now()
         st = store.current()
