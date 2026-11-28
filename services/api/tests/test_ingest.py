@@ -126,7 +126,7 @@ def test_live_endpoints_after_ingest(rec, keys, client):
         w = client.get("/api/weather/now?lat=17.44&lng=78.47")
         assert w.status_code == 200 and s.Weather.model_validate(w.json()).provenance.origin == "modelled"
         stations = client.get("/api/air/stations").json()
-        assert {x["id"] for x in stations if x["kind"] != "grid"} == {"openaq-101", "openaq-202"}
+        assert {x["id"] for x in stations if x["kind"] not in ("grid", "simulated")} == {"openaq-101", "openaq-202"}
         ser = client.get("/api/air/series?station_id=openaq-101&pollutant=pm25&hours=3").json()
         assert len(ser) == 2  # hourly means are labelled by their start hour: 2 complete hours in a 3 h window
         assert len(client.get("/api/fires?since_h=24").json()) == 2
