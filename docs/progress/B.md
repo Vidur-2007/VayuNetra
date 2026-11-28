@@ -21,7 +21,7 @@ Last updated: 2026-11-28 (end of B-P0)
 |---|---|---|---|---|
 | B1 | Tools `tools/*.py` via ports | R | Working | All 14 tools in `tools/` registry, tested with stub ports (`tests/test_tools.py`). Traffic is simulated and labelled; `search_regulations` uses curated excerpts in `data/regulations/excerpts.json` until B12 |
 | B2 | Evidence fusion `engines/evidence.py` | R | Working | 11 deterministic signals → Evidence with supports/contradicts, strength and lineage; softmax evidence scores; missing-evidence lists. One test scenario per category + determinism (`tests/test_evidence.py`) |
-| B3 | Attribution `engines/attribution.py` (XGBoost on synthetic events) | R | Not built | |
+| B3 | Attribution `engines/attribution.py` (XGBoost on synthetic events) | R | Working | 3 000 synthetic events (`data/synthetic_events/make_events.py`, 6 % label noise, missing values). XGBoost + temperature calibration; **synthetic test split: top-1 0.84, top-3 0.93** (majority baseline 0.18). Blend α=0.5 with evidence scores; ranges widen with weaker strength; TreeSHAP top features; metrics in `intel_metrics` and `/api/intel/metrics`. Not field-validated |
 | B4 | LangGraph graph `agents/graph.py` | R | Not built | Stub store replays a fixture run over SSE meanwhile |
 | B5 | Event intake `on_pollution_event` (dedupe, start run; stub + http subscriber) | R | Not built | Stub version exists (dedupe same ward + pollutant ≤ 3 h, inject-event); A-stream subscriber not built |
 | B6 | Incident + investigation APIs, SSE with heartbeat, `/api/intel/stream` | R | Not built | Endpoints answer from the stub store |

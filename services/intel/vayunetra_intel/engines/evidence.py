@@ -347,4 +347,8 @@ def missing_evidence(ctx: dict, f: dict) -> dict[str, list[str]]:
     m["road_dust"].append("Road silt-loading survey")
     m["household"].append("Household fuel-use survey for the ward")
     m["other"].append("Chemical speciation (potassium, metals) to identify firework or other smoke")
+    m["waste_burning"].append("Field check of the reported burning spot")
+    for c, items in m.items():
+        if not items:
+            items.append("A second independent measurement (e.g. a mobile monitoring run)")
     return m
