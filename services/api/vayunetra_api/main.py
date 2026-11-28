@@ -21,9 +21,8 @@ log = logging.getLogger("vayunetra")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
-    if settings.data_mode == "fixtures":
-        for name in fx.FIXTURES:  # fail fast if a fixture drifted from the contract
-            fx.load(name)
+    for name in fx.FIXTURES:  # fail fast if a fixture drifted from the contract (live mode falls back to some)
+        fx.load(name)
     log.info("VayuNetra Data API %s started in %s mode", __version__, settings.data_mode)
     yield
 

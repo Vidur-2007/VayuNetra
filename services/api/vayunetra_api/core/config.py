@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=str(API_DIR / ".env"), extra="ignore")
 
     # fixtures = every endpoint served from data/fixtures (P0); live = ingestion + engines (P1 onwards)
-    data_mode: Literal["fixtures", "live"] = "fixtures"
+    data_mode: Literal["fixtures", "live"] = "live"
 
     database_url: str = ""                  # Supabase Session pooler URI; empty = no database (fixtures mode)
     supabase_url: str = ""
