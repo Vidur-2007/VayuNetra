@@ -22,6 +22,7 @@ import type {
 } from '@/contract/types';
 import type { Query, Service } from '@/lib/api/client';
 import { DEMO_INCIDENT_ID, db, fixture, openDemoIncident, publish, recording, setIncident } from './db';
+import { emptyLike, mockFlags } from './flags';
 
 export class MockHttpError extends Error {
   status: number;
@@ -327,7 +328,13 @@ export async function runMock(service: Service, method: string, path: string, qu
   for (const r of routes) {
     if (r.service !== service || r.method !== method) continue;
     const m = r.re.exec(path);
-    if (m) return r.handler({ params: m.slice(1).map(decodeURIComponent), query, body: (body ?? {}) as Record<string, unknown> });
+    if (!m) continue;
+    if (mockFlags.failsFor(path)) throw new MockHttpError(500, 'internal_error', `Injected failure for ${path} (vn.mock.fail)`);
+    const out = await r.handler({ params: m.slice(1).map(decodeURIComponent), query, body: (body ?? {}) as Record<string, unknown> });
+    // Always a copy: mock state is mutated in place, and the query cache must never share its references.
+    return structuredClone(mockFlags.emptyFor(path) ? emptyLike(out) : out);
   }
   throw new MockHttpError(404, 'not_found', `mock has no route ${method} ${service}:${path}`);
 }
+
+export { mockFlags } from './flags';

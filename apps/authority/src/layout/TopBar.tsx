@@ -117,7 +117,7 @@ export function TopBar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () 
           <span className="hidden sm:inline">{t('shell.search')}</span>
           <span className="sm:hidden">{t('shell.search_short')}</span>
         </span>
-        <kbd className="tabular border-line ml-auto hidden rounded-[4px] border px-1.5 text-[12px] md:inline">{isMac ? '⌘' : 'Ctrl'} K</kbd>
+        <kbd className="tabular border-line ml-auto hidden rounded-[4px] border px-1.5 text-[12px] whitespace-nowrap lg:inline">{isMac ? '⌘' : 'Ctrl'} K</kbd>
       </button>
       <div className="ml-auto flex items-center gap-2 md:gap-3">
         <ReplayIndicator />

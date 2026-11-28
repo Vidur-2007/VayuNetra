@@ -74,7 +74,7 @@ const sleep = (ms: number, signal?: AbortSignal) =>
 
 async function viaMock<T>(service: Service, method: string, path: string, query: Query | undefined, body: unknown, signal?: AbortSignal): Promise<T> {
   const m = await loadMocks();
-  await sleep(180 + Math.floor(Math.random() * 320), signal);
+  await sleep(180 + Math.floor(Math.random() * 320) + (m.mockFlags?.slowMs() ?? 0), signal);
   try {
     return (await m.runMock(service, method, path, query ?? {}, body)) as T;
   } catch (e) {

@@ -2,11 +2,14 @@
 import { Popover } from 'radix-ui';
 import type { Provenance } from '@/contract/types';
 import { ageLabel, fmtDateTime } from '@/lib/format';
+import { useNowFor } from '@/lib/clock';
 import { cn } from '@/lib/utils';
 import { OriginBadge } from './OriginBadge';
 
 export function ProvenanceChip({ p, now, className }: { p: Provenance; now?: number; className?: string }) {
   const at = p.observed_at ?? p.generated_at;
+  const replayNow = useNowFor(p.origin);
+  now = now ?? replayNow;
   const u = p.uncertainty;
   return (
     <Popover.Root>

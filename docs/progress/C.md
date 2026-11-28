@@ -12,7 +12,9 @@ npm run dev                 # http://localhost:5174/authority/ (mock mode by def
 npm run build               # tsc -b + vite build
 npm run test:e2e            # Playwright: chromium, msedge (if installed), mobile-chrome
 npm run sync:fixtures       # refresh mocks from origin/feat/data-ai and origin/feat/intel
+scripts/shots.sh shots "" forecast   # Playwright CLI screenshots at 360/768/1440 (dev server running)
 ```
+Mock switches for testing states (localStorage): `vn.mock.fail`, `vn.mock.empty` (comma-separated path prefixes), `vn.mock.slow` (ms), `vn.mock.speed` (recorded-stream playback). See `src/mocks/flags.ts`.
 Modes: copy `.env.example` to `.env.local`, then set `VITE_API_MODE=mock|hybrid|live`, `VITE_DATA_API` and `VITE_INTEL_API`.
 
 ## Phase status
@@ -20,7 +22,7 @@ Modes: copy `.env.example` to `.env.local`, then set `VITE_API_MODE=mock|hybrid|
 | Phase | Exit check | Status |
 |---|---|---|
 | C-P0 · toolkit + scaffold | `npm run dev` shows the shell and all six routes in mock mode; build and smoke test green | **Met** (2026-11-28). Smoke tests are green on chromium and mobile-chrome; msedge has not run because Edge is not installed on laptop 2 (see C0.7) |
-| C-P1 · core screens | City Map, Command Center and Forecast in mock mode with every state; screenshots at 360/768/1440 | Not started |
+| C-P1 · core screens | City Map, Command Center and Forecast in mock mode with every state; screenshots at 360/768/1440 | In progress: C1, C2 done |
 | C-P2 · decisions and trust | C5–C9 | Not started |
 | C-P3 · completion | Playwright suite + Impeccable pass | Not started |
 
@@ -35,8 +37,8 @@ Modes: copy `.env.example` to `.env.local`, then set `VITE_API_MODE=mock|hybrid|
 | C0.5 | Shared components | R | Working | NaqiChip, OriginBadge, ProvenanceChip, StateViews (loading/empty/error+retry/stale + `QueryView`), KpiTile, RangeBar, PageTransition |
 | C0.6 | Layout | R | Working | Left nav (6 items, icon + word, mobile sheet), top bar (search, replay indicator, live dot, notifications), Ctrl/⌘K palette (pages, wards, incidents), mock-data badge, demo sign-in |
 | C0.7 | Playwright config + smoke test | R | Working | Projects `chromium`, `msedge`, `mobile-chrome` (360 px). 3 smoke tests pass on chromium and mobile-chrome. **msedge has not run:** Edge is not installed and Playwright's installer needs `sudo`. Run `sudo npx playwright install msedge` once on laptop 2; until then the config prints a warning and skips that project |
-| C1 | City Map | R | Partial | Full-screen map, ward NAQI choropleth, stations, KPI strip, legend, ward focus from search. Remaining: layer toggles (heatmap, hotspots, fires, industry, construction, schools, hospitals, wind particles), drawer with provenance, "Open incident" |
-| C2 | Live updates | R | Partial | Data and intel streams subscribed. `incident_opened` raises a toast and a notification. The replay indicator follows `replay_tick`. The mock stream opens the Diwali incident without a refresh. Remaining: one-time hotspot pulse |
+| C1 | City Map | R | Working | All 11 layers from mocks: ward NAQI choropleth, PM2.5 heatmap (leaflet.heat, AQI-band gradient), hotspots (severity outline, exposure priority), industry, construction, schools and hospitals (clustered), fires, stations (NAQI fill, health glyph, dashed ring = simulated), open incidents, wind particles (leaflet-velocity; paused under reduced motion). Layer panel doubles as the symbol legend; each row shows loading / count / None / Failed · Retry. KPI strip with origin badge and age. Right drawer for ward, station (24 h PM2.5 sparkline), hotspot (factor table, sensitive sites), fire, incident and OSM feature, with provenance chips and "Open incident". States: map skeleton, per-layer error + retry, whole-map error + retry, empty layers, stale banner (> 90 min or snapshot). Tests: `e2e/city-map.spec.ts` |
+| C2 | Live updates | R | Working | Data + intel streams. `incident_opened` → toast with Open, notification, incident list refetch, and a single-run pulse at the incident (no loop). The replay indicator follows `replay_tick`. The mock spike opens the Diwali incident without a refresh (tested) |
 | C3 | Agent Command Center | R | Partial | Live step feed from the recorded stream; steps appear only on their event. Remaining: agent graph, collapsible JSON, hypotheses, evidence mini-map |
 | C4 | Forecast & Early Warning | R | Partial | Ward picker, peak with p10–p90 range, provenance, episode list. Remaining: chart, threshold marker, episode card, "Issue advisory" |
 | C5 | Mitigation Studio | R | Partial | Action catalogue with assumption labels and effect ranges. Remaining: sliders, simulate, optimiser, compare, three labelled outputs |
@@ -57,3 +59,8 @@ Modes: copy `.env.example` to `.env.local`, then set `VITE_API_MODE=mock|hybrid|
 - [ ] Nothing in master §12.9 avoid list present (Impeccable pass done)
 - [ ] Playwright green on chromium, msedge, mobile-chrome
 - [ ] `docs/progress/C.md` final
+
+## Design process notes
+
+- The Taste skill is loaded for design judgement. Its finish gate (`gate.mjs`) is built for marketing pages (hero, one section per screen) and does not fit app screens, so it is not run here. Its applicable rules are applied: one system, visible hover and press feedback, equal edges, 44 px tap targets, contrast, focus rings, no tilt and no looping decoration. Master §12 wins where they differ.
+- Leaflet on touch devices answers real taps; e2e tests use `tap()` on mobile (`e2e/helpers.ts`).

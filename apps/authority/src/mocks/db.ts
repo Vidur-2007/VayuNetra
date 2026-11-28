@@ -1,5 +1,6 @@
 // In-memory mock backend state: fixtures (from Part A and Part B, see scripts/sync-fixtures.mjs), the event bus
 // behind the mock SSE streams, and the investigation replay engine. Resets on page reload (cold-start demo).
+import { mockFlags } from './flags';
 import type {
   AgentStep,
   Alert,
@@ -188,7 +189,7 @@ export class Run {
     this.timer = setTimeout(() => {
       this.apply(s, { ...rec.step, at: new Date().toISOString() }, true);
       this.next(s);
-    }, rec.delay_ms);
+    }, rec.delay_ms / mockFlags.speed());
   }
 
   private apply(s: State, step: AgentStep, live: boolean) {

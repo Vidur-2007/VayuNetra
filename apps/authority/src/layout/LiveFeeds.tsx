@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import type { Alert, Incident, PollutionEvent, ReplayState } from '@/contract/types';
 import { qk, streams } from '@/lib/api/endpoints';
 import { useEventStream } from '@/lib/live/useEventStream';
-import { useNotes } from '@/lib/notifications';
+import { useNotes, usePulse } from '@/lib/notifications';
 import { POLLUTANT_LABEL } from '@/lib/naqi';
 import { fmt } from '@/lib/format';
 
@@ -15,6 +15,7 @@ const intelStream = streams.intel();
 export function LiveFeeds() {
   const qc = useQueryClient();
   const push = useNotes((s) => s.push);
+  const firePulse = usePulse((s) => s.fire);
   const navigate = useNavigate();
 
   useEventStream(dataStream, {
@@ -32,6 +33,7 @@ export function LiveFeeds() {
     incident_opened: (d) => {
       const inc = d as Incident;
       void qc.invalidateQueries({ queryKey: ['incidents'] });
+      firePulse({ id: inc.id, lat: inc.lat, lng: inc.lng });
       push({ id: `inc-${inc.id}`, title: 'Incident opened', body: inc.summary ?? `${POLLUTANT_LABEL[inc.pollutant]} ${fmt(inc.peak_value)} µg/m³`, at: inc.detected_at, href: `/incident/${inc.id}` });
       toast('Incident opened · investigation started', {
         id: `inc-${inc.id}`,

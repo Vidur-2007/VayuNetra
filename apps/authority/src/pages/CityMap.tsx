@@ -1,101 +1,237 @@
-// City Map (C1 builds the full layer set + drawer). P0: full-screen map, ward NAQI choropleth, stations, KPI strip.
-import { lazy, Suspense, useMemo } from 'react';
+// City Map (C1/C2): full-screen map, every layer, KPI strip, right drawer with provenance, one-time pulse for a
+// new incident. Primary action: "Open incident" (drawer). Bright moment: the new-hotspot pulse.
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { useReducedMotion } from 'motion/react';
+import type { UseQueryResult } from '@tanstack/react-query';
 import { KpiTile } from '@/components/KpiTile';
 import { NaqiChip } from '@/components/NaqiChip';
+import { OriginBadge } from '@/components/OriginBadge';
 import { PageTransition } from '@/components/PageTransition';
 import { ErrorState, StaleBanner } from '@/components/StateViews';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useAirWards, useIncidents, useStations, useWards } from '@/lib/api/hooks';
+import { LayerPanel } from '@/components/map/LayerPanel';
+import { MapDrawer } from '@/components/map/MapDrawer';
+import { LAYERS, type LayerId, type LayerStatus, type Selection } from '@/components/map/layers';
+import type { CityMapData } from '@/components/map/CityMapCanvas';
+import { useAirWards, useFeatures, useFires, useGrid, useHotspots, useIncidents, useStations, useWardName, useWards, useWindField } from '@/lib/api/hooks';
 import { ageLabel, ageMinutes } from '@/lib/format';
 import { bandFor } from '@/lib/naqi';
+import { usePulse } from '@/lib/notifications';
 
-const WardMap = lazy(() => import('@/components/map/WardMap'));
+const CityMapCanvas = lazy(() => import('@/components/map/CityMapCanvas'));
 const OPEN = ['detected', 'investigating', 'awaiting_approval', 'action_assigned', 'verifying'];
+const STALE_MIN = 90;
+
+const statusOf = (q: UseQueryResult<unknown>, count?: number): LayerStatus => ({
+  loading: q.isPending && q.fetchStatus !== 'idle',
+  error: q.isError ? q.error : undefined,
+  retry: () => void q.refetch(),
+  count,
+});
 
 export default function CityMap() {
   const [params, setParams] = useSearchParams();
+  const reduced = useReducedMotion() ?? false;
+  const [visible, setVisible] = useState<Record<LayerId, boolean>>(() => Object.fromEntries(LAYERS.map((l) => [l.id, l.initial])) as Record<LayerId, boolean>);
+  const [sel, setSel] = useState<Selection | null>(() => (params.get('ward') ? { kind: 'ward', id: params.get('ward')! } : null));
+  const { pulse, clear } = usePulse();
+  const wardName = useWardName();
+
   const wards = useWards();
   const airWards = useAirWards();
   const stations = useStations();
   const incidents = useIncidents();
+  const hotspots = useHotspots();
+  const fires = useFires(24);
+  const grid = useGrid('pm25', visible.heat);
+  const wind = useWindField(visible.wind);
+  const industrial = useFeatures('industrial', visible.industrial);
+  const construction = useFeatures('construction', visible.construction);
+  const school = useFeatures('school', visible.school);
+  const hospital = useFeatures('hospital', visible.hospital);
 
-  const names = useMemo(() => new Map(wards.data?.features.map((f) => [f.properties.id, f.properties.name])), [wards.data]);
+  const wardNaqi = useMemo(() => new Map(airWards.data?.map((w) => [w.ward_id, w.naqi])), [airWards.data]);
+  const openIncidents = useMemo(() => incidents.data?.filter((i) => OPEN.includes(i.status)) ?? [], [incidents.data]);
+  const features = useMemo(
+    () => ({ industrial: industrial.data, construction: construction.data, school: school.data, hospital: hospital.data }),
+    [industrial.data, construction.data, school.data, hospital.data],
+  );
+  const data: CityMapData = {
+    wards: wards.data,
+    wardNaqi,
+    stations: stations.data,
+    grid: grid.data,
+    hotspots: hotspots.data,
+    fires: fires.data,
+    incidents: openIncidents,
+    wind: wind.data,
+    features,
+  };
+
+  const status: Partial<Record<LayerId, LayerStatus>> = {
+    wards: { ...statusOf(airWards, airWards.data?.length), ...(wards.isError ? { error: wards.error, retry: () => void wards.refetch() } : {}) },
+    heat: statusOf(grid, grid.data?.features.length),
+    hotspots: statusOf(hotspots, hotspots.data?.length),
+    industrial: statusOf(industrial, industrial.data?.features.length),
+    construction: statusOf(construction, construction.data?.features.length),
+    school: statusOf(school, school.data?.features.length),
+    hospital: statusOf(hospital, hospital.data?.features.length),
+    fires: statusOf(fires, fires.data?.length),
+    stations: statusOf(stations, stations.data?.length),
+    incidents: statusOf(incidents, openIncidents.length),
+    wind: reduced ? { note: 'Paused: reduced motion' } : statusOf(wind),
+  };
+
   const kpi = useMemo(() => {
     const rows = airWards.data ?? [];
     if (!rows.length) return null;
     const mean = rows.reduce((t, r) => t + r.naqi.value, 0) / rows.length;
     const worst = rows.reduce((a, b) => (b.naqi.value > a.naqi.value ? b : a));
     const newest = rows.map((r) => r.naqi.provenance.observed_at ?? r.naqi.provenance.generated_at).sort().at(-1);
-    return { mean, worst, newest, stale: rows.some((r) => r.naqi.provenance.stale) };
+    return { mean, worst, newest, origin: worst.naqi.provenance.origin, stale: rows.some((r) => r.naqi.provenance.stale) };
   }, [airWards.data]);
-  const active = incidents.data?.filter((i) => OPEN.includes(i.status)) ?? [];
   const freshMin = ageMinutes(kpi?.newest);
+  const isStale = !!kpi && (kpi.stale || (freshMin ?? 0) > STALE_MIN);
+
+  const select = useCallback(
+    (s: Selection | null) => {
+      setSel(s);
+      if (s?.kind === 'ward') setParams({ ward: s.id }, { replace: true });
+      else if (params.has('ward')) setParams({}, { replace: true });
+    },
+    [params, setParams],
+  );
+  const selectedKey = sel?.kind === 'ward' ? `ward:${sel.id}` : null;
 
   return (
     <PageTransition className="relative flex h-full flex-col">
       <h1 className="sr-only">City Map</h1>
-      <section aria-label="City summary" className="bg-bg grid shrink-0 grid-cols-2 gap-2 p-2 md:grid-cols-4 md:p-3">
+      <section aria-label="City summary" className="grid shrink-0 grid-cols-2 gap-2 p-2 md:p-3 lg:grid-cols-4" data-testid="kpi-strip">
         <KpiTile
           label="City NAQI"
           loading={airWards.isPending}
           value={kpi ? <NaqiChip value={kpi.mean} size="lg" /> : '–'}
-          meta={kpi ? `Mean of ${airWards.data!.length} wards · ${ageLabel(kpi.newest)}` : undefined}
+          meta={
+            kpi ? (
+              <>
+                <OriginBadge origin={kpi.origin} /> · mean of {airWards.data!.length} wards · {ageLabel(kpi.newest)}
+              </>
+            ) : airWards.isError ? (
+              'Not available'
+            ) : undefined
+          }
         />
         <KpiTile
           label="Worst ward"
           loading={airWards.isPending}
-          value={kpi ? names.get(kpi.worst.ward_id) ?? kpi.worst.ward_id : '–'}
-          meta={kpi ? `NAQI ${kpi.worst.naqi.value} · ${bandFor(kpi.worst.naqi.value).label}` : undefined}
+          value={
+            kpi ? (
+              <button type="button" className="hover:text-accent truncate text-left" onClick={() => select({ kind: 'ward', id: kpi.worst.ward_id })}>
+                {wardName(kpi.worst.ward_id)}
+              </button>
+            ) : (
+              '–'
+            )
+          }
+          meta={
+            kpi ? (
+              <>
+                NAQI <span className="tabular">{kpi.worst.naqi.value}</span> · {bandFor(kpi.worst.naqi.value).label}
+              </>
+            ) : undefined
+          }
         />
         <KpiTile
           label="Active incidents"
           loading={incidents.isPending}
-          value={active.length}
-          meta={active[0] ? <Link className="text-accent hover:underline" to={`/incident/${active[0].id}`}>Open the latest</Link> : 'None open'}
+          value={incidents.isError ? '–' : openIncidents.length}
+          meta={
+            openIncidents[0] ? (
+              <Link className="text-accent hover:underline" to={`/incident/${openIncidents[0].id}`}>
+                Open the latest
+              </Link>
+            ) : incidents.isError ? (
+              'Not available'
+            ) : (
+              'None open'
+            )
+          }
         />
-        <KpiTile label="Data freshness" loading={airWards.isPending} value={freshMin ?? '–'} unit="min" meta="Newest ward reading" />
+        <KpiTile
+          label="Data freshness"
+          loading={airWards.isPending}
+          value={freshMin ?? '–'}
+          unit="min"
+          meta={
+            kpi ? (
+              <>
+                Newest ward reading · <OriginBadge origin={kpi.origin} />
+              </>
+            ) : undefined
+          }
+        />
       </section>
-      {kpi?.stale && <StaleBanner className="mx-3 mb-2" />}
-      <div className="relative min-h-[420px] flex-1">
-        {wards.isError ? (
-          <ErrorState className="p-6" error={wards.error} onRetry={() => void wards.refetch()} title="Could not load ward boundaries" />
+      {isStale && (
+        <StaleBanner className="mx-2 mb-2 md:mx-3">
+          Ward values are {freshMin} min old{kpi?.stale ? ' and come from a saved snapshot' : ''}. The map shows the last data received.
+        </StaleBanner>
+      )}
+      <div className="relative min-h-[460px] flex-1 overflow-hidden" data-drawer={sel ? 'open' : undefined}>
+        {wards.isError && airWards.isError ? (
+          <ErrorState
+            className="p-6"
+            error={wards.error}
+            onRetry={() => {
+              void wards.refetch();
+              void airWards.refetch();
+            }}
+            title="Could not load the city map"
+          />
         ) : (
-          <Suspense fallback={<Skeleton className="h-full w-full rounded-none" />}>
-            <WardMap
-              wards={wards.data}
-              wardNaqi={airWards.data}
-              stations={stations.data}
+          <Suspense fallback={<Skeleton className="h-full w-full rounded-none" data-testid="map-skeleton" />}>
+            <CityMapCanvas
+              data={data}
+              visible={visible}
               focusWard={params.get('ward')}
-              onWardClick={(id) => setParams({ ward: id }, { replace: true })}
+              selectedKey={selectedKey}
+              pulse={pulse}
+              onPulseDone={clear}
+              onSelect={select}
+              reducedMotion={reduced}
             />
           </Suspense>
         )}
+        {wards.isPending && <Skeleton className="absolute inset-0 z-[450] rounded-none opacity-60" />}
+        <LayerPanel visible={visible} status={status} onToggle={(id, on) => setVisible((v) => ({ ...v, [id]: on }))} />
         <Legend />
+        <MapDrawer sel={sel} incidents={incidents.data ?? []} onClose={() => select(null)} />
       </div>
     </PageTransition>
   );
 }
 
-/** Legend bottom-left (Jakob's law, §12.3): band colour always with its name. */
+/** Legend bottom-left (Jakob's law): band colour always with its name, plus the map glyphs. */
 function Legend() {
+  // Open on desktop; collapsed on phones so the map stays visible.
+  const [open] = useState(() => typeof window === 'undefined' || window.matchMedia('(min-width: 768px)').matches);
   return (
-    <div className="bg-surface absolute bottom-3 left-3 z-[400] rounded-[10px] p-2 text-[12px] leading-4 sm:p-3" aria-label="NAQI legend">
-      <p className="text-text-2 mb-2">Ward NAQI</p>
-      <ul className="grid gap-1">
+    <details className="bg-surface absolute bottom-3 left-3 z-[500] rounded-[10px] text-[12px] leading-4" open={open} data-testid="legend">
+      <summary className="flex min-h-11 cursor-pointer items-center px-3 md:min-h-9">Ward NAQI</summary>
+      <ol className="grid grid-cols-3 gap-x-3 gap-y-2 px-3 pb-3 sm:grid-cols-6 sm:gap-x-1" aria-label="NAQI bands">
         {[25, 75, 150, 250, 350, 450].map((v) => {
           const b = bandFor(v);
           return (
-            <li key={b.band} className="flex items-center gap-2">
-              <span aria-hidden className="size-3 rounded-[3px]" style={{ background: b.fill }} />
-              <span>{b.label}</span>
-              <span className="tabular text-text-2 ml-auto hidden pl-3 sm:inline">
+            <li key={b.band} className="min-w-0 sm:w-[4.5rem]">
+              <span aria-hidden className="block h-2 rounded-[2px]" style={{ background: b.fill }} />
+              <span className="mt-1 block truncate">{b.label}</span>
+              <span className="tabular text-text-2 block">
                 {b.min}–{b.max}
               </span>
             </li>
           );
         })}
-      </ul>
-    </div>
+      </ol>
+    </details>
   );
 }

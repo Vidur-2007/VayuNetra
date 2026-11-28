@@ -3,6 +3,7 @@
 //   /intel/stream                → incident_opened / incident_updated (Incident), alert_created (Alert)
 //   /investigations/{id}/stream  → unnamed AgentStep messages (already-emitted steps first, then live)
 import { db, openDemoIncident, publish, subscribe } from './db';
+import { mockFlags } from './flags';
 
 type Emit = (event: string, data: unknown, id?: string) => void;
 
@@ -28,7 +29,7 @@ function startDataFeed() {
       if (s.demoOpened) return;
       publish('data', 'pollution_event', s.event);
       setTimeout(() => void openDemoIncident(), 900);
-    }, DEMO_EVENT_DELAY_MS);
+    }, DEMO_EVENT_DELAY_MS / mockFlags.speed());
 }
 
 export function openMockStream(path: string, emit: Emit): () => void {
