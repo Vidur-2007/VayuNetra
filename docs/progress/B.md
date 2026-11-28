@@ -3,7 +3,7 @@
 Branch `feat/intel` · Folder `services/intel/` · Dev server `uvicorn vayunetra_intel.dev_app:app --port 8001`
 Status key (master §14): **Working** / **Partial** / **Mocked** / **Not built**, checked in the running app.
 
-Last updated: 2026-11-28 (end of B-P0)
+Last updated: 2026-11-29 (end of B-P1)
 
 ## B-P0 · Own scaffold
 
@@ -27,6 +27,8 @@ Last updated: 2026-11-28 (end of B-P0)
 | B6 | Incident + investigation APIs, SSE with heartbeat, `/api/intel/stream` | R | Working | Live runs followed over SSE (steps appear as they happen; heartbeat 15 s; Last-Event-ID resume); `incident_opened` / `incident_updated` / `alert_created` on `/api/intel/stream`. Write-through persistence of incidents, investigations, evidence, hypotheses, portfolios, reports, agent_steps (same columns as `1001_intel.sql`), reloaded on startup; paused runs resume from a persistent checkpoint. Verified on SQLite only |
 | B7 | Action catalogue `data/actions/actions.json` (14 actions) | R | Working | 14 spec actions with effect ranges (fraction of targeted contribution), ₹ cost, lead time, Hyderabad department; every one `is_assumption` with a basis note. Planning extras (active hours, exclusivity, department capacity) kept outside the contract. Served by `/api/mitigation/actions` |
 | B8 | Scenario engine `engines/mitigation.py`, `/api/mitigation/simulate` | R | Working | Interval arithmetic (contribution range × combined effect range × baseline PM2.5, capped at 100 %); forecast p10/p50/p90 scaled over each action's lead time and active hours; NAQI-after via CPCB PM2.5 band helper. mitigation_agent proposes ₹3 lakh / ₹6 lakh portfolios (greedy until B9; lead time, exclusivity, department capacity respected). Approving a graph run resumes it → report + assignments + citizen alert. Tests check exactness, ordering, monotonicity and lead-time shape |
+
+**B-P1 exit check (2026-11-29, stub mode, live dev server):** an injected event opened one incident; the LangGraph run streamed 42 AgentSteps over ~16 s and stopped at `awaiting_approval` with 3 ranked hypotheses (leading: festival-fireworks smoke, 70–90 %, high), evidence for/against resolving to evidence ids, and missing evidence per hypothesis; `/api/mitigation/simulate` returned consistent ranges (baseline 224 µg/m³ → reduction 47.0–73.9 µg/m³, NAQI after 323–344); `/api/intel/stream` announced `incident_opened` and `incident_updated`. **Not yet done:** the http-mode half (an event arriving from A's `/api/stream`). A's contract notes say no port is live and A does not emit `pollution_event` until A7; the subscriber is tested against A's exact SSE framing only.
 
 ## B-P2 · Decisions
 

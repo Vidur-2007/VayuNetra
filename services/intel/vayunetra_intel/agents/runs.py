@@ -99,7 +99,8 @@ def _finish(run: Run, values: dict, interrupted: bool) -> None:
                 hyps = inv.get("hypotheses") or []
                 if hyps:
                     h = hyps[0]
-                    inc["summary"] = (f"Leading hypothesis: {h['source'].replace('_', ' ')} "
+                    from ..ai.fallbacks import SOURCE_LABEL
+                    inc["summary"] = (f"Leading hypothesis: {SOURCE_LABEL.get(h['source'], h['source'])} "
                                       f"({h['contribution_low']:g}–{h['contribution_high']:g} %, {h['strength']} strength).")
         elif val.get("real_event") is False:
             inv["status"] = "finished"

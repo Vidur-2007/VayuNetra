@@ -14,6 +14,7 @@ Signals (spec B2):
 - strong dry wind + coarse PM → natural dust (CAMS dust field listed as missing)
 - major roads ≤ 1 km + coarse PM → road dust
 - festival timing (Diwali fireworks, Bhogi bonfires) from a fixed public calendar
+- a sharp rise outside rush hours (weak evidence against traffic)
 """
 from __future__ import annotations
 
@@ -211,6 +212,11 @@ def fuse(ctx: dict, extra: list[Evidence] | None = None) -> Fusion:
     elif h >= 22 or h < 5:
         b.add("timing", "timing", f"The event is at night ({h:.0f}:00 IST), when construction is usually idle.",
               ["household"], ["construction_dust"], "low", round(h, 1), "h IST")
+
+    # 4b off-peak: a sharp rise outside rush hours argues (weakly) against traffic
+    if not rush and _ok(f["pm25_rise"]) and f["pm25_rise"] >= 1.5:
+        b.add("offpeak", "timing", f"PM2.5 rose {f['pm25_rise']:g} times outside the morning and evening rush hours "
+              f"({h:.0f}:00 IST).", [], ["traffic"], "low", round(h, 1), "h IST", [readings_ev])
 
     # 5 simulated traffic load
     tr = ctx.get("traffic")
