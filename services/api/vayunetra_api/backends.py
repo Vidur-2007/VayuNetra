@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 from . import fixtures as fx
-from . import geodata
+from . import geodata, store
 from . import schemas as s
 from .core import clock
 from .core.config import get_settings
@@ -122,6 +122,59 @@ class LiveBackend(FixtureBackend):
 
     def features(self, kind: str) -> s.MapFeatureCollection:
         return geodata.features(kind)
+
+    # -- A2 ingestion
+    def _coverage(self, lat: float, lng: float) -> None:
+        if geodata.nearest_ward(lat, lng)[1] > MAX_WARD_DISTANCE_KM:
+            raise outside_coverage(lat, lng)
+
+    def stations(self) -> list[s.Station]:
+        st = store.current()
+        with st.lock:
+            metas = sorted(st.stations.values(), key=lambda m: m.id)
+        return [s.Station(id=m.id, name=m.name, lat=m.lat, lng=m.lng, ward_id=m.ward_id, kind=m.kind, provider=m.provider,
+                          is_simulated=m.is_simulated, health=m.health) for m in metas]
+
+    def series(self, station_id: str, pollutant: str, hours: int) -> list[s.Reading]:
+        st = store.current()
+        if station_id not in st.stations:
+            raise not_found(f"station {station_id!r}")
+        return st.series(station_id, pollutant, hours)
+
+    def weather_now(self, lat: float, lng: float) -> s.Weather:
+        self._coverage(lat, lng)
+        w = weather_at(store.current(), lat, lng, clock.now())
+        if w is None:
+            raise ApiException(503, "no_data", "No weather data yet (ingestion has not completed).")
+        return w
+
+    def fires(self, since_h: int) -> list[s.Fire]:
+        since = clock.now() - timedelta(hours=since_h)
+        st = store.current()
+        with st.lock:
+            fires = list(st.fires.values())
+        return sorted((f for f in fires if since < clock.parse(f.detected_at) <= clock.now()), key=lambda f: f.detected_at)
+
+    def sources(self) -> list[s.SourceStatus]:
+        now = clock.now()
+        st = store.current()
+        with st.lock:
+            rows = sorted(st.status.values(), key=lambda x: x.provider)
+        return [r.model_copy(update={"freshness_min": round((now - clock.parse(r.last_success)).total_seconds() / 60, 1)})
+                if r.last_success else r for r in rows]
+
+
+def nearest_cell(cells, lat: float, lng: float):
+    return min(cells, key=lambda c: haversine_km(lat, lng, c.lat, c.lng)) if cells else None
+
+
+def weather_at(st: store.Store, lat: float, lng: float, at, max_age_h: float = 3) -> s.Weather | None:
+    with st.lock:
+        cell = nearest_cell(list(st.weather_cells.values()), lat, lng)
+        if cell is None:
+            return None
+        hit = st.weather[cell.id].at_or_before(at, timedelta(hours=max_age_h))
+    return hit[1] if hit else None
 
 
 _backend: FixtureBackend | None = None

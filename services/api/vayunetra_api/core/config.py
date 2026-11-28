@@ -35,7 +35,7 @@ class Settings(BaseSettings):
         "http://localhost:5174,http://127.0.0.1:5174"
     )
     rate_limit: str = "300/minute"
-    enable_scheduler: bool = False
+    enable_scheduler: bool = True           # live mode: ingest on start, then hourly
     sse_heartbeat_s: float = 15.0
 
     # Hyderabad demo bounding box (lng_min, lat_min, lng_max, lat_max)

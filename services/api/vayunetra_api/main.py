@@ -24,7 +24,16 @@ async def lifespan(app: FastAPI):
     for name in fx.FIXTURES:  # fail fast if a fixture drifted from the contract (live mode falls back to some)
         fx.load(name)
     log.info("VayuNetra Data API %s started in %s mode", __version__, settings.data_mode)
+    if settings.data_mode == "live":
+        from . import persist, store
+        from .ingest import runner
+        persist.submit("wards", persist.ward_rows())
+        if settings.enable_scheduler:
+            runner.start(store.live)
     yield
+    if settings.data_mode == "live" and settings.enable_scheduler:
+        from .ingest import runner
+        runner.stop()
 
 
 app = FastAPI(title="VayuNetra Data API", version=__version__, lifespan=lifespan,

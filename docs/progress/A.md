@@ -19,7 +19,7 @@ Run: `cd services/api && .venv/Scripts/python -m uvicorn vayunetra_api.main:app 
 | # | Task | R/S | Status | Notes |
 |---|---|---|---|---|
 | A1 | Geo layer: GHMC wards + OSM features, `/api/meta/*` | R | Working | 144 GHMC wards (OSM via datameet; 6 missing in source), 5 OSM layers pre-fetched to `data/geo` by `scripts/build_geo.py`. No published ward population: `Ward.population` not served; hotspots use a labelled equal-share estimate |
-| A2 | Ingestion: OpenAQ, Open-Meteo weather + CAMS, FIRMS, provenance per row | R | Not built | |
+| A2 | Ingestion: OpenAQ, Open-Meteo weather + CAMS, FIRMS, provenance per row | R | Partial | Open-Meteo weather + CAMS grid (30 cells, 72 h back + forecast) verified live. OpenAQ and FIRMS built and tested on recorded-shape responses only: **no keys yet** (`OPENAQ_API_KEY`, `FIRMS_MAP_KEY`). Postgres write-through built, **not verified**: no `DATABASE_URL` yet. Startup + hourly via APScheduler |
 | A3 | Snapshots + stale fallback | R | Not built | `snapshots` table exists in 0001 |
 | A4 | NAQI engine (§11) + station/ward NAQI endpoints | R | Partial | `engines/naqi.py` + breakpoint tests done; endpoints still serve fixtures |
 | A5 | Sensor simulator + health checks | R | Not built | Fixtures include 2 simulated stations (one flatline) to show the shape |

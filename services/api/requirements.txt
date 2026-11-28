@@ -8,4 +8,7 @@ httpx>=0.27
 sqlalchemy>=2.0.30
 psycopg[binary]>=3.2
 slowapi>=0.1.9
+apscheduler>=3.10,<4
+numpy>=1.26
+scikit-learn>=1.5
 pytest>=8.2,<9   # pytest 9.2 crashes at session start (INTERNALERROR NodeId._str_cache)
