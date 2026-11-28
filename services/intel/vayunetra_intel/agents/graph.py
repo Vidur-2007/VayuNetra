@@ -173,27 +173,30 @@ def source_attribution(state: InvestigationState) -> dict:
     hyps = ranked["hypotheses"]
     evidence = _ev(feats.evidence + traffic.evidence + cit.evidence) + _ev([e for e in fu.evidence
                                                                            if not e.id.startswith("ev_citizen")])
-    hyps = _explain(hyps, evidence, deterministic=state.deterministic_text)
+    hyps, explain_key = _explain(hyps, evidence, deterministic=state.deterministic_text)
     run.emit("source_attribution", "hypothesis_ranked", output={
         "leading": hyps[0]["source"] if hyps else None, "ranked": [h["source"] for h in hyps],
         "probabilities": {h["source"]: ranked["probs"][h["source"]] for h in hyps},
         "shap_top": ranked["shap"].get(hyps[0]["source"], []) if hyps else []})
     return {"attribution": {"hypotheses": hyps, "probs": ranked["probs"], "classifier": ranked["classifier"],
-                            "shap": ranked["shap"], "scores": fu.scores}, "evidence": evidence}
+                            "shap": ranked["shap"], "scores": fu.scores, "explain_cache_key": explain_key},
+            "evidence": evidence}
 
 
-def _explain(hyps: list[dict], evidence: list[dict], deterministic: bool) -> list[dict]:
+def _explain(hyps: list[dict], evidence: list[dict], deterministic: bool) -> tuple[list[dict], str | None]:
     from ..ai.fallbacks import FALLBACKS
     slim_h = [{k: h[k] for k in ("source", "rank", "contribution_low", "contribution_high", "strength",
                                   "evidence_for", "evidence_against")} for h in hyps]
     slim_e = [{k: e.get(k) for k in ("id", "kind", "summary", "value", "unit")} for e in evidence]
+    key = None
     if deterministic:
         out = FALLBACKS["explain_hypothesis"]({"hypotheses": slim_h})
     else:
-        out, _ = gateway.generate("explain_hypothesis", {"hypotheses": slim_h, "evidence": slim_e}, Explanations)
+        out, meta = gateway.generate("explain_hypothesis", {"hypotheses": slim_h, "evidence": slim_e}, Explanations)
+        key = None if meta.get("deterministic") else meta.get("cache_key")
     text = {x["source"]: x["text"] for x in out["explanations"]}
     return [{**h, "explanation": text.get(h["source"]) or
-             FALLBACKS["explain_hypothesis"]({"hypotheses": [h]})["explanations"][0]["text"]} for h in hyps]
+             FALLBACKS["explain_hypothesis"]({"hypotheses": [h]})["explanations"][0]["text"]} for h in hyps], key
 
 
 def forecast_agent(state: InvestigationState) -> dict:
@@ -207,10 +210,23 @@ def forecast_agent(state: InvestigationState) -> dict:
 
 
 def mitigation_agent(state: InvestigationState) -> dict:
+    import time
+    from .mitigation import DEFAULT_BUDGETS, DEFAULT_MAX_LEAD_H, build_portfolio
     run = get_run(state.investigation_id)
     run.emit("mitigation_agent", "step_started")
-    from .mitigation import plan_portfolios
-    pfs = plan_portfolios(state, lambda name, **a: _tool(state, "mitigation_agent", name, **a))
+    inv = {"hypotheses": (state.attribution or {}).get("hypotheses") or [], "forecast": state.forecast}
+    pfs: list[dict] = []
+    for budget in DEFAULT_BUDGETS:
+        args = {"budget_inr": budget, "max_lead_time_h": DEFAULT_MAX_LEAD_H, "objective": "reduction"}
+        run.emit("mitigation_agent", "tool_called", tool="optimise", input=args)
+        t0 = time.perf_counter()
+        pf = build_portfolio(state.incident, inv, budget, DEFAULT_MAX_LEAD_H)
+        ms = round((time.perf_counter() - t0) * 1000, 1)
+        run.emit("mitigation_agent", "tool_result", tool="optimise", ms=ms, ok=pf is not None, output=(
+            {"portfolio_id": pf["id"], "actions": pf["actions"], "total_cost_inr": pf["total_cost_inr"],
+             "immediate": pf["scenario"]["immediate"], "method": pf["method"]} if pf else {"portfolio_id": None}))
+        if pf and all(pf["actions"] != p["actions"] for p in pfs):
+            pfs.append(pf)
     run.emit("mitigation_agent", "finding", output={"portfolios": [p["id"] for p in pfs]})
     return {"portfolios": pfs}
 
@@ -224,11 +240,13 @@ def verifier(state: InvestigationState) -> dict:
     decision.update(loop=state.loop, action="loop" if loop_back else ("accept" if decision["ok"] else "accept_with_fallback"))
     run.emit("verifier", "verifier_decision", output=decision)
     upd: dict = {"verifier": decision}
+    if decision["text_problems"]:
+        gateway.invalidate((state.attribution or {}).get("explain_cache_key"))      # never replay rejected text
     if loop_back:
         upd.update(loop=state.loop + 1, deterministic_text=state.deterministic_text or decision["text_problems"] > 0)
     elif not decision["ok"] and decision["text_problems"]:
         # out of loops: replace LLM wording with the deterministic explanation
-        hyps = _explain((state.attribution or {}).get("hypotheses", []), state.evidence, deterministic=True)
+        hyps, _ = _explain((state.attribution or {}).get("hypotheses", []), state.evidence, deterministic=True)
         upd["attribution"] = {**(state.attribution or {}), "hypotheses": hyps}
     return upd
 

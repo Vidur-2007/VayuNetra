@@ -502,7 +502,8 @@ class AssignRequest(Model):
 
 class SimulateRequest(Model):
     incident_id: str
-    reductions: dict[SourceCategory, float]
+    reductions: dict[SourceCategory, float] = Field(default_factory=dict)   # fraction 0–1 removed per source
+    action_ids: list[str] | None = None                                        # additive: simulate catalogue actions
 
 
 class OptimiseRequest(Model):

@@ -126,9 +126,13 @@ class StubStore:
     def approve(self, inc: dict, portfolio_id: str, note: str | None) -> dict:
         from .agents import runs
         if runs.attach(inc["investigation_id"], inc["id"]):
+            inv = self.investigations[inc["investigation_id"]]
+            pf = next(p for p in inv.get("portfolios", []) if p["id"] == portfolio_id)
             runs.resume(inc["investigation_id"], {"portfolio_id": portfolio_id, "note": note})
             runs.wait(inc["investigation_id"])
-            return self.investigations[inc["investigation_id"]]
+            with self.lock:
+                self._after_approval(inc, inv, pf)
+            return inv
         with self.lock:
             inv = self.investigations[inc["investigation_id"]]
             pf = next(p for p in inv.get("portfolios", []) if p["id"] == portfolio_id)
@@ -143,14 +147,20 @@ class StubStore:
             report = self._rewrite(copy.deepcopy(self.report_template), inc["id"], inv["id"])
             inv["report"] = report
             inv["status"] = "finished"
-            self._assign(inc, pf)
+            self._after_approval(inc, inv, pf)
+            return inv
+
+    def _after_approval(self, inc: dict, inv: dict, pf: dict) -> None:
+        """Assignments for the approved portfolio + the citizen alert from the report (B11 adds web push)."""
+        report = inv.get("report")
+        self._assign(inc, pf)
+        if report:
             alert = {"id": f"al_{uuid.uuid4().hex[:10]}", "audience": "citizen", "ward_id": inc["ward_id"],
                      "kind": "incident", "severity": "severe" if inc["severity"] != "warning" else "warning",
                      "message": report["alerts"], "created_at": now_iso(), "incident_id": inc["id"]}
             self.alerts.append(alert)
             intel_bus.publish("alert_created", alert)
-            intel_bus.publish("incident_updated", inc)
-            return inv
+        intel_bus.publish("incident_updated", dict(inc))
 
     def _assign(self, inc: dict, pf: dict) -> list[dict]:
         acts = {a["id"]: a for a in self.actions}

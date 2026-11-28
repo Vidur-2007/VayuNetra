@@ -156,25 +156,39 @@ def actions():
     return out(S.Action, store.actions)
 
 
+def _investigation_of(inc: dict) -> dict | None:
+    return store.investigation(inc["investigation_id"]) if inc.get("investigation_id") else None
+
+
 @router.post("/mitigation/simulate")
 def simulate(body: S.SimulateRequest):
-    _incident(body.incident_id)
-    return out(S.ScenarioResult, store.scenario)       # B8 computes from body.reductions
+    """Scenario engine (B8): `reductions` = fraction (0–1) of each source removed, or `action_ids` from the catalogue."""
+    from .agents.mitigation import simulate as run_scenario
+    from .engines.actions import by_id
+    inc = _incident(body.incident_id)
+    bad = {c: v for c, v in body.reductions.items() if not 0 <= v <= 1}
+    if bad:
+        raise err(422, "validation_error", "reductions are fractions between 0 and 1", {"invalid": bad})
+    unknown = [a for a in body.action_ids or [] if a not in by_id()]
+    if unknown:
+        raise err(422, "validation_error", "unknown action ids", {"unknown": unknown})
+    return out(S.ScenarioResult, run_scenario(inc, _investigation_of(inc), action_ids=body.action_ids,
+                                              reductions=body.reductions))
 
 
 @router.post("/mitigation/optimise")
 def optimise(body: S.OptimiseRequest):
+    from .agents.mitigation import build_portfolio
     inc = _incident(body.incident_id)
-    acts = {a["id"]: a for a in store.actions}
-    feasible = [p for p in store.portfolios_for(inc)
-                if p["total_cost_inr"] <= body.budget_inr
-                and all(acts.get(a, {}).get("lead_time_h", 0) <= body.max_lead_time_h for a in p["actions"])]
-    if not feasible:
+    pf = build_portfolio(inc, _investigation_of(inc), body.budget_inr, body.max_lead_time_h, body.objective)
+    if pf is None:
         raise err(422, "infeasible", "No action portfolio fits this budget and lead time",
                   {"budget_inr": body.budget_inr, "max_lead_time_h": body.max_lead_time_h})
-    best = dict(max(feasible, key=lambda p: p["total_cost_inr"]))   # B9 replaces with the PuLP optimiser
-    best.update(budget_inr=body.budget_inr, objective=body.objective)
-    return out(S.Portfolio, best)
+    inv = _investigation_of(inc)
+    if inv is not None:                     # keep it so it can be approved or assigned
+        pfs = [p for p in inv.get("portfolios") or [] if p["id"] != pf["id"]]
+        inv["portfolios"] = pfs + [pf]
+    return out(S.Portfolio, pf)
 
 
 # ---------- verification

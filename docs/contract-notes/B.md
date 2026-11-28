@@ -47,6 +47,13 @@ Ward ids used: `kukatpally`, `sanathnagar`, `malkajgiri`, `uppal`. Station ids: 
 
 Heartbeat on every stream: an SSE comment `: heartbeat` every 15 s (and one on connect).
 
+## Mitigation (B7/B8)
+
+- `GET /api/mitigation/actions` serves the 14-action catalogue (`data/actions/actions.json`). Every number is an assumption, and each action has a `note` on its basis.
+- `POST /api/mitigation/simulate` takes `{incident_id, reductions}`, where `reductions` maps source category → **fraction 0–1** removed. Values outside 0–1 return 422. **Additive:** `action_ids: string[]` simulates catalogue actions instead, with lead times and active hours, and fills `per_action`. With `reductions` only, `per_action` is `[]`.
+- Ranges: `immediate.low ≤ immediate.high ≤ baseline_pm25`, and `forecast_impact[]` keeps `p10 ≤ p50 ≤ p90`. `naqi_after` is the CPCB PM2.5 sub-index of the reduced concentration, max'd with the other pollutants' current sub-indices.
+- `POST /api/mitigation/optimise` builds a portfolio from the incident's investigation and stores it on that investigation, so it can be approved or assigned. Until B9 it is `method: "greedy"` with no `greedy_comparison`.
+
 ## Additive details
 
 - `POST /api/alerts` needs the header **`X-VayuNetra-Role: authority`** (demo role, no real auth); otherwise `403 forbidden`. B translates `message_en` into hi/te.

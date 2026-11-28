@@ -125,6 +125,11 @@ def test_verifier_loops_on_invented_number_then_uses_deterministic_text(client, 
     assert decisions[0]["action"] == "loop" and any(p["reason"] == "unsupported_number" for p in decisions[0]["problems"])
     assert decisions[-1]["ok"] is True and len(decisions) == 2
     assert llm.n_explain == 1                       # the loop re-ran with deterministic wording
+    from sqlalchemy import select as _select
+    from vayunetra_intel.db import ai_cache, session_scope as _scope
+    with _scope() as db:                            # the rejected LLM text is no longer cached
+        tasks = [r.task for r in db.execute(_select(ai_cache.c.task)).all()]
+    assert "explain_hypothesis" not in tasks
     assert "97" not in inv["hypotheses"][0]["explanation"]
     plan = inv["steps"][0]["output"]
     assert plan["llm"] is True

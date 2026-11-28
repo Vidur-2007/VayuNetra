@@ -152,7 +152,7 @@ def run(task: str, prompt: str, schema: type[BaseModel] | None = None,
     use_cache = (task not in NO_CACHE) if cache is None else cache
     key = cache_key(task, prompt, images, cache_extra)
     meta: dict[str, Any] = {"task": task, "provider": "none", "model": None, "latency_ms": 0, "cached": False,
-                            "fallback_used": False, "error": None}
+                            "fallback_used": False, "error": None, "cache_key": key}
 
     if use_cache or s.demo_mode:
         hit = _cache_get(key)
@@ -208,6 +208,17 @@ def run(task: str, prompt: str, schema: type[BaseModel] | None = None,
     meta["provider"] = "fallback"
     _log_call(task, "fallback", "deterministic", 0, True, True, meta["error"])
     return None, meta
+
+
+def invalidate(key: str | None) -> None:
+    """Drop a cached response (e.g. LLM text the verifier rejected), so it is not replayed."""
+    if not key:
+        return
+    try:
+        with session_scope() as db:
+            db.execute(delete(ai_cache).where(ai_cache.c.key == key))
+    except Exception:
+        log.warning("could not invalidate ai cache entry")
 
 
 def generate(task: str, variables: dict[str, Any], schema: type[BaseModel] | None = None,

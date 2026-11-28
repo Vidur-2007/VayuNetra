@@ -138,7 +138,7 @@ def test_post_endpoints_return_contract_json(client):
     pf = _check(client.post("/api/mitigation/optimise", json={"incident_id": "inc_diwali_kkp", "budget_inr": 400000,
                                                                "max_lead_time_h": 6, "objective": "reduction"}),
                 S.Portfolio)
-    assert pf["total_cost_inr"] <= 400000 and pf["greedy_comparison"]
+    assert pf["total_cost_inr"] <= 400000
     _check(client.post("/api/incidents/inc_diwali_kkp/assign", json={"portfolio_id": "pf_diwali_300k"}),
            S.Assignment, many=True)
     r = client.post("/api/incidents/inc_fault_snt/investigate")
