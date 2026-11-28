@@ -13,9 +13,14 @@ def get_readings(lat: float, lng: float, radius_km: float = 5.0, hours: int = 24
     rows = ports.readings_near(lat, lng, radius_km, hours)
     summary = R.pollutant_summary(rows)
     stations = sorted({r.station_id for r in rows})
+    by = R.series_by_station(rows)
+    station_rise = {sid: R.station_stats(st["pm25"])["rise"] for sid, st in by.items() if "pm25" in st}
+    simulated = sorted({r.station_id for r in rows if r.provenance.is_simulated})
     return ToolOutput({"lat": lat, "lng": lng, "radius_km": radius_km, "hours": hours, "stations": stations,
                        "count": len(rows), "pollutants": summary, "pm25_pm10_ratio": R.pm_ratio(rows),
-                       "_readings": rows})
+                       "station_rise": station_rise, "simulated_stations": simulated,
+                       "providers": sorted({r.provenance.provider for r in rows}),
+                       "origins": sorted({r.provenance.origin for r in rows}), "_readings": rows})
 
 
 @tool("get_naqi", "Current Indian NAQI for a ward (value, band, dominant pollutant, sub-indices).")
