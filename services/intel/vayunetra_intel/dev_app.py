@@ -26,6 +26,14 @@ _subscriber = None
 
 
 @app.on_event("startup")
+def _load_persisted():
+    from .persist import load_all
+    from .store import store
+    n = load_all(store)
+    logging.getLogger("vayunetra.intel").info("loaded %d persisted incident(s)", n)
+
+
+@app.on_event("startup")
 def _start_subscriber():
     """PORTS_MODE=http: follow A's /api/stream so A's pollution_events open incidents (B5)."""
     global _subscriber

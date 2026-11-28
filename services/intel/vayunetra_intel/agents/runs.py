@@ -16,6 +16,7 @@ from typing import Any
 
 from sqlalchemy import insert
 
+from .. import persist
 from ..config import get_settings
 from ..db import agent_steps, session_scope
 from ..sse import intel_bus
@@ -109,7 +110,11 @@ def _finish(run: Run, values: dict, interrupted: bool) -> None:
             inv["status"] = "finished"
     if not interrupted:
         run.emit("supervisor", "run_finished", output={"status": inv["status"]})
+    att = values.get("attribution") or {}
+    persist.save_investigation(inv, {"probs": att.get("probs"), "shap": att.get("shap"), "scores": att.get("scores"),
+                                     "classifier": att.get("classifier"), "loops": values.get("loop", 0)})
     if inc:
+        persist.save_incident(inc, store.event_ids.get(inc["id"]))
         intel_bus.publish("incident_updated", dict(inc))
 
 
@@ -118,7 +123,9 @@ def _fail(run: Run, err: Exception) -> None:
     log.error("investigation %s failed: %s", run.investigation_id, traceback.format_exc())
     run.emit("supervisor", "run_failed", output={"error": type(err).__name__}, ok=False)
     with store.lock:
-        store.investigations[run.investigation_id]["status"] = "failed"
+        inv = store.investigations[run.investigation_id]
+        inv["status"] = "failed"
+    persist.save_investigation(inv, {"error": type(err).__name__})
 
 
 def _drive(run: Run, payload: Any) -> None:
@@ -163,6 +170,8 @@ def start(incident: dict) -> str:
         snapshot = dict(real)
     run = Run(inv_id, incident["id"])
     RUNS[inv_id] = run
+    persist.save_incident(snapshot, store.event_ids.get(incident["id"]))
+    persist.save_investigation(store.investigations[inv_id])
     intel_bus.publish("incident_updated", snapshot)
     from .graph import initial_state
     _launch(run, initial_state(inv_id, incident))
@@ -177,6 +186,22 @@ def resume(investigation_id: str, approval: dict) -> None:
     with store.lock:
         store.investigations[investigation_id]["status"] = "running"
     _launch(run, Command(resume=approval))
+
+
+def attach(investigation_id: str, incident_id: str) -> bool:
+    """True when the investigation is a graph run that can be resumed: in this process, or (after a restart)
+    from a persistent checkpoint paused at human_approval."""
+    if investigation_id in RUNS:
+        return True
+    try:
+        from .graph import get_graph
+        snap = get_graph().get_state({"configurable": {"thread_id": investigation_id}})
+    except Exception:          # noqa: BLE001
+        return False
+    if snap and snap.next == ("human_approval",):
+        RUNS[investigation_id] = Run(investigation_id, incident_id)
+        return True
+    return False
 
 
 def wait(investigation_id: str, timeout: float = 30.0) -> None:

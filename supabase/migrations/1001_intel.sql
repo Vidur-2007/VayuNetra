@@ -186,6 +186,7 @@ create table if not exists verifications (
 create table if not exists reports (
   id          text primary key,
   incident_id text not null,                              -- incidents.id, or a brief's context incident
+  investigation_id text,                                  -- investigations.id for approved plans
   markdown    text not null,
   citations   jsonb not null default '[]',
   alerts      jsonb not null,                             -- Record<Lang, string>

@@ -14,6 +14,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+from . import persist
 from .config import FIXTURES_DIR, get_settings
 from .ports import haversine_km, parse_dt
 from .sse import intel_bus
@@ -55,6 +56,7 @@ class StubStore:
             self.push_subscriptions: list[dict] = []
             self._template = copy.deepcopy(self.investigations[TEMPLATE_INV])
             self.event_stations: dict[str, list[str]] = {}     # incident id -> station ids of its events
+            self.event_ids: dict[str, list[str]] = {}          # incident id -> PollutionEvent ids merged into it
 
     # ---------- runs
     def _rewrite(self, obj: Any, inc_id: str, inv_id: str) -> Any:
@@ -102,7 +104,9 @@ class StubStore:
                         inc["peak_value"] = event["value"]
                     stations = self.event_stations.setdefault(inc["id"], [])
                     stations += [s for s in event.get("station_ids") or [] if s not in stations]
-                    intel_bus.publish("incident_updated", inc)
+                    self.event_ids.setdefault(inc["id"], []).append(event["id"])
+                    persist.save_incident(inc, self.event_ids[inc["id"]])
+                    intel_bus.publish("incident_updated", dict(inc))
                     return inc, False
             inc = {"id": f"inc_{event['id'].removeprefix('evt_')}", "kind": "spike", "ward_id": event["ward_id"],
                    "lat": event["lat"], "lng": event["lng"], "pollutant": event["pollutant"],
@@ -112,13 +116,15 @@ class StubStore:
                 inc["id"] = f"{inc['id']}_{uuid.uuid4().hex[:4]}"
             self.incidents[inc["id"]] = inc
             self.event_stations[inc["id"]] = list(event.get("station_ids") or [])
+            self.event_ids[inc["id"]] = [event["id"]]
+            persist.save_incident(inc, self.event_ids[inc["id"]])
             intel_bus.publish("incident_opened", dict(inc))
         self.start_run(inc)
         return inc, True
 
     def approve(self, inc: dict, portfolio_id: str, note: str | None) -> dict:
         from .agents import runs
-        if inc["investigation_id"] in runs.RUNS:
+        if runs.attach(inc["investigation_id"], inc["id"]):
             runs.resume(inc["investigation_id"], {"portfolio_id": portfolio_id, "note": note})
             runs.wait(inc["investigation_id"])
             return self.investigations[inc["investigation_id"]]
@@ -158,6 +164,7 @@ class StubStore:
                          "status": "pending"})
         self.assignments += rows
         inc["status"] = "action_assigned"
+        persist.save_incident(inc, self.event_ids.get(inc["id"]))
         return rows
 
     def assign(self, inc: dict, pf: dict) -> list[dict]:
@@ -174,6 +181,8 @@ class StubStore:
             inv = self.investigations.get(inc.get("investigation_id") or "")
             if status == "dismissed" and inv and inv["status"] in ("running", "awaiting_approval"):
                 inv["status"] = "finished"
+                persist.save_investigation(inv)
+            persist.save_incident(inc, self.event_ids.get(inc["id"]))
             intel_bus.publish("incident_updated", inc)
             return inc
 

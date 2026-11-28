@@ -25,7 +25,7 @@ def app():
 @pytest.fixture
 def client(app):
     from vayunetra_intel.store import store
-    store.reset()
     with TestClient(app) as c:
+        store.reset()           # after startup, which reloads incidents persisted by earlier tests
         yield c
     store.reset()

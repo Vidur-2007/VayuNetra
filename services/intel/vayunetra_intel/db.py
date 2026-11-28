@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from sqlalchemy import (
     JSON, Boolean, Column, DateTime, Float, Integer, MetaData, String, Table, Text, create_engine, func, inspect,
 )
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -72,6 +73,76 @@ intel_metrics = Table(
     Column("split", String(32), nullable=False),
     Column("computed_at", DateTime(timezone=True), nullable=False),
     Column("detail", Text),
+)
+
+# ---------- incidents / investigations / evidence / hypotheses (B6) — same names and columns as 1001_intel.sql
+TextList = JSON().with_variant(ARRAY(Text), "postgresql")
+Doc = JSON().with_variant(JSONB(), "postgresql")
+TS = DateTime(timezone=True)
+
+incidents = Table(
+    "incidents", metadata,
+    Column("id", Text, primary_key=True),
+    Column("kind", Text, nullable=False), Column("ward_id", Text, nullable=False),
+    Column("lat", Float, nullable=False), Column("lng", Float, nullable=False),
+    Column("pollutant", Text, nullable=False), Column("peak_value", Float, nullable=False),
+    Column("detected_at", TS, nullable=False), Column("status", Text, nullable=False),
+    Column("severity", Text, nullable=False), Column("is_replay", Boolean, nullable=False),
+    Column("investigation_id", Text), Column("summary", Text),
+    Column("event_ids", TextList), Column("dismiss_reason", Text),
+    Column("updated_at", TS),
+)
+
+investigations = Table(
+    "investigations", metadata,
+    Column("id", Text, primary_key=True),
+    Column("incident_id", Text, nullable=False), Column("status", Text, nullable=False),
+    Column("thread_id", Text), Column("forecast", Doc), Column("episode", Doc),
+    Column("verifier_loops", Integer, default=0), Column("error", Text),
+    Column("started_at", TS), Column("finished_at", TS),
+)
+
+evidence = Table(
+    "evidence", metadata,
+    Column("investigation_id", Text, primary_key=True), Column("id", Text, primary_key=True),
+    Column("kind", Text, nullable=False), Column("summary", Text, nullable=False),
+    Column("value", Float), Column("unit", Text),
+    Column("supports", TextList), Column("contradicts", TextList),
+    Column("lat", Float), Column("lng", Float),
+    Column("origin", Text, nullable=False), Column("provider", Text, nullable=False),
+    Column("is_simulated", Boolean, nullable=False), Column("observed_at", TS), Column("generated_at", TS),
+    Column("resolution", Text, nullable=False), Column("averaging_period", Text), Column("quality_score", Float),
+    Column("unc_kind", Text), Column("unc_low", Float), Column("unc_high", Float), Column("unc_level", Text),
+    Column("unc_note", Text), Column("lineage", Doc), Column("stale", Boolean),
+)
+
+hypotheses = Table(
+    "hypotheses", metadata,
+    Column("investigation_id", Text, primary_key=True), Column("source", Text, primary_key=True),
+    Column("rank", Integer, nullable=False),
+    Column("contribution_low", Float, nullable=False), Column("contribution_high", Float, nullable=False),
+    Column("strength", Text, nullable=False),
+    Column("evidence_for", TextList), Column("evidence_against", TextList), Column("missing", TextList),
+    Column("explanation", Text), Column("classifier_prob", Float), Column("evidence_score", Float),
+    Column("shap_top", Doc),
+)
+
+portfolios = Table(
+    "portfolios", metadata,
+    Column("id", Text, primary_key=True), Column("incident_id", Text, nullable=False),
+    Column("investigation_id", Text), Column("budget_inr", Float, nullable=False),
+    Column("objective", Text, nullable=False), Column("actions", TextList, nullable=False),
+    Column("total_cost_inr", Float, nullable=False), Column("scenario", Doc, nullable=False),
+    Column("method", Text, nullable=False), Column("greedy_comparison", Doc),
+    Column("approved_at", TS), Column("approval_note", Text),
+)
+
+reports = Table(
+    "reports", metadata,
+    Column("id", Text, primary_key=True), Column("incident_id", Text, nullable=False),
+    Column("investigation_id", Text), Column("markdown", Text, nullable=False),
+    Column("citations", Doc, nullable=False), Column("alerts", Doc, nullable=False),
+    Column("kind", Text, nullable=False, default="plan"), Column("created_at", TS, server_default=func.now()),
 )
 
 _engine: Engine | None = None
