@@ -1,7 +1,7 @@
 # Part A · Data & ML — progress
 
 Branch `feat/data-ai` (Part A only; Part B works on `feat/intel`). Status per master §14: **Working / Partial / Mocked / Not built**, checked in the running app.
-Last update: 2026-11-28 · P0 complete.
+Last update: 2026-11-28 · P1: A1–A10 built; Diwali/Bhogi replay, OpenAQ, FIRMS and DB verification wait for keys.
 
 Run: `cd services/api && .venv/Scripts/python -m uvicorn vayunetra_api.main:app --port 8000` · tests: `.venv/Scripts/python -m pytest`
 
@@ -27,7 +27,7 @@ Run: `cd services/api && .venv/Scripts/python -m uvicorn vayunetra_api.main:app 
 | A7 | Anomaly engine → `pollution_event` | R | Partial | Robust z (72 h median/MAD, floored) + Isolation Forest (candidates only), sensor faults separated (health not ok, PM2.5 > PM10), confirmation = 1 reference station or ≥ 2 agreeing sources ≤ 5 km, one event per episode (merge ≤ 25 km, 12 h), level-based severity; stored, written through, emitted on the bus. Tested: injected faults → no event; city-wide spike → exactly one; `construction_synthetic` replay → exactly one. **Diwali check pending** (episode not built, see A6) |
 | A8 | `/api/stream` SSE + `/api/events/recent` | R | Working | `pollution_event` (from A7), `naqi_updated` (`{at, wards: WardNaqi[]}` after every pipeline run) and `replay_tick` on the bus → SSE (heartbeat 15 s); `/api/events/recent` from the store. Tested end to end through the SSE generator during a replay |
 | A9 | Hotspots (IDW grid + DBSCAN), `/api/hotspots`, `/api/air/grid` | R | Working | 461 cells at 0.01° inside GHMC; IDW of healthy stations (simulated at half weight) + CAMS background (weighs like a station 4 km away); interval from leave-one-out error, ±40 % where CAMS-only. DBSCAN (1.5 km, ≥ 3 cells above Poor); severity from the worse of PM2.5/PM10; exposure_priority = product of severity × duration × population_est × sensitive-site factors (OSM schools/hospitals); tracked across hours (stable id, duration). Synthetic construction replay → one tracked hotspot. ~70 ms per grid |
-| A10 | Fill `ports_impl.py`; document in contract-notes | R | Not built | |
+| A10 | Fill `ports_impl.py`; document in contract-notes | R | Working | 12 of 13 ports live (`weather_normalised` = A16). Additive `GET /api/ports`, `POST /api/ports/{name}` run the same functions for B's `PORTS_MODE=http`. `forecast`/`episode` are interim CAMS pass-through, labelled. Documented in contract-notes |
 
 ## A-P2 · Forecast and evaluation
 
@@ -35,13 +35,13 @@ Run: `cd services/api && .venv/Scripts/python -m uvicorn vayunetra_api.main:app 
 |---|---|---|---|---|
 | A11 | Training dataset (Kaggle + archive weather + CAMS) | R | Not built | |
 | A12 | LightGBM quantile forecast PM2.5/PM10 | R | Not built | |
-| A13 | Baselines + metrics → `model_metrics` | R | Not built | `/api/trust/metrics` serves placeholder fixtures (split labelled "fixture") |
-| A14 | `/api/forecast` serving + CAMS fallback | R | Mocked | |
-| A15 | Episodes + graded stage, `/api/episodes` | R | Mocked | |
+| A13 | Baselines + metrics → `model_metrics` | R | Not built | Live `/api/trust/metrics` returns `[]` (no placeholder numbers); fixtures mode still serves labelled placeholders |
+| A14 | `/api/forecast` serving + CAMS fallback | R | Partial | Live endpoint serves the interim CAMS pass-through (`cams-passthrough@p1`, assumed p10–p90, labelled); the trained model replaces it |
+| A15 | Episodes + graded stage, `/api/episodes` | R | Partial | Live from the interim forecast: P(NAQI > 200 in 24 h), start/peak/duration, GRAP stage. Needs the trained forecast and the Diwali replay |
 | A16 | Weather-normalised trend + `ward_series`, `weather_normalised` ports | R | Not built | |
-| A17 | Wind field for leaflet-velocity | R | Mocked | Fixture is a valid leaflet-velocity U/V pair (6×5, 0.1°) |
+| A17 | Wind field for leaflet-velocity | R | Working | Live from the Open-Meteo 0.1° grid (or replay archive), U/V 6 × 5. Particle rendering to be confirmed by Part C |
 | A18 | Anomaly and episode evaluation | R | Not built | |
-| A19 | `/api/trust/sources` real values | R | Mocked | |
+| A19 | `/api/trust/sources` real values | R | Working | Live from ingestion status: provider, last success, freshness, simulated flag, licence, ok (false when stale or key missing) |
 | A20 | SHAP drivers (`explain=true`) | S | Mocked | `explain` toggles fixture drivers |
 | A21 | Weekly backtest + drift | S | Not built | |
 | A22 | Sensor placement suggestions | S | Not built | |
