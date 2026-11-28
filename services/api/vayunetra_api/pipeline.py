@@ -7,6 +7,7 @@ from __future__ import annotations
 import logging
 from datetime import datetime, timedelta, timezone
 
+from .core import events
 from .core.config import GEO_DIR
 from .store import Store, hour_floor
 
@@ -43,6 +44,15 @@ def process(store: Store, upto: datetime, detect_from: datetime | None = None) -
         health.check_all(store, h)
         if detect_from is None or h >= detect_from:
             anomaly.detect(store, h)
-    airquality.compute_all(store, upto)
+    cur = airquality.compute_all(store, upto)
     with store.lock:
         store.processed_until = upto
+    events.emit("naqi_updated", naqi_payload(cur))
+
+
+def naqi_payload(cur: dict) -> dict:
+    """SSE `naqi_updated`: {at, wards: [{ward_id, naqi}]} — the same items as GET /api/air/wards."""
+    from . import schemas as s
+    from .core import clock
+    return {"at": clock.iso(cur["at"]),
+            "wards": [s.WardNaqi(ward_id=wid, naqi=n) for wid, n in sorted(cur["ward"].items())]}
