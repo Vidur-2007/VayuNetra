@@ -3,7 +3,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 63.4,
+   "value": 67.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -22,7 +22,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 64.3,
+   "value": 69.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -41,7 +41,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 72.0,
+   "value": 66.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -60,7 +60,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 73.8,
+   "value": 68.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -79,7 +79,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 69.8,
+   "value": 69.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -98,7 +98,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 70.6,
+   "value": 72.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -117,7 +117,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 70.9,
+   "value": 71.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -136,7 +136,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 72.2,
+   "value": 74.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -155,7 +155,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 69.6,
+   "value": 69.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -174,7 +174,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 71.5,
+   "value": 68.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -193,7 +193,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 65.9,
+   "value": 72.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -212,7 +212,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 64.3,
+   "value": 64.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -231,7 +231,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 67.2,
+   "value": 63.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -250,7 +250,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 58.9,
+   "value": 57.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -269,7 +269,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 58.5,
+   "value": 57.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -288,7 +288,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 53.3,
+   "value": 56.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -307,7 +307,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 53.3,
+   "value": 54.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -326,7 +326,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 54.2,
+   "value": 50.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -345,7 +345,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 52.8,
+   "value": 52.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -364,7 +364,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 50.5,
+   "value": 56.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -383,7 +383,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 54.2,
+   "value": 53.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -402,7 +402,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 59.4,
+   "value": 56.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -421,7 +421,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 56.7,
+   "value": 55.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -440,7 +440,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 60.9,
+   "value": 64.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -459,7 +459,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 60.8,
+   "value": 61.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -478,7 +478,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 70.0,
+   "value": 69.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -497,7 +497,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 66.0,
+   "value": 70.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -516,7 +516,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 73.5,
+   "value": 70.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -535,7 +535,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 74.6,
+   "value": 72.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -554,7 +554,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 72.6,
+   "value": 74.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -573,7 +573,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 73.5,
+   "value": 72.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -592,7 +592,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 74.4,
+   "value": 70.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -611,7 +611,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 70.9,
+   "value": 75.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -630,7 +630,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 68.0,
+   "value": 71.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -649,7 +649,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 71.8,
+   "value": 68.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -668,7 +668,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 67.4,
+   "value": 64.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -687,7 +687,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 63.2,
+   "value": 61.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -706,7 +706,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 59.6,
+   "value": 57.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -725,7 +725,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 56.8,
+   "value": 56.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -744,7 +744,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 53.4,
+   "value": 58.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -763,7 +763,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 52.7,
+   "value": 54.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -782,7 +782,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 56.0,
+   "value": 55.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -801,7 +801,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 53.2,
+   "value": 52.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -820,7 +820,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 55.9,
+   "value": 55.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -839,7 +839,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 54.1,
+   "value": 54.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -858,7 +858,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 57.8,
+   "value": 57.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -877,7 +877,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 58.4,
+   "value": 61.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -896,7 +896,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 61.7,
+   "value": 57.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -915,7 +915,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 63.6,
+   "value": 61.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -934,7 +934,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 59.7,
+   "value": 59.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -953,7 +953,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 66.0,
+   "value": 66.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -972,7 +972,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 64.4,
+   "value": 71.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -991,7 +991,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 70.1,
+   "value": 66.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1010,7 +1010,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 74.4,
+   "value": 67.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1029,7 +1029,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 67.5,
+   "value": 68.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1048,7 +1048,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 67.6,
+   "value": 72.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1067,7 +1067,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 67.1,
+   "value": 73.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1086,7 +1086,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 70.2,
+   "value": 71.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1105,7 +1105,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 70.0,
+   "value": 69.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1124,7 +1124,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 67.0,
+   "value": 62.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1143,7 +1143,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 64.1,
+   "value": 63.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1162,7 +1162,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 57.4,
+   "value": 62.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1181,7 +1181,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 58.9,
+   "value": 53.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1200,7 +1200,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 57.6,
+   "value": 51.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1219,7 +1219,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 49.3,
+   "value": 51.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1238,7 +1238,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 49.3,
+   "value": 48.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1257,7 +1257,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 49.8,
+   "value": 53.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1276,7 +1276,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 48.0,
+   "value": 53.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1295,7 +1295,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 55.2,
+   "value": 51.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1314,7 +1314,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 55.9,
+   "value": 56.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1333,7 +1333,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 55.5,
+   "value": 58.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1352,7 +1352,7 @@
   {
    "station_id": "ward:kukatpally",
    "pollutant": "pm25",
-   "value": 60.5,
+   "value": 61.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1373,7 +1373,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 120.3,
+   "value": 114.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1392,7 +1392,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 123.2,
+   "value": 117.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1411,7 +1411,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 119.0,
+   "value": 123.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1430,7 +1430,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 121.8,
+   "value": 122.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1449,7 +1449,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 127.3,
+   "value": 129.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1468,7 +1468,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 124.6,
+   "value": 130.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1487,7 +1487,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 130.6,
+   "value": 126.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1506,7 +1506,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 130.3,
+   "value": 127.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1525,7 +1525,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 125.6,
+   "value": 128.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1544,7 +1544,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 124.4,
+   "value": 128.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1563,7 +1563,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 124.7,
+   "value": 119.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1582,7 +1582,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 123.5,
+   "value": 124.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1601,7 +1601,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 114.0,
+   "value": 117.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1620,7 +1620,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 119.2,
+   "value": 111.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1639,7 +1639,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 112.9,
+   "value": 116.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1658,7 +1658,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 107.0,
+   "value": 114.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1677,7 +1677,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 112.5,
+   "value": 106.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1696,7 +1696,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 112.2,
+   "value": 109.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1715,7 +1715,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 104.7,
+   "value": 111.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1734,7 +1734,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 109.6,
+   "value": 105.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1753,7 +1753,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 113.1,
+   "value": 109.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1772,7 +1772,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 108.5,
+   "value": 110.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1791,7 +1791,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 112.9,
+   "value": 113.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1810,7 +1810,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 114.6,
+   "value": 112.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1829,7 +1829,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 118.2,
+   "value": 114.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1848,7 +1848,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 117.7,
+   "value": 118.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1867,7 +1867,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 119.9,
+   "value": 119.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1886,7 +1886,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 123.0,
+   "value": 127.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1905,7 +1905,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 123.0,
+   "value": 126.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1924,7 +1924,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 130.1,
+   "value": 131.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1943,7 +1943,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 127.5,
+   "value": 131.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1962,7 +1962,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 131.3,
+   "value": 123.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -1981,7 +1981,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 130.5,
+   "value": 123.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2000,7 +2000,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 121.1,
+   "value": 121.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2019,7 +2019,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 119.5,
+   "value": 123.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2038,7 +2038,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 117.0,
+   "value": 120.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2057,7 +2057,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 118.9,
+   "value": 115.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2076,7 +2076,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 115.5,
+   "value": 117.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2095,7 +2095,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 110.5,
+   "value": 112.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2114,7 +2114,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 113.2,
+   "value": 113.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2133,7 +2133,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 108.5,
+   "value": 107.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2152,7 +2152,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 111.3,
+   "value": 108.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2171,7 +2171,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 106.0,
+   "value": 111.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2190,7 +2190,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 108.6,
+   "value": 106.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2209,7 +2209,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 112.7,
+   "value": 110.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2228,7 +2228,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 108.7,
+   "value": 108.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2266,7 +2266,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 113.1,
+   "value": 112.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2285,7 +2285,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 86.8,
+   "value": 87.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2304,7 +2304,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 85.9,
+   "value": 90.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2323,7 +2323,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 92.3,
+   "value": 91.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2342,7 +2342,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 95.1,
+   "value": 93.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2361,7 +2361,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 95.6,
+   "value": 93.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2380,7 +2380,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 96.4,
+   "value": 97.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2399,7 +2399,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 94.4,
+   "value": 98.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2418,7 +2418,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 97.3,
+   "value": 93.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2437,7 +2437,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 96.9,
+   "value": 92.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2456,7 +2456,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 91.1,
+   "value": 95.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2475,7 +2475,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 88.3,
+   "value": 90.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2494,7 +2494,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 90.8,
+   "value": 88.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2513,7 +2513,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 85.8,
+   "value": 83.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2532,7 +2532,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 83.0,
+   "value": 87.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2551,7 +2551,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 78.2,
+   "value": 82.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2570,7 +2570,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 82.7,
+   "value": 80.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2589,7 +2589,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 78.4,
+   "value": 78.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2608,7 +2608,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 78.2,
+   "value": 76.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2627,7 +2627,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 77.1,
+   "value": 78.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2646,7 +2646,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 76.0,
+   "value": 79.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2665,7 +2665,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 79.6,
+   "value": 75.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2684,7 +2684,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 81.9,
+   "value": 76.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2703,7 +2703,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 79.3,
+   "value": 84.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2722,7 +2722,7 @@
   {
    "station_id": "ward:malkajgiri",
    "pollutant": "pm25",
-   "value": 80.7,
+   "value": 86.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2743,7 +2743,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 95.2,
+   "value": 95.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2762,7 +2762,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 97.6,
+   "value": 98.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2781,7 +2781,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 100.9,
+   "value": 100.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2800,7 +2800,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 102.9,
+   "value": 100.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2819,7 +2819,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 104.5,
+   "value": 99.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2838,7 +2838,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 103.3,
+   "value": 102.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2857,7 +2857,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 100.7,
+   "value": 103.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2876,7 +2876,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 102.6,
+   "value": 101.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2895,7 +2895,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 102.4,
+   "value": 99.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2914,7 +2914,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 99.3,
+   "value": 96.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2933,7 +2933,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 96.3,
+   "value": 100.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2952,7 +2952,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 91.7,
+   "value": 91.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2971,7 +2971,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 95.9,
+   "value": 93.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -2990,7 +2990,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 86.6,
+   "value": 87.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3009,7 +3009,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 88.8,
+   "value": 87.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3028,7 +3028,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 82.6,
+   "value": 83.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3047,7 +3047,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 83.3,
+   "value": 79.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3066,7 +3066,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 80.6,
+   "value": 86.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3085,7 +3085,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 78.6,
+   "value": 79.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3104,7 +3104,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 86.0,
+   "value": 78.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3123,7 +3123,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 80.6,
+   "value": 85.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3142,7 +3142,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 80.9,
+   "value": 83.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3161,7 +3161,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 88.8,
+   "value": 84.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3180,7 +3180,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 88.0,
+   "value": 91.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3199,7 +3199,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 89.4,
+   "value": 88.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3218,7 +3218,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 96.5,
+   "value": 95.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3237,7 +3237,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 93.4,
+   "value": 98.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3256,7 +3256,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 100.1,
+   "value": 100.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3275,7 +3275,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 102.4,
+   "value": 101.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3294,7 +3294,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 103.5,
+   "value": 98.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3313,7 +3313,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 102.5,
+   "value": 103.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3332,7 +3332,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 98.0,
+   "value": 101.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3351,7 +3351,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 101.8,
+   "value": 97.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3370,7 +3370,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 99.2,
+   "value": 95.1,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3389,7 +3389,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 94.0,
+   "value": 100.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3408,7 +3408,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 90.6,
+   "value": 92.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3427,7 +3427,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 95.0,
+   "value": 91.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3446,7 +3446,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 86.8,
+   "value": 86.4,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3465,7 +3465,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 86.8,
+   "value": 84.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3484,7 +3484,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 81.9,
+   "value": 82.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3503,7 +3503,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 80.3,
+   "value": 82.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3522,7 +3522,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 80.0,
+   "value": 80.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3541,7 +3541,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 81.4,
+   "value": 80.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3560,7 +3560,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 80.2,
+   "value": 79.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3579,7 +3579,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 82.3,
+   "value": 80.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3598,7 +3598,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 82.5,
+   "value": 83.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3617,7 +3617,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 83.9,
+   "value": 89.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3636,7 +3636,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 87.5,
+   "value": 92.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3655,7 +3655,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 90.6,
+   "value": 85.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3674,7 +3674,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 94.1,
+   "value": 86.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3693,7 +3693,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 90.7,
+   "value": 91.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3712,7 +3712,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 91.3,
+   "value": 91.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3731,7 +3731,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 94.9,
+   "value": 99.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3750,7 +3750,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 94.2,
+   "value": 97.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3769,7 +3769,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 100.8,
+   "value": 94.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3788,7 +3788,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 97.0,
+   "value": 101.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3807,7 +3807,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 92.9,
+   "value": 98.7,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3826,7 +3826,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 99.0,
+   "value": 98.8,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3845,7 +3845,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 95.0,
+   "value": 93.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3864,7 +3864,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 94.3,
+   "value": 89.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3883,7 +3883,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 88.9,
+   "value": 85.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3902,7 +3902,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 84.1,
+   "value": 84.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3921,7 +3921,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 80.6,
+   "value": 83.5,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3940,7 +3940,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 80.0,
+   "value": 78.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3959,7 +3959,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 79.8,
+   "value": 76.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3978,7 +3978,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 75.4,
+   "value": 75.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -3997,7 +3997,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 75.2,
+   "value": 81.6,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -4016,7 +4016,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 75.0,
+   "value": 77.9,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -4035,7 +4035,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 82.9,
+   "value": 78.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -4054,7 +4054,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 80.5,
+   "value": 79.3,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -4073,7 +4073,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 81.6,
+   "value": 79.0,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",
@@ -4092,7 +4092,7 @@
   {
    "station_id": "ward:uppal",
    "pollutant": "pm25",
-   "value": 83.8,
+   "value": 88.2,
    "unit": "ug/m3",
    "provenance": {
     "origin": "replay",

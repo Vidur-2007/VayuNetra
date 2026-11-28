@@ -154,9 +154,9 @@ def build_ports() -> dict:
     wind = []
     for k in range(-23, 1):
         at = T_DIWALI + timedelta(hours=k)
-        night = k >= -4
+        night = k >= -6
         wind.append({"temp_c": r1(24.5 - 0.4 * max(0, k + 4) + rng.uniform(-0.3, 0.3)),
-                     "rh": r1(62 + 1.5 * max(0, k + 4)), "wind_speed_ms": r1(0.7 + rng.uniform(0, 0.4)) if night
+                     "rh": r1(62 + 1.5 * max(0, k + 4)), "wind_speed_ms": r1(0.4 + rng.uniform(0, 0.3)) if night
                      else r1(2.4 + rng.uniform(-0.4, 0.4)),
                      "wind_dir_deg": float(round(318 + rng.uniform(-15, 15))), "pressure_hpa": r1(1011.8 + 0.05 * k),
                      "blh_m": float(round(140 + rng.uniform(-15, 15))) if night else float(round(650 + 40 * math.sin(k))),
@@ -213,7 +213,7 @@ def build_ports() -> dict:
     lat, lng = KKP["lat"], KKP["lng"]
     d = 0.012
     out["hotspots"] = [{
-        "id": "hs_kukatpally_1", "centroid": [lat, lng],
+        "id": "hs_kukatpally_1", "centroid": [lng, lat],          # GeoJSON order (A's contract note)
         "polygon": {"type": "Polygon", "coordinates": [[[lng - d, lat - d], [lng + d, lat - d], [lng + d, lat + d],
                                                         [lng - d, lat + d], [lng - d, lat - d]]]},
         "ward_ids": ["kukatpally"], "peak_pm25": 224.0, "duration_h": 4, "severity": "severe",

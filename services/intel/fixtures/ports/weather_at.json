@@ -1,10 +1,10 @@
 {
- "temp_c": 23.1,
+ "temp_c": 23.2,
  "rh": 68.0,
- "wind_speed_ms": 1.1,
- "wind_dir_deg": 331.0,
+ "wind_speed_ms": 0.7,
+ "wind_dir_deg": 316.0,
  "pressure_hpa": 1011.8,
- "blh_m": 154.0,
+ "blh_m": 131.0,
  "precip_mm": 0.0,
  "provenance": {
   "origin": "replay",

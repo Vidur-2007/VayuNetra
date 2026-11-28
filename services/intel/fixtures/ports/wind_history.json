@@ -359,10 +359,10 @@
  {
   "temp_c": 24.4,
   "rh": 62.0,
-  "wind_speed_ms": 2.2,
+  "wind_speed_ms": 0.5,
   "wind_dir_deg": 332.0,
   "pressure_hpa": 1011.5,
-  "blh_m": 661.0,
+  "blh_m": 128.0,
   "precip_mm": 0.0,
   "provenance": {
    "origin": "replay",
@@ -378,12 +378,12 @@
   }
  },
  {
-  "temp_c": 24.3,
+  "temp_c": 24.4,
   "rh": 62.0,
-  "wind_speed_ms": 2.2,
-  "wind_dir_deg": 321.0,
+  "wind_speed_ms": 0.6,
+  "wind_dir_deg": 322.0,
   "pressure_hpa": 1011.5,
-  "blh_m": 688.0,
+  "blh_m": 135.0,
   "precip_mm": 0.0,
   "provenance": {
    "origin": "replay",
@@ -399,12 +399,12 @@
   }
  },
  {
-  "temp_c": 24.6,
+  "temp_c": 24.4,
   "rh": 62.0,
-  "wind_speed_ms": 0.8,
-  "wind_dir_deg": 312.0,
+  "wind_speed_ms": 0.7,
+  "wind_dir_deg": 308.0,
   "pressure_hpa": 1011.6,
-  "blh_m": 153.0,
+  "blh_m": 134.0,
   "precip_mm": 0.0,
   "provenance": {
    "origin": "replay",
@@ -420,12 +420,12 @@
   }
  },
  {
-  "temp_c": 23.9,
+  "temp_c": 24.1,
   "rh": 63.5,
-  "wind_speed_ms": 0.8,
-  "wind_dir_deg": 318.0,
+  "wind_speed_ms": 0.6,
+  "wind_dir_deg": 313.0,
   "pressure_hpa": 1011.6,
-  "blh_m": 145.0,
+  "blh_m": 144.0,
   "precip_mm": 0.0,
   "provenance": {
    "origin": "replay",
@@ -441,12 +441,12 @@
   }
  },
  {
-  "temp_c": 23.6,
+  "temp_c": 23.9,
   "rh": 65.0,
-  "wind_speed_ms": 0.9,
-  "wind_dir_deg": 330.0,
+  "wind_speed_ms": 0.4,
+  "wind_dir_deg": 327.0,
   "pressure_hpa": 1011.7,
-  "blh_m": 127.0,
+  "blh_m": 130.0,
   "precip_mm": 0.0,
   "provenance": {
    "origin": "replay",
@@ -464,10 +464,10 @@
  {
   "temp_c": 23.5,
   "rh": 66.5,
-  "wind_speed_ms": 0.8,
-  "wind_dir_deg": 327.0,
+  "wind_speed_ms": 0.4,
+  "wind_dir_deg": 326.0,
   "pressure_hpa": 1011.8,
-  "blh_m": 129.0,
+  "blh_m": 152.0,
   "precip_mm": 0.0,
   "provenance": {
    "origin": "replay",
@@ -483,12 +483,12 @@
   }
  },
  {
-  "temp_c": 23.1,
+  "temp_c": 23.2,
   "rh": 68.0,
-  "wind_speed_ms": 1.1,
-  "wind_dir_deg": 331.0,
+  "wind_speed_ms": 0.7,
+  "wind_dir_deg": 316.0,
   "pressure_hpa": 1011.8,
-  "blh_m": 154.0,
+  "blh_m": 131.0,
   "precip_mm": 0.0,
   "provenance": {
    "origin": "replay",

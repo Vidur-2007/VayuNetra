@@ -19,7 +19,7 @@ Last updated: 2026-11-28 (end of B-P0)
 
 | # | Task | R/S | Status | Notes |
 |---|---|---|---|---|
-| B1 | Tools `tools/*.py` via ports | R | Not built | |
+| B1 | Tools `tools/*.py` via ports | R | Working | All 14 tools in `tools/` registry, tested with stub ports (`tests/test_tools.py`). Traffic is simulated and labelled; `search_regulations` uses curated excerpts in `data/regulations/excerpts.json` until B12 |
 | B2 | Evidence fusion `engines/evidence.py` | R | Not built | |
 | B3 | Attribution `engines/attribution.py` (XGBoost on synthetic events) | R | Not built | |
 | B4 | LangGraph graph `agents/graph.py` | R | Not built | Stub store replays a fixture run over SSE meanwhile |

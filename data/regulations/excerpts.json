@@ -1,0 +1,26 @@
+{
+ "_note": "Short curated excerpts used by search_regulations until the RAG index (B12) is built. Each keeps its source title and URL.",
+ "excerpts": [
+  {"id": "naaqs_pm", "title": "CPCB National Ambient Air Quality Standards (2009)", "url": "https://cpcb.nic.in/uploads/National_Ambient_Air_Quality_Standards.pdf",
+   "text": "National Ambient Air Quality Standards (2009): PM2.5 limit 60 µg/m³ (24-hour) and 40 µg/m³ (annual); PM10 limit 100 µg/m³ (24-hour) and 60 µg/m³ (annual), for industrial, residential, rural and other areas.",
+   "tags": ["pm25", "pm10", "standard", "limit", "naaqs", "particulate"]},
+  {"id": "naaqs_gases", "title": "CPCB National Ambient Air Quality Standards (2009)", "url": "https://cpcb.nic.in/uploads/National_Ambient_Air_Quality_Standards.pdf",
+   "text": "National Ambient Air Quality Standards (2009): NO2 80 µg/m³ (24-hour) and 40 µg/m³ (annual); SO2 80 µg/m³ (24-hour) and 50 µg/m³ (annual); CO 2 mg/m³ (8-hour) and 4 mg/m³ (1-hour); O3 100 µg/m³ (8-hour) and 180 µg/m³ (1-hour); NH3 400 µg/m³ (24-hour).",
+   "tags": ["no2", "so2", "co", "o3", "nh3", "standard", "limit", "naaqs", "traffic", "industry"]},
+  {"id": "naqi_bands", "title": "CPCB National Air Quality Index", "url": "https://cpcb.nic.in/National-Air-Quality-Index/",
+   "text": "The National Air Quality Index has six categories: Good (0–50), Satisfactory (51–100), Moderate (101–200), Poor (201–300), Very Poor (301–400) and Severe (401–500). The index is the highest sub-index among the measured pollutants and needs at least three pollutants, one of them PM2.5 or PM10.",
+   "tags": ["naqi", "aqi", "band", "index", "poor", "severe", "category"]},
+  {"id": "naqi_health", "title": "CPCB National Air Quality Index", "url": "https://cpcb.nic.in/National-Air-Quality-Index/",
+   "text": "Health statements of the National Air Quality Index: Poor may cause breathing discomfort to most people on prolonged exposure; Very Poor may cause respiratory illness on prolonged exposure; Severe may cause respiratory effects even on healthy people and serious health impacts on people with lung or heart disease.",
+   "tags": ["health", "advisory", "poor", "very_poor", "severe", "children", "elderly", "school"]},
+  {"id": "who_2021", "title": "WHO global air quality guidelines (2021)", "url": "https://www.who.int/publications/i/item/9789240034228",
+   "text": "WHO 2021 air quality guideline levels: PM2.5 5 µg/m³ (annual) and 15 µg/m³ (24-hour); PM10 15 µg/m³ (annual) and 45 µg/m³ (24-hour); NO2 10 µg/m³ (annual) and 25 µg/m³ (24-hour).",
+   "tags": ["who", "guideline", "pm25", "pm10", "no2", "health"]},
+  {"id": "grap_stages", "title": "CAQM Graded Response Action Plan (GRAP)", "url": "https://caqm.nic.in/",
+   "text": "The Graded Response Action Plan of the Commission for Air Quality Management (Delhi-NCR) has four stages by AQI: Stage I Poor (201–300), Stage II Very Poor (301–400), Stage III Severe (401–450) and Stage IV Severe+ (above 450). Measures escalate by stage, including mechanised sweeping and water sprinkling on roads, dust control at construction sites, bans on open burning, and restrictions on construction and on some vehicles at higher stages.",
+   "tags": ["grap", "stage", "action", "construction", "dust", "sprinkling", "burning", "ban", "vehicle", "mitigation"]},
+  {"id": "ncap", "title": "National Clean Air Programme (NCAP)", "url": "https://prana.cpcb.gov.in/",
+   "text": "The National Clean Air Programme sets city action plans for non-attainment cities, including Hyderabad, covering road dust, vehicle emissions, construction and demolition waste, biomass and waste burning, and industrial emissions; progress is tracked on the PRANA portal.",
+   "tags": ["ncap", "hyderabad", "city", "action", "plan", "road", "dust", "waste", "burning", "vehicle", "industry"]}
+ ]
+}
