@@ -132,13 +132,13 @@ def test_replay_flow(client):
         _assert_api_error(client.post("/api/replay/start", json={"episode_id": "nope"}), 404, "not_found")
         _assert_api_error(client.post("/api/replay/start", json={}), 422, "validation_error")
 
-        st = client.post("/api/replay/start", json={"episode_id": "diwali_2025"}).json()
-        assert st == {"active": True, "episode_id": "diwali_2025", "clock": "2025-10-20T06:30:00Z", "step_h": 1}
+        st = client.post("/api/replay/start", json={"episode_id": "construction_synthetic"}).json()
+        assert st == {"active": True, "episode_id": "construction_synthetic", "clock": "2026-11-10T00:30:00Z", "step_h": 1}
         st = client.post("/api/replay/step", json={"hours": 2}).json()
-        assert st["clock"] == "2025-10-20T08:30:00Z" and st["step_h"] == 2
-        assert client.get("/api/health").json()["replay"]["clock"] == "2025-10-20T08:30:00Z"
+        assert st["clock"] == "2026-11-10T02:30:00Z" and st["step_h"] == 2
+        assert client.get("/api/health").json()["replay"]["clock"] == "2026-11-10T02:30:00Z"
         st = client.post("/api/replay/step", json={"hours": 100}).json()
-        assert st["clock"] == "2025-10-21T12:30:00Z" and st["active"]  # clamped at the episode end
+        assert st["clock"] == "2026-11-11T06:30:00Z" and st["active"]  # clamped at the episode end
         _assert_api_error(client.post("/api/replay/step", json={"hours": 0}), 422, "validation_error")
 
         assert client.post("/api/replay/stop").json() == {"active": False}

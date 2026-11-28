@@ -1,10 +1,11 @@
 """Processing after new data arrives (live ingestion or a replay step), in order:
-simulated sensors (A5) -> station health (A5) -> NAQI (A4) -> anomaly detection (A7) -> hotspots (A9) -> SSE (A8).
-Each hour between store.processed_until and `upto` is processed once."""
+simulated sensors (A5) -> station health (A5) -> per-hour anomaly detection (A7) -> NAQI (A4) -> hotspots (A9)
+-> SSE (A8). Each hour between store.processed_until and `upto` is processed once.
+`detect_from` limits anomaly detection to hours >= that time (a replay's 72 h baseline is never scanned)."""
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .core.config import GEO_DIR
 from .store import Store, hour_floor
@@ -16,10 +17,26 @@ def geo_built_at() -> datetime:
     return datetime.fromtimestamp((GEO_DIR / "wards.geojson").stat().st_mtime, tz=timezone.utc)
 
 
-def process(store: Store, upto: datetime) -> None:
+def hours_between(since: datetime | None, upto: datetime, backfill_h: int = 1) -> list[datetime]:
+    upto = hour_floor(upto)
+    t = hour_floor(since) + timedelta(hours=1) if since else upto - timedelta(hours=backfill_h - 1)
+    out = []
+    while t <= upto:
+        out.append(t)
+        t += timedelta(hours=1)
+    return out
+
+
+def process(store: Store, upto: datetime, detect_from: datetime | None = None) -> None:
     from .engines import airquality, health, simulator
     upto = hour_floor(upto)
-    simulator.run(store, store.processed_until, upto)
+    with store.lock:
+        since = store.processed_until
+        if detect_from is not None:
+            store.derived["detect_from"] = hour_floor(detect_from)
+    if since is not None and since >= upto:
+        return
+    simulator.run(store, since, upto)
     health.check_all(store, upto)
     airquality.compute_all(store, upto)
     with store.lock:

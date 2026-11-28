@@ -112,10 +112,12 @@ def step(st: Store, at: datetime) -> int:
                 v = max(0.0, t[0] * g * (1 + r.gauss(0, 0.08)) + r.gauss(0, 1.5))
                 stale = t[2]
                 lineage = [t[1], f"gain:{g:.2f}"] + (["fault:drift (simulated)"] if sid == DRIFT_SENSOR else [])
-                if st.is_replay:
-                    lineage.append(f"replay:{st.replay_episode}")
+            # in a replay every row is origin='replay'; is_simulated and the lineage keep the simulated label
+            origin, provider = ("replay", f"replay:{st.replay_episode}") if st.is_replay else ("simulated", PROVIDER)
+            if st.is_replay:
+                lineage = [f"simulated:{PROVIDER}"] + lineage
             st.add_reading(s.Reading(station_id=sid, pollutant=pol, value=round(v, 1), unit="ug/m3",
-                                     provenance=pv.make("simulated", PROVIDER, "station", observed_at=at,
+                                     provenance=pv.make(origin, provider, "station", observed_at=at,
                                                         averaging_period="1h", quality_score=0.6, lineage=lineage,
                                                         is_simulated=True, stale=stale)))
             n += 1
