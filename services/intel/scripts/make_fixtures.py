@@ -317,26 +317,9 @@ DIWALI_HYPOTHESES = [
      "explanation": "Construction dust is unlikely: sites are upwind [ev_8] but the fine-particle ratio argues against it [ev_1]."},
 ]
 
-ACTIONS = [
-    {"id": "act_burning_patrol", "name": "Night patrol against open and waste burning", "targets": ["waste_burning", "biomass_burning", "other"],
-     "effect_low": 0.10, "effect_high": 0.25, "cost_inr": 150000, "lead_time_h": 2, "department": "GHMC Enforcement",
-     "is_assumption": True, "note": "Fixture assumption: share of the targeted sources' contribution removed while active."},
-    {"id": "act_ban_notice", "name": "Open-burning and firecracker time-limit notice", "targets": ["other", "waste_burning"],
-     "effect_low": 0.05, "effect_high": 0.15, "cost_inr": 50000, "lead_time_h": 1, "department": "Hyderabad Police",
-     "is_assumption": True, "note": "Fixture assumption based on compliance with festival time windows."},
-    {"id": "act_traffic_diversion", "name": "Divert through traffic off the NH65 KPHB stretch", "targets": ["traffic"],
-     "effect_low": 0.10, "effect_high": 0.20, "cost_inr": 200000, "lead_time_h": 3, "department": "Traffic Police",
-     "is_assumption": True, "note": "Fixture assumption: diverted share of evening traffic."},
-    {"id": "act_heavy_vehicle_restriction", "name": "Restrict heavy vehicles 20:00–02:00", "targets": ["traffic", "road_dust"],
-     "effect_low": 0.08, "effect_high": 0.18, "cost_inr": 120000, "lead_time_h": 4, "department": "Traffic Police",
-     "is_assumption": True, "note": "Fixture assumption: heavy-vehicle share of traffic emissions."},
-    {"id": "act_water_sprinkling", "name": "Water sprinkling on major roads", "targets": ["road_dust", "construction_dust"],
-     "effect_low": 0.15, "effect_high": 0.30, "cost_inr": 300000, "lead_time_h": 2, "department": "GHMC Sanitation",
-     "is_assumption": True, "note": "Fixture assumption: dust suppression on treated roads for about 4 h."},
-    {"id": "act_public_advisory", "name": "Public health advisory (en/hi/te)", "targets": [],
-     "effect_low": 0.0, "effect_high": 0.0, "cost_inr": 10000, "lead_time_h": 0.5, "department": "GHMC Health",
-     "is_assumption": True, "note": "Reduces exposure, not emissions; counted in the protected-exposure objective."},
-]
+# The fixture portfolios use the real catalogue (data/actions/actions.json, B7).
+ACTIONS = json.loads((Path(__file__).resolve().parents[3] / "data" / "actions" / "actions.json")
+                     .read_text(encoding="utf-8"))["actions"]
 ACT = {a["id"]: a for a in ACTIONS}
 HYP = {h["source"]: h for h in DIWALI_HYPOTHESES}
 BASELINE = 196.0

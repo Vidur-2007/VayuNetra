@@ -45,7 +45,8 @@ class StubStore:
             self.reports: dict[str, dict] = {r["id"]: r for r in _load("citizen_reports")}
             self.assignments: list[dict] = _load("assignments")
             self.verifications: dict[str, dict] = {v["incident_id"]: v for v in _load("verifications")}
-            self.actions: list[dict] = _load("actions")
+            from .engines.actions import catalogue
+            self.actions: list[dict] = catalogue()
             self.scenario: dict = _load("scenario")
             self.brief: dict = _load("brief")
             self.metrics: list[dict] = _load("intel_metrics")
