@@ -128,6 +128,7 @@ def main() -> None:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     metrics, serve, cams_ratio, importances, per_station = [], {}, {}, {}, {}
     features: list[str] = []
+    feature_lists: dict[str, list[str]] = {}
     for pol in POLLUTANTS:
         serve[pol], cams_ratio[pol], per_station[pol] = {}, {}, {}
         for h in HORIZONS:
@@ -137,6 +138,7 @@ def main() -> None:
             va = df[(df["issue"] >= TRAIN_END) & (df["issue"] < VALID_END)]
             te = df[(df["issue"] >= VALID_END) & (df["valid"] < TEST_END)]
             features = feature_columns(df)
+            feature_lists[pol] = features
             preds = {}
             for q in QUANTILES:
                 m = lgb.LGBMRegressor(objective="quantile", alpha=q, **PARAMS)
@@ -175,7 +177,7 @@ def main() -> None:
                   f"{pers['mae']:.1f} | CAMS {cams['mae']:.1f} (model on CAMS rows {model_on_cams['mae']:.1f})  "
                   f"coverage {coverage:.2f}  -> serve {serve[pol][str(h)]}")
     doc = {"version": VERSION, "trained_at": now, "split": SPLIT_TEXT, "horizons": list(HORIZONS), "quantiles": list(QUANTILES),
-           "features": features, "stations": codes, "festivals": FESTIVALS, "serve": serve, "cams_ratio_quantiles": cams_ratio,
+           "features": feature_lists, "stations": codes, "festivals": FESTIVALS, "serve": serve, "cams_ratio_quantiles": cams_ratio,
            "importance": importances, "per_station_mae": per_station, "metrics": metrics}
     (OUT / "metrics.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
     size = sum(p.stat().st_size for p in OUT.glob("*.gz")) / 2**20

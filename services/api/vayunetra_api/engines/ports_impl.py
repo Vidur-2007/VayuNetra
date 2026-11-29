@@ -16,6 +16,7 @@ from .. import schemas as s
 from ..core import clock
 from ..geo import haversine_km
 from . import airquality, forecast_interim, hotspots as _hotspots
+from . import forecast as _forecast
 
 GeoJSON = dict[str, Any]
 
@@ -99,18 +100,20 @@ def features_near(lat: float, lng: float, radius_km: float, kinds: list[str]) ->
 
 
 def forecast(kind: str, id: str, pollutant: str) -> s.Forecast:  # noqa: A002  (name fixed by the contract)
-    """p10/p50/p90 forecast for a station or ward. P1: interim CAMS pass-through (see provenance); A14 replaces it."""
-    fc = forecast_interim.forecast(_st(), kind, id, pollutant)
+    """p10/p50/p90 forecast for a station or ward: trained quantile model, CAMS fallback (labelled) without history."""
+    fc = _forecast.forecast(_st(), kind, id, pollutant)
     if fc is None:
         raise LookupError(f"no {pollutant} forecast for {kind} {id!r}")
     return fc
 
 
 def episode(ward_id: str) -> s.Episode | None:
-    """Episode risk for a ward, or None when no forecast exists. P1: from the interim forecast; A15 replaces it."""
+    """Episode risk for a ward (P(NAQI > 200 in 24 h), start, peak, duration, GRAP stage), or None without a forecast."""
     if geodata.ward(ward_id) is None:
         raise LookupError(f"unknown ward {ward_id!r}")
-    return forecast_interim.episode(_st(), ward_id)
+    st = _st()
+    fc = _forecast.forecast(st, "ward", ward_id, "naqi")
+    return forecast_interim.episode(st, ward_id, fc=fc) if fc else None
 
 
 def hotspots() -> list[s.Hotspot]:

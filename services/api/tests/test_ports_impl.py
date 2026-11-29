@@ -41,9 +41,9 @@ def st():
                 s_.add_cams(cell, pol, t, GridValue(v, "ug/m3", pv.make("forecast" if h > 0 else "modelled",
                                                                         "open-meteo-cams", "grid-0.4deg", observed_at=t)))
     add_station(s_, "ref-1", W.lat, W.lng)
-    add_series(s_, "ref-1", "pm25", [50.0] * 48, now)
-    add_series(s_, "ref-1", "pm10", [95.0] * 48, now)
-    add_series(s_, "ref-1", "no2", [25.0] * 48, now)
+    add_series(s_, "ref-1", "pm25", [50.0 + (i % 7) for i in range(48)], now)     # varied: a constant series is a flatline
+    add_series(s_, "ref-1", "pm10", [95.0 + (i % 5) for i in range(48)], now)
+    add_series(s_, "ref-1", "no2", [25.0 + (i % 3) for i in range(48)], now)
     s_.add_fire(s.Fire(id="f1", lat=W.lat + 0.05, lng=W.lng, detected_at=clock.iso(now - timedelta(hours=2)), frp=10,
                          confidence="nominal", provenance=pv.make("observed", "nasa-firms", "point-375m")))
     pipeline.process(s_, now)
@@ -87,8 +87,8 @@ def test_port_details(st):
     ws = ports_impl.ward_series("W091", "pm25", 6)
     assert len(ws) == 6 and all(r.station_id == "ward:W091" for r in ws)
     fc = ports_impl.forecast("ward", "W091", "pm25")
-    assert fc.model_version == "cams-passthrough@p1" and all(p.p10 <= p.p50 <= p.p90 for p in fc.points)
-    assert "assumed" in fc.provenance.uncertainty.note
+    assert fc.model_version == "vayunetra-forecast@v1" and all(p.p10 <= p.p50 <= p.p90 for p in fc.points)
+    assert "quantile models" in fc.provenance.uncertainty.note and "station:ref-1" in fc.provenance.lineage[1]
     assert abs((ports_impl.replay_clock() - clock.now()).total_seconds()) < 2  # real time when no replay runs
     for fn, args in ((ports_impl.naqi_now, ("W999",)), (ports_impl.series, ("nope", "pm25", 3)),
                      (ports_impl.features_near, (W.lat, W.lng, 1, ["airports"]))):
