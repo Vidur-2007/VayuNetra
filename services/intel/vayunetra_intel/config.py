@@ -42,6 +42,13 @@ class Settings(BaseSettings):
     force_fail_gemini: bool = False
     force_fail_groq: bool = False
 
+    # Langfuse tracing (B20, optional; metadata only unless capture_io)
+    langfuse_enabled: bool = False
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_host: str = "https://cloud.langfuse.com"
+    langfuse_capture_io: bool = False
+
     # web push (B13)
     vapid_public_key: str = ""
     vapid_private_key: str = ""

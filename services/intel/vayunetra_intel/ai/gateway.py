@@ -94,6 +94,8 @@ def _now() -> datetime:
 # ---------- call log (never prompts or keys)
 def _log_call(task: str, provider: str, model: str | None, ms: float, ok: bool, fallback: bool,
               code: str | None, cached: bool = False) -> None:
+    from .. import tracing
+    tracing.generation(task, provider, model, ms, ok, fallback, cached, trace_id=tracing_trace_id(), error=code)
     try:
         with session_scope() as db:
             db.execute(insert(ai_calls).values(task=task, provider=provider, model=model, latency_ms=int(ms), ok=ok,
@@ -101,6 +103,11 @@ def _log_call(task: str, provider: str, model: str | None, ms: float, ok: bool, 
                                                created_at=_now()))
     except Exception:
         log.warning("could not log ai call task=%s", task)
+
+
+def tracing_trace_id() -> str | None:
+    from ..agents.runs import current_trace
+    return current_trace.get()
 
 
 # ---------- cache

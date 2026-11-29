@@ -6,6 +6,7 @@ The investigation SSE endpoint follows the store, so a step appears on the strea
 """
 from __future__ import annotations
 
+import contextvars
 import logging
 import threading
 import time
@@ -22,6 +23,7 @@ from ..db import agent_steps, session_scope
 from ..sse import intel_bus
 
 log = logging.getLogger("vayunetra.intel.runs")
+current_trace: "contextvars.ContextVar[str | None]" = contextvars.ContextVar("vayunetra_trace", default=None)
 
 
 def _now() -> str:
@@ -52,6 +54,9 @@ class Run:
                                                       ms=ms, ok=ok, at=datetime.now(timezone.utc)))
         except Exception:
             log.warning("could not persist agent step %s/%s", self.investigation_id, step["seq"])
+        from .. import tracing
+        tracing.event(self.investigation_id, f"{agent}:{kind}",
+                      {k: v for k, v in (("tool", tool), ("ms", ms), ("ok", ok)) if v is not None})
         delay = get_settings().agent_step_delay_s
         if delay > 0:
             time.sleep(delay)                # demo pacing only; never changes results
@@ -132,6 +137,7 @@ def _fail(run: Run, err: Exception) -> None:
 
 
 def _drive(run: Run, payload: Any) -> None:
+    current_trace.set(run.investigation_id)
     from .graph import get_graph
     graph = get_graph()
     cfg = {"configurable": {"thread_id": run.thread_id}, "recursion_limit": 60}
@@ -175,6 +181,9 @@ def start(incident: dict) -> str:
     RUNS[inv_id] = run
     persist.save_incident(snapshot, store.event_ids.get(incident["id"]))
     persist.save_investigation(store.investigations[inv_id])
+    from .. import tracing
+    tracing.trace(inv_id, "investigation", {"incident_id": incident["id"], "ward_id": incident["ward_id"],
+                                            "pollutant": incident.get("pollutant"), "is_replay": incident.get("is_replay")})
     intel_bus.publish("incident_updated", snapshot)
     from .graph import initial_state
     _launch(run, initial_state(inv_id, incident))
