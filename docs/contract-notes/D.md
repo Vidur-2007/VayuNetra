@@ -8,11 +8,10 @@ No additive contract changes yet (D0.3 copied master §7.3 verbatim into `apps/w
   stable anonymous citizen id persisted to `localStorage` (`vn.citizenId`), not a full auth provider. If B's
   `/api/push/subscribe` or `/api/reports` end up needing a bearer token even for anonymous citizens, this will
   need a token exchange step — flagging for B's contract.
-- **`/api/reports` body shape.** Implemented as plain JSON (`{kind, lat, lng, text, lang, photo_url}`) rather
-  than `multipart/form-data`, since camera capture (photo upload) is D6/Phase 2, not built yet. Master §8.2
-  specifies multipart; the client (`lib/api/client.ts`) already passes `FormData` through untouched when given
-  one, so switching `createReport` to build `FormData` once photo upload exists is a same-file change, not a
-  contract change.
+- **`/api/reports` body shape — resolved in D6.** `createReport` now always sends `multipart/form-data`
+  (`kind`, `lat`, `lng`, `text`, `lang`, `consent`, `photo`), matching master §8.2 exactly. The mock
+  handler (`mocks/index.ts`) reads the same `FormData` shape, so mock and hybrid/live take the same
+  code path — nothing to special-case at D11.
 - **Authority link before integration.** The landing's "Open the city map" primary action and the "Authority"
   portal card both route to `/authority` inside `apps/web`, rendering a placeholder page (master §3-SPEC-LAPTOP3
   explicitly allows this "until then" placeholder). At integration this route is superseded by the real mount

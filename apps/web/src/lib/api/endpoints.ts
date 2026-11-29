@@ -28,7 +28,8 @@ export interface CreateReportRequest {
   lng: number;
   text?: string;
   lang: Lang;
-  photo_url?: string;
+  consent: boolean;
+  photo?: File | Blob;
 }
 
 export const api = {
@@ -43,7 +44,18 @@ export const api = {
   // B — Intelligence API
   alerts: (q: AlertsQuery = {}, signal?: AbortSignal) => get<Alert[]>('intel', '/alerts', { ...q }, signal),
   pushSubscribe: (subscription: unknown) => post<void>('intel', '/push/subscribe', subscription),
-  createReport: (body: CreateReportRequest) => post<CitizenReport>('intel', '/reports', body),
+  // multipart: photo, kind, lat, lng, text, lang, consent (master §8.2).
+  createReport: (body: CreateReportRequest) => {
+    const fd = new FormData();
+    fd.append('kind', body.kind);
+    fd.append('lat', String(body.lat));
+    fd.append('lng', String(body.lng));
+    if (body.text) fd.append('text', body.text);
+    fd.append('lang', body.lang);
+    fd.append('consent', String(body.consent));
+    if (body.photo) fd.append('photo', body.photo, 'report.jpg');
+    return post<CitizenReport>('intel', '/reports', fd);
+  },
   reports: (ids: string[], signal?: AbortSignal) => get<CitizenReport[]>('intel', '/reports', { ids }, signal),
 };
 

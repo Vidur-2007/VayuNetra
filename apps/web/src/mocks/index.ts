@@ -66,14 +66,16 @@ export async function runMock(service: Service, method: string, pathWithQuery: s
   if (key === 'intel POST /push/subscribe') return undefined;
 
   if (key === 'intel POST /reports') {
-    const b = body as { kind: string; lat: number; lng: number; text?: string; lang: string; photo_url?: string };
+    // multipart in real life (master §8.2); the mock accepts the FormData the client always sends.
+    if (!(body instanceof FormData)) throw new MockHttpError(400, 'invalid', 'expected multipart/form-data');
+    const photo = body.get('photo');
     return createMockReport({
-      kind: b.kind as 'burning' | 'dust' | 'smoke' | 'other',
-      lat: b.lat,
-      lng: b.lng,
-      text: b.text,
-      lang: b.lang as 'en' | 'hi' | 'te',
-      photo_url: b.photo_url,
+      kind: String(body.get('kind')) as 'burning' | 'dust' | 'smoke' | 'other',
+      lat: Number(body.get('lat')),
+      lng: Number(body.get('lng')),
+      text: body.get('text') ? String(body.get('text')) : undefined,
+      lang: String(body.get('lang')) as 'en' | 'hi' | 'te',
+      photo_url: photo instanceof Blob ? URL.createObjectURL(photo) : undefined,
     });
   }
 

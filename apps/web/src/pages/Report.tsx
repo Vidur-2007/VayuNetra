@@ -1,13 +1,18 @@
 // Report & Ask (D6/D7, master §12.8): primary action "Submit report"; Ask is secondary on this screen.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { Camera, Mic, Square, Volume2 } from 'lucide-react';
 import { PageTransition } from '@/design/components/PageTransition';
 import { Button } from '@/design/ui/button';
 import { Card, CardTitle } from '@/design/ui/card';
 import { api, askAssistant } from '@/lib/api/endpoints';
 import { usePrefs } from '@/lib/prefs/store';
 import { WARDS } from '@/mocks/data/wards';
+import { compressPhoto } from '@/lib/report/compressPhoto';
+import { getCurrentPosition } from '@/lib/report/location';
+import { useSpeechRecognition } from '@/lib/voice/useSpeechRecognition';
+import { speak, speechSynthesisSupported, stopSpeaking } from '@/lib/voice/speak';
 import type { CitizenReport, Lang } from '@/contract/types';
 import { cn } from '@/lib/utils';
 
@@ -23,9 +28,62 @@ export default function Report() {
   const [text, setText] = useState('');
   const [consent, setConsent] = useState(false);
   const [reportId, setReportId] = useState<string | null>(null);
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [compressing, setCompressing] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Auto location (D6): try the device's real position first, fall back to the saved ward's centroid.
+  const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [locating, setLocating] = useState(true);
+  const [locatedFromDevice, setLocatedFromDevice] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    getCurrentPosition().then((pos) => {
+      if (cancelled) return;
+      if (pos) {
+        setCoords(pos);
+        setLocatedFromDevice(true);
+      } else {
+        setCoords({ lat: ward.centroid[1], lng: ward.centroid[0] });
+      }
+      setLocating(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run only if the ward fallback changes
+  }, [ward.id]);
+
+  const textVoice = useSpeechRecognition(lang);
+
+  async function onPhotoSelected(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setCompressing(true);
+    try {
+      const compressed = await compressPhoto(file);
+      setPhotoFile(compressed);
+      setPhotoUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return URL.createObjectURL(compressed);
+      });
+    } finally {
+      setCompressing(false);
+    }
+  }
 
   const submit = useMutation({
-    mutationFn: () => api.createReport({ kind, lat: ward.centroid[1], lng: ward.centroid[0], text: text || undefined, lang }),
+    mutationFn: () =>
+      api.createReport({
+        kind,
+        lat: coords?.lat ?? ward.centroid[1],
+        lng: coords?.lng ?? ward.centroid[0],
+        text: text || undefined,
+        lang,
+        consent,
+        photo: photoFile ?? undefined,
+      }),
     onSuccess: (r) => setReportId(r.id),
   });
 
@@ -57,12 +115,53 @@ export default function Report() {
               </button>
             ))}
           </div>
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder={t('report.ask_placeholder')}
-            className="border-line min-h-20 rounded-[10px] border bg-transparent p-3 text-sm"
-          />
+
+          <input ref={fileInputRef} type="file" accept="image/*" capture="environment" onChange={onPhotoSelected} className="hidden" data-testid="photo-input" />
+          {photoUrl ? (
+            <div className="flex flex-col gap-2">
+              <img src={photoUrl} alt="" className="h-40 w-full rounded-[10px] object-cover" />
+              <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()} className="self-start">
+                <Camera className="size-4" aria-hidden />
+                {t('report.retake_photo')}
+              </Button>
+            </div>
+          ) : (
+            <Button variant="outline" onClick={() => fileInputRef.current?.click()} disabled={compressing} className="self-start" data-testid="take-photo">
+              <Camera className="size-4" aria-hidden />
+              {compressing ? t('report.compressing_photo') : t('report.take_photo')}
+            </Button>
+          )}
+
+          <p className="text-text-2 text-xs" data-testid="location-status">
+            {locating ? t('report.locating') : locatedFromDevice ? t('report.location_found') : t('report.location_ward_fallback')}
+          </p>
+
+          <div className="relative">
+            <textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={t('report.ask_placeholder')}
+              className="border-line min-h-20 w-full rounded-[10px] border bg-transparent p-3 pr-12 text-sm"
+            />
+            {textVoice.supported && (
+              <button
+                type="button"
+                onClick={() => (textVoice.listening ? textVoice.stop() : textVoice.start((t) => setText((prev) => (prev ? `${prev} ${t}` : t))))}
+                aria-label={t('report.speak_instead')}
+                aria-pressed={textVoice.listening}
+                data-testid="report-voice-input"
+                className={cn('touch-target absolute top-2 right-2 grid place-items-center rounded-[6px]', textVoice.listening ? 'bg-accent text-primary-foreground' : 'bg-surface-2 text-text-2')}
+              >
+                <Mic className="size-4" aria-hidden />
+              </button>
+            )}
+          </div>
+          {textVoice.listening && (
+            <p className="text-accent text-xs" role="status">
+              {t('report.listening')}
+            </p>
+          )}
+
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="size-4" />
             {t('report.consent')}
@@ -90,18 +189,26 @@ function AskAssistant({ lang, wardId }: { lang: Lang; wardId: string }) {
   const [answer, setAnswer] = useState('');
   const [citations, setCitations] = useState<{ title: string; url: string }[]>([]);
   const [asking, setAsking] = useState(false);
+  const [reading, setReading] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  const voice = useSpeechRecognition(lang);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(
+    () => () => {
+      abortRef.current?.abort();
+      stopSpeaking();
+    },
+    [],
+  );
 
-  async function ask() {
-    if (!question.trim()) return;
+  async function ask(q: string) {
+    if (!q.trim()) return;
     setAnswer('');
     setCitations([]);
     setAsking(true);
     abortRef.current = new AbortController();
     try {
-      for await (const chunk of askAssistant(question, lang, wardId, abortRef.current.signal)) {
+      for await (const chunk of askAssistant(q, lang, wardId, abortRef.current.signal)) {
         if (chunk.delta) setAnswer((a) => a + chunk.delta);
         if (chunk.citations) setCitations(chunk.citations);
       }
@@ -110,19 +217,53 @@ function AskAssistant({ lang, wardId }: { lang: Lang; wardId: string }) {
     }
   }
 
+  function toggleReadAloud() {
+    if (reading) {
+      stopSpeaking();
+      setReading(false);
+      return;
+    }
+    if (speak(answer, lang)) setReading(true);
+  }
+
   return (
     <Card className="flex flex-col gap-3">
       <CardTitle>{t('report.ask_placeholder')}</CardTitle>
-      <div className="flex gap-2">
-        <input
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          placeholder={t('report.ask_placeholder')}
-          className="border-line flex-1 rounded-[6px] border bg-transparent px-3 py-2 text-sm"
-          onKeyDown={(e) => e.key === 'Enter' && ask()}
-        />
-        <Button variant="outline" onClick={ask} disabled={asking} data-testid="ask-submit">
-          {t('report.ask_voice')}
+      <input
+        value={question}
+        onChange={(e) => setQuestion(e.target.value)}
+        placeholder={t('report.ask_placeholder')}
+        className="border-line w-full rounded-[6px] border bg-transparent px-3 py-2 text-sm"
+        onKeyDown={(e) => e.key === 'Enter' && ask(question)}
+      />
+      <div className="flex items-center gap-2">
+        {voice.supported && (
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-pressed={voice.listening}
+            aria-label={t('report.ask_voice')}
+            onClick={() =>
+              voice.listening
+                ? voice.stop()
+                : voice.start((text) => {
+                    setQuestion(text);
+                    ask(text);
+                  })
+            }
+            data-testid="ask-voice"
+          >
+            <Mic className={cn('size-4', voice.listening && 'text-accent')} aria-hidden />
+          </Button>
+        )}
+        {voice.listening && (
+          <p className="text-accent text-xs" role="status">
+            {t('report.listening')}
+          </p>
+        )}
+        <Button onClick={() => ask(question)} disabled={asking} className="ml-auto" data-testid="ask-submit">
+          {t('report.ask_ask')}
         </Button>
       </div>
       {answer && (
@@ -134,6 +275,12 @@ function AskAssistant({ lang, wardId }: { lang: Lang; wardId: string }) {
                 <li key={c.url + c.title}>{c.title}</li>
               ))}
             </ul>
+          )}
+          {speechSynthesisSupported && !asking && (
+            <Button variant="outline" size="sm" className="mt-2" onClick={toggleReadAloud} data-testid="read-aloud">
+              {reading ? <Square className="size-4" aria-hidden /> : <Volume2 className="size-4" aria-hidden />}
+              {reading ? t('report.stop_reading') : t('report.read_aloud')}
+            </Button>
           )}
         </div>
       )}

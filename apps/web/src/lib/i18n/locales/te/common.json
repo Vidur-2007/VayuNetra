@@ -91,8 +91,19 @@
     "status_received": "అందుకుంది",
     "status_checked": "పరిశీలించారు",
     "status_linked": "సంఘటనకు లింక్ చేయబడింది",
+    "take_photo": "ఫోటో తీయండి",
+    "retake_photo": "మళ్లీ ఫోటో తీయండి",
+    "compressing_photo": "ఫోటో కుదించబడుతోంది…",
+    "speak_instead": "బదులుగా మాట్లాడండి",
+    "listening": "వింటోంది…",
+    "locating": "మీ స్థానాన్ని కనుగొంటోంది…",
+    "location_ward_fallback": "మీరు ఎంచుకున్న వార్డు స్థానాన్ని ఉపయోగిస్తోంది",
+    "location_found": "స్థానం కనుగొనబడింది",
     "ask_placeholder": "మీ వాయు నాణ్యత గురించి అడగండి…",
-    "ask_voice": "వాయిస్ ద్వారా అడగండి"
+    "ask_ask": "అడగండి",
+    "ask_voice": "వాయిస్ ద్వారా అడగండి",
+    "read_aloud": "బిగ్గరగా చదవండి",
+    "stop_reading": "ఆపండి"
   },
   "ward_card": {
     "title": "వార్డు నివేదిక కార్డు",

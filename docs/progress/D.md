@@ -25,9 +25,20 @@ Legend: **Working** · **Partial** · **Mocked** · **Not built**. Checked in th
 | D4 | PWA | Working | Manifest validated (name/icons/start_url/display), service worker registers and activates (checked on a built preview server); install banner (global chrome, not a per-screen action) shows on `beforeinstallprompt` with an iOS "Add to Home Screen" hint fallback; "Turn on alerts" now also requests Notification permission and calls Web Push subscribe when a VAPID key is configured (`VITE_VAPID_PUBLIC_KEY`, not set until B issues one — degrades to "permission granted, no subscription sent" meanwhile); My Air falls back to the last cached AirNow (marked stale) when offline and no cache-first network response exists |
 | D5 | Landing | Working | Five sections restructured to Stripe pacing (one claim per section, full-width, alternating surface tone, viewport-triggered reveal — MotionSites `scroll.md` recipe); Lenis wired (landing only, off under reduced motion); real still-image hero fallback (`public/hero-fallback.jpg`, a generated approximation of the point cloud) replaces the empty div; LCP measured at 2.40-2.44s across 4 runs on a throttled mobile profile (`scripts/measure-lcp.mjs`) — **under the 2.5s budget but by a narrow ~70-100ms margin**, worth tightening in the Phase 3 performance pass. Fixed a real bug found during review: long-sentence values (the hypothesis, the verified action) were set in Geist Mono, which master §12.4 reserves for numbers — now only numeric values use it. Texture is an SVG turbulence stand-in, not a licensed photo |
 
-## D-P2 / D-P3
+## D-P2 · Report, ask, routes (H11–H19)
 
-Not started. D6 report flow has a working skeleton (submit → received → checked → linked, mocked) built ahead of schedule while D0.3/D0.4 were in progress, but photo capture/compression, duplicate detection and the full voice pipeline are **Not built**. D7 ask has a working mock SSE round-trip in English/Hindi/Telugu text but no Web Speech voice input/output yet. D8–D11 not started.
+| # | Task | Status | Notes |
+|---|---|---|---|
+| D6 | Report: camera-first, auto location, client-side compression, consent, status tracking | Working | Real camera capture (`capture="environment"`, mobile opens the camera directly) → `browser-image-compression` (measured ~1s for a 1600×1000 photo) → preview → multipart submit (now sends real `FormData`: kind/lat/lng/text/lang/consent/photo, matching master §8.2 exactly — see contract-notes); geolocation with a graceful fallback to the saved ward's centroid when denied/unavailable; voice-to-text button fills the text field; status progresses received → checked → linked (mocked timing). End-to-end verified: photo upload → consent → submit → "Linked to incident". Duplicate detection not built (stretch, not required) |
+| D7 | Ask: voice button + text → `/api/assistant/ask` SSE, streamed answer with citations, read aloud | Working | `useSpeechRecognition` (en-IN/hi-IN/te-IN, feature-detected — graceful no-op where `SpeechRecognition` isn't available, e.g. Playwright's bundled Chromium; real Chrome/Edge have it) fills the question and auto-asks; streamed mock answer with citations verified end-to-end in English; `speechSynthesis` read-aloud button appears once an answer exists |
+| D10 | i18n completeness script | Working | 113 keys, en/hi/te complete (`npm run test:i18n`) |
+| D11 | Hybrid mode against laptop 1 | Not started | Needs laptop 1's LAN IP from the user |
+| D8 | Routes (stretch) | Not started | |
+| D9 | Ward report card (stretch) | Not started | Route + placeholder only, from D-P0 |
+
+Fixed a real bug found during D6 screenshot review: the Ask row (voice button + Ask button) overflowed
+horizontally at 360px, clipping "Ask by voice" past the screen edge. Replaced with an icon-only voice
+button (consistent with the Report form's own inline mic button) so it can never overflow at any width.
 
 ## Bugs found and fixed during D-P1 screenshot review
 

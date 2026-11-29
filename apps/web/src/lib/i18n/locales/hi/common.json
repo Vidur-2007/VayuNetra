@@ -91,8 +91,19 @@
     "status_received": "प्राप्त",
     "status_checked": "जांचा गया",
     "status_linked": "घटना से जोड़ा गया",
+    "take_photo": "फ़ोटो लें",
+    "retake_photo": "फिर से फ़ोटो लें",
+    "compressing_photo": "फ़ोटो संपीड़ित हो रही है…",
+    "speak_instead": "इसके बजाय बोलें",
+    "listening": "सुन रहे हैं…",
+    "locating": "आपका स्थान खोजा जा रहा है…",
+    "location_ward_fallback": "आपके चुने हुए वार्ड के स्थान का उपयोग किया जा रहा है",
+    "location_found": "स्थान मिल गया",
     "ask_placeholder": "अपनी वायु गुणवत्ता के बारे में पूछें…",
-    "ask_voice": "आवाज़ से पूछें"
+    "ask_ask": "पूछें",
+    "ask_voice": "आवाज़ से पूछें",
+    "read_aloud": "ज़ोर से पढ़ें",
+    "stop_reading": "रोकें"
   },
   "ward_card": {
     "title": "वार्ड रिपोर्ट कार्ड",
