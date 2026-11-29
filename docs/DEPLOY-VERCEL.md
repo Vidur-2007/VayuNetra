@@ -26,8 +26,7 @@ It only creates the table if it is missing; existing data is untouched.
 
 1. In Vercel, choose **Add New → Project** and import the GitHub repository.
 2. Keep the **Root Directory** as the repository root.
-3. Set **Application Preset** to **Other**. Vercel may guess "Python" from `requirements.txt` and warn about a configuration mismatch; that preset would serve only the backend.
-4. Leave the build settings alone. `vercel.json` sets the build command, the output folder, the Python function, the routes and the cron job. `.vercelignore` keeps tests, docs and training files out of the upload.
+3. Leave the framework and build settings alone. `vercel.json` sets the build command, the output folder, the Python function, the routes and the cron job.
 
 ### 3. Add the environment variables
 
