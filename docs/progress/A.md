@@ -1,7 +1,7 @@
 # Part A · Data & ML — progress
 
 Branch `feat/data-ai` (Part A only; Part B works on `feat/intel`). Status per master §14: **Working / Partial / Mocked / Not built**, checked in the running app.
-Last update: 2026-11-28 · P1: A1–A10 built; Diwali/Bhogi replay, OpenAQ, FIRMS and DB verification wait for keys.
+Last update: 2026-11-29 · P2 exit check passed (A11–A20, A22 built; A21 skipped). Remaining keys: OPENAQ_API_KEY, FIRMS_MAP_KEY, DATABASE_URL.
 
 Run: `cd services/api && .venv/Scripts/python -m uvicorn vayunetra_api.main:app --port 8000` · tests: `.venv/Scripts/python -m pytest`
 
