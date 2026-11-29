@@ -58,6 +58,7 @@ class StubStore:
             self._template = copy.deepcopy(self.investigations[TEMPLATE_INV])
             self.event_stations: dict[str, list[str]] = {}     # incident id -> station ids of its events
             self.event_ids: dict[str, list[str]] = {}          # incident id -> PollutionEvent ids merged into it
+            self.graph_assignments: dict[str, list[dict]] = {}  # investigation id -> reporter's assignments
 
     # ---------- runs
     def _rewrite(self, obj: Any, inc_id: str, inv_id: str) -> Any:
@@ -153,7 +154,14 @@ class StubStore:
     def _after_approval(self, inc: dict, inv: dict, pf: dict) -> None:
         """Assignments for the approved portfolio + the citizen alert from the report (B11 adds web push)."""
         report = inv.get("report")
-        self._assign(inc, pf)
+        rows = self.graph_assignments.pop(inv["id"], None)
+        if rows:                                   # the reporter's assignments (B11) are the source of truth
+            self.assignments = [a for a in self.assignments if a["incident_id"] != inc["id"]] + rows
+            inc["status"] = "action_assigned"
+            persist.save_incident(inc, self.event_ids.get(inc["id"]))
+        else:
+            self._assign(inc, pf)
+        persist.save_assignments(inc["id"], [a for a in self.assignments if a["incident_id"] == inc["id"]], pf["id"])
         if report:
             alert = {"id": f"al_{uuid.uuid4().hex[:10]}", "audience": "citizen", "ward_id": inc["ward_id"],
                      "kind": "incident", "severity": "severe" if inc["severity"] != "warning" else "warning",

@@ -66,7 +66,7 @@ def get_run(investigation_id: str) -> Run:
 
 
 # ---------- applying graph results to the API state
-_SYNC_KEYS = ("evidence", "hypotheses", "forecast", "episode", "portfolios", "report")
+_SYNC_KEYS = ("evidence", "hypotheses", "forecast", "episode", "portfolios", "report", "assignments")
 
 
 def _sync(run: Run, values: dict) -> None:
@@ -83,6 +83,8 @@ def _sync(run: Run, values: dict) -> None:
                 inv[k] = values[k]
         if values.get("portfolios"):
             inv["portfolios"] = values["portfolios"]
+        if values.get("assignments"):
+            store.graph_assignments[run.investigation_id] = values["assignments"]
 
 
 def _finish(run: Run, values: dict, interrupted: bool) -> None:

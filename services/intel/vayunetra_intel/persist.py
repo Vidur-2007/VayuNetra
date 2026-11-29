@@ -11,7 +11,8 @@ from datetime import datetime, timezone
 
 from sqlalchemy import delete, insert, select
 
-from .db import agent_steps, evidence, hypotheses, incidents, investigations, portfolios, reports, session_scope
+from .db import (agent_steps, assignments, evidence, hypotheses, incidents, investigations, portfolios, reports,
+                 session_scope)
 from .ports import parse_dt
 
 log = logging.getLogger("vayunetra.intel.persist")
@@ -122,6 +123,18 @@ def save_investigation(inv: dict, extra: dict | None = None) -> None:
                     "alerts": rep["alerts"], "kind": "plan", "investigation_id": inv["id"]})
     except Exception:
         log.warning("could not persist investigation %s", inv.get("id"), exc_info=True)
+
+
+def save_assignments(incident_id: str, rows: list[dict], portfolio_id: str | None = None) -> None:
+    try:
+        with session_scope() as db:
+            db.execute(delete(assignments).where(assignments.c.incident_id == incident_id))
+            for a in rows:
+                db.execute(insert(assignments).values(id=a["id"], incident_id=incident_id, portfolio_id=portfolio_id,
+                                                      action_id=a["action_id"], department=a["department"],
+                                                      deadline=_ts(a["deadline"]), status=a["status"]))
+    except Exception:
+        log.warning("could not persist assignments for %s", incident_id, exc_info=True)
 
 
 def load_all(store) -> int:

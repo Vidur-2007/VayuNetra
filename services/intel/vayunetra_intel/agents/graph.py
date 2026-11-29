@@ -56,6 +56,7 @@ class InvestigationState(BaseModel):
     deterministic_text: bool = False
     approval: dict[str, Any] | None = None
     report: dict[str, Any] | None = None
+    assignments: list[dict[str, Any]] = Field(default_factory=list)
 
 
 def initial_state(investigation_id: str, incident: dict) -> dict:
@@ -296,9 +297,10 @@ def reporter(state: InvestigationState) -> dict:
     run = get_run(state.investigation_id)
     run.emit("reporter", "step_started")
     from .report import build_report
-    report = build_report(state.model_dump(), lambda name, **a: _tool(state, "reporter", name, **a))
-    run.emit("reporter", "report_ready", output={"report_id": report["id"]})
-    return {"report": report}
+    out = build_report(state.model_dump(), lambda name, **a: _tool(state, "reporter", name, **a))
+    run.emit("reporter", "report_ready", output={"report_id": out["report"]["id"], **out["meta"],
+                                                 "assignments": [a["id"] for a in out["assignments"]]})
+    return {"report": out["report"], "assignments": out["assignments"]}
 
 
 # ---------- graph

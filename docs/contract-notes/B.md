@@ -47,6 +47,14 @@ Ward ids used: `kukatpally`, `sanathnagar`, `malkajgiri`, `uppal`. Station ids: 
 
 Heartbeat on every stream: an SSE comment `: heartbeat` every 15 s (and one on connect).
 
+## Approval and report (B11)
+
+`POST /api/incidents/{id}/approve {portfolio_id, note}` resumes the paused run and returns the finished `Investigation`:
+- `report.markdown` has the sections Situation, Probable sources, Approved actions, Expected outcome, Public advisory and Basis. Citations appear as `[R1]`… and match `report.citations[]` (title + URL).
+- `report.alerts` has en/hi/te. The format is `"<ward>: air quality <band> (NAQI <n>). Probable source: <source>. <advice>"`, and hi/te always keep "NAQI" and the digits.
+- The `report_ready` step output says whether the plan and each translation came from the LLM or the template.
+- Assignments (`asg_<incident>_<n>`) are created for the approved portfolio, the incident becomes `action_assigned`, and an `alert_created` event fires on `/api/intel/stream`.
+
 ## Verifier (B10)
 
 The `verifier_decision` step output is `{ok, sufficient, problems[], rejected[{source, rank, kinds, reason}], kept[], text_problems, loop, action}`. `action` is one of `loop`, `accept`, `accept_after_rejections`, `accept_with_fallback`, `no_hypothesis_met_the_evidence_bar`. Rejected hypotheses are removed from `Investigation.hypotheses`, which are re-ranked from 1. Show `rejected` in the Command Center as "not enough independent evidence".

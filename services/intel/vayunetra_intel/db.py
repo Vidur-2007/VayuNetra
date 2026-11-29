@@ -137,6 +137,14 @@ portfolios = Table(
     Column("approved_at", TS), Column("approval_note", Text),
 )
 
+assignments = Table(
+    "assignments", metadata,
+    Column("id", Text, primary_key=True), Column("incident_id", Text, nullable=False),
+    Column("portfolio_id", Text), Column("action_id", Text, nullable=False), Column("department", Text, nullable=False),
+    Column("deadline", TS, nullable=False), Column("status", Text, nullable=False),
+    Column("created_at", TS, server_default=func.now()),
+)
+
 reports = Table(
     "reports", metadata,
     Column("id", Text, primary_key=True), Column("incident_id", Text, nullable=False),
