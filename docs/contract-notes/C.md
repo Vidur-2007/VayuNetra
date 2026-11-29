@@ -66,8 +66,9 @@ Config: `apps/authority/.env.local` (git-ignored) with `VITE_API_MODE=hybrid`, `
 
 | When | Finding | Fix / owner |
 |---|---|---|
-| 2026-11-29 | Laptop 2 (192.168.29.122, gateway 192.168.29.1) cannot reach 192.168.1.17: ping and HTTP time out. The laptops are on different subnets, so not the same network. | Network setup, not code: both laptops must join the same Wi-Fi or hotspot. |
+| 2026-11-29 | Laptop 2 (192.168.29.122, gateway 192.168.29.1) cannot reach 192.168.1.17: ping and HTTP time out. The laptops are on different subnets, so not the same network. | Network setup, not code. Plan: Cloudflare quick tunnels on laptop 1 for :8000 and :8001 (addresses kept out of git). |
 | 2026-11-29 | B in `PORTS_MODE=http` uses A's live ward ids (`W` + GHMC number, e.g. `W059`). Only B's fixture incidents keep the short ids (`kukatpally`). | C needs no remap: ward names come from A's `/api/meta/wards`. A short fixture id shows as the raw id. |
+| 2026-11-29 | B now serves live verification, LP optimiser with `greedy_comparison` (defaults ₹1.5 lakh and ₹4 lakh), verifier `rejected[]`, and approval returning the finished Investigation with its report. | C: hybrid no longer falls back to mocks on B's 404/501 (a 404 `no_verification` is a real answer); only an unreachable server or a timeout falls back. Rejected hypotheses are shown as "not enough independent evidence". The report shows on `report_ready` or a finished investigation. Studio budgets now default to ₹1.5 / ₹4 lakh. |
 | 2026-11-29 | A has no Diwali replay yet. Live incidents come from A's `construction_synthetic` replay (ward `W059`). | The demo path runs on whichever incident B opens. The Diwali flow needs B in stub mode, or A's Diwali replay. |
 
 ## C10–C11 (stretch)

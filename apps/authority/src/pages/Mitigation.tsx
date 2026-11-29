@@ -81,10 +81,10 @@ function Studio({ id }: { id: string }) {
   const [edits, setEdits] = useState<Record<string, Partial<ActionEdit>>>({});
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [sliders, setSliders] = useState<Partial<Record<SourceCategory, number>>>({});
-  const [budget, setBudget] = useState(300000);
+  const [budget, setBudget] = useState(150000);
   const [lead, setLead] = useState(6);
   const [objective, setObjective] = useState<Objective>('reduction');
-  const [budgetB, setBudgetB] = useState(600000);
+  const [budgetB, setBudgetB] = useState(400000);
   const [objectiveB, setObjectiveB] = useState<Objective>('reduction');
   const [pA, setPA] = useState<Portfolio | null>(null);
   const [pB, setPB] = useState<Portfolio | null>(null);

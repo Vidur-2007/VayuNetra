@@ -11,7 +11,7 @@ import type { AgentStep, Evidence } from '@/contract/types';
 import { AgentGraph } from '@/components/command/AgentGraph';
 import { Hypotheses } from '@/components/command/Hypotheses';
 import { ReportPanel } from '@/components/command/ReportPanel';
-import { StepFeed } from '@/components/command/StepFeed';
+import { rejectedSources, StepFeed } from '@/components/command/StepFeed';
 import { OriginBadge } from '@/components/OriginBadge';
 import { PageTransition } from '@/components/PageTransition';
 import { EmptyState, ErrorState, LoadingState, StaleBanner } from '@/components/StateViews';
@@ -93,6 +93,7 @@ export default function CommandCenter() {
   const awaiting = inc.status === 'awaiting_approval';
   const approved = ['action_assigned', 'verifying', 'closed'].includes(inc.status);
   const running = AGENTS.filter((a) => graph.nodes[a.id].state === 'running').map((a) => a.label);
+  const rejected = steps.filter((s) => s.kind === 'verifier_decision').flatMap((s) => rejectedSources((s.output ?? {}) as Record<string, unknown>));
   const dismissedReason = steps.map((s) => (s.output as { reason?: string } | undefined)?.reason).find(Boolean);
 
   return (
@@ -211,6 +212,11 @@ export default function CommandCenter() {
               <EmptyState title="No hypothesis passed the evidence check" body="The agents found too little evidence to rank sources for this event." />
             ) : (
               <div className="mt-3 grid gap-4 xl:grid-cols-[1fr_380px]">
+                {rejected.length > 0 && (
+                  <p className="text-text-2 text-[13px] xl:col-span-2" data-testid="rejected-hypotheses">
+                    Not shown, not enough independent evidence: {rejected.join(', ')}.
+                  </p>
+                )}
                 <Hypotheses hypotheses={inv.hypotheses} evidence={evidence} focused={focused} onFocus={focus} />
                 <div className="grid content-start gap-2">
                   <h3 className="text-[14px] font-medium">Where the evidence is</h3>
@@ -231,7 +237,8 @@ export default function CommandCenter() {
             )}
           </section>
           {/* The report appears only once the reporter's report_ready step has arrived. */}
-          {steps.some((st) => st.kind === 'report_ready') && inv?.report && <ReportPanel report={inv.report} />}
+          {/* The report appears once the reporter's report_ready step arrives, or B's approval returns the finished run. */}
+          {inv?.report && (steps.some((st) => st.kind === 'report_ready') || inv.status === 'finished') && <ReportPanel report={inv.report} />}
         </>
       )}
     </PageTransition>

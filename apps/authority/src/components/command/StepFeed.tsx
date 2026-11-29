@@ -10,6 +10,15 @@ import { cn } from '@/lib/utils';
 
 const LABEL = new Map(AGENTS.map((a) => [a.id, a.label]));
 
+/** B's verifier lists rejected hypotheses in `rejected[]` (source ids or objects with `source`). */
+export function rejectedSources(o: Record<string, unknown>): string[] {
+  const r = Array.isArray(o.rejected) ? o.rejected : [];
+  return r
+    .map((x) => (typeof x === 'string' ? x : typeof x === 'object' && x && 'source' in x ? String((x as { source: unknown }).source) : ''))
+    .filter(Boolean)
+    .map((src) => SOURCE_LABEL[src as SourceCategory] ?? humanize(src));
+}
+
 /** One plain sentence for steps that carry meaning beyond "a tool ran". */
 function describe(s: AgentStep): string | null {
   const o = (s.output ?? {}) as Record<string, unknown>;
@@ -26,8 +35,11 @@ function describe(s: AgentStep): string | null {
       const ranked = (o.ranked as SourceCategory[] | undefined) ?? (o.leading ? [o.leading as SourceCategory] : []);
       return `Sources ranked: ${ranked.map((r) => SOURCE_LABEL[r] ?? humanize(r)).join(', ')}`;
     }
-    case 'verifier_decision':
-      return o.ok === false ? 'Evidence insufficient: sending back for more' : `Every claim cites evidence${o.checked_claims !== undefined ? ` (${o.checked_claims} checked)` : ''}`;
+    case 'verifier_decision': {
+      const rejected = rejectedSources(o);
+      const base = o.ok === false ? 'Evidence insufficient: sending back for more' : `Every claim cites evidence${o.checked_claims !== undefined ? ` (${o.checked_claims} checked)` : ''}`;
+      return rejected.length ? `${base}. Not enough independent evidence: ${rejected.join(', ')}` : base;
+    }
     case 'awaiting_approval':
       return 'Waiting for your approval';
     case 'report_ready':

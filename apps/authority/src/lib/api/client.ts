@@ -123,9 +123,14 @@ async function viaLive<T>(service: Service, method: string, path: string, query:
   return (await res.json()) as T;
 }
 
-const shouldFallback = (e: unknown) =>
+/**
+ * Hybrid fallback rules. Unreachable server or timeout → mocks for either service. A 404/501 falls back only
+ * for A (data), whose endpoints are still landing. B (intel) implements every route C uses, so its 4xx are real
+ * answers (e.g. 404 no_verification) and must reach the screen.
+ */
+const shouldFallback = (e: unknown, service: Service) =>
   e instanceof TypeError ||
-  (e instanceof ApiRequestError && (e.code === 'timeout' || e.status === 404 || e.status === 501 || e.status === 0));
+  (e instanceof ApiRequestError && (e.code === 'timeout' || e.status === 0 || (service === 'data' && (e.status === 404 || e.status === 501))));
 
 // ---------------------------------------------------------------- public
 
@@ -146,7 +151,7 @@ export async function request<T>(service: Service, method: 'GET' | 'POST', path:
   try {
     return await viaLive<T>(service, method, path, opts.query, opts.body, opts.signal, opts.headers);
   } catch (e) {
-    if ((e as Error)?.name === 'AbortError' || opts.fallback === false || !shouldFallback(e)) throw e;
+    if ((e as Error)?.name === 'AbortError' || opts.fallback === false || !shouldFallback(e, service)) throw e;
     console.info('[mock-fallback]', service, path);
     useMockFallbacks.getState().record(`${service}:${path}`);
     return viaMock<T>(service, method, path, opts.query, opts.body, opts.signal);
