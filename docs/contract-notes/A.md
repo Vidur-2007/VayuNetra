@@ -69,7 +69,8 @@ replay they see the episode's hour.
 | `/api/air/grid` | 1 km points `{ value, provenance }` (461 cells inside GHMC), any pollutant; interval in `provenance.uncertainty`. |
 | `/api/weather/wind-field` | leaflet-velocity `[U, V]`, 6 × 5 at 0.1°, rows north→south, columns west→east. |
 | `/api/forecast` | `pm25`, `pm10`, `naqi` (others 404). Interim CAMS pass-through in P1; `drivers` arrive with A20. NAQI forecast uses the PM2.5/PM10 sub-indices only. |
-| `/api/trust/metrics` | `[]` until A13/A18 evaluate the models (no placeholder numbers in live mode). |
+| `/api/trust/metrics` | Real evaluation rows: `forecast_pm25`/`forecast_pm10` (MAE, RMSE, bias vs `persistence` and vs `cams`, `p10_p90_coverage`, per horizon), `anomaly` (precision, recall, real_events_per_station_day), `episode` (precision, recall, brier). |
+| `/api/air/placement?k=` | **Additive (A22):** `[{ lat, lng, ward_id, ward_name, covered_population_est, reason }]` — suggested sites for new sensors. |
 | `Ward.population` | Not served: the GHMC boundaries carry no population. Hotspots use a labelled equal-share estimate (`population_est`). |
 
 ## Ids (live mode)

@@ -156,3 +156,22 @@ def test_diwali_2025_replay_emits_exactly_one_event(bus):
         assert len(final) == 1 and final[0].severity == "critical" and len(final[0].station_ids) >= 5
     finally:
         replay.reset()
+
+
+def test_stuck_sensor_stepping_is_a_fault(bus):
+    st, now = _store()
+    add_station(st, "ref-s", W.lat, W.lng)
+    add_series(st, "ref-s", "pm25", BASE[:72] + [30.0] * 7 + [300.0], now)
+    add_series(st, "ref-s", "pm10", [2 * v for v in BASE[:72]] + [60.0] * 7 + [420.0], now)
+    det = anomaly.detect(st, now)
+    assert not det.events and det.faults and "stuck" in det.faults[0][1]
+
+
+def test_agreement_needs_the_same_pollutant(bus):
+    st, now = _store()
+    _station(st, "sim-a", "simulated", W.lat, W.lng, 180, now)                       # PM2.5 jump
+    add_station(st, "sim-b", W.lat + 0.01, W.lng, kind="simulated", provider="sensor-sim")
+    add_series(st, "sim-b", "pm25", BASE, now)
+    add_series(st, "sim-b", "pm10", [2 * v for v in BASE], now)
+    add_series(st, "sim-b", "co", [0.9 + 0.05 * (i % 3) for i in range(79)] + [6.0], now)   # unrelated CO glitch
+    assert not anomaly.detect(st, now).events

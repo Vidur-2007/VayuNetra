@@ -51,3 +51,11 @@ def wind_field() -> list[s.VelocityRecord]:
 @router.get("/fires", response_model=list[s.Fire], response_model_exclude_none=True)
 def fires(since_h: int = Query(24, ge=1, le=168)) -> list[s.Fire]:
     return backend().fires(since_h)
+
+
+@router.get("/air/placement", tags=["air (additive)"])
+def placement(k: int = Query(5, ge=1, le=20)) -> list[dict]:
+    """A22, additive: greedy suggestions for the next k sensor sites (population_est coverage within 3 km)."""
+    from .. import store
+    from ..engines import placement as pl
+    return pl.suggest(store.current(), k)

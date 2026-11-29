@@ -6,8 +6,8 @@ Per station and hour (reference, low-cost and simulated; never CAMS grid cells):
   2. Isolation Forest on the station's multi-pollutant hourly vectors over the same 72 h (candidates only, so a
      replay step stays fast); its verdict and score are recorded and raise severity when they agree.
   3. Sensor faults are separated, never events: stations whose health is not ok (flatline / drift / offline /
-     stale), and physically impossible readings (PM2.5 > 1.1 x PM10 in the same hour).
-  4. Confirmation: one reference station, or >= 2 agreeing sources within 5 km in the same hour. A gas-only jump
+     stale), a jump straight out of a 6 h flat run (stuck sensor), and physically impossible readings (PM2.5 > 1.1 x PM10).
+  4. Confirmation: one reference station, or >= 2 sources within 5 km in the same hour agreeing on the same pollutant. A gas-only jump
      (NO2/SO2/CO) with no PM co-rise at that station is weak evidence and needs a second source.
   5. One event per episode: while an event within 40 km was last seen < 12 h ago, new candidates extend it
      (stations, peak) instead of opening another, so a city-wide spike yields exactly one event.
@@ -122,6 +122,10 @@ def candidates_at(st: Store, hour: datetime) -> tuple[list[Candidate], list[tupl
         if m.health not in HEALTHY:
             faults.append((m.id, f"sensor health {m.health}"))
             continue
+        stuck = next((c for c in found if _stuck_before(st, m.id, c.pollutant, hour)), None)
+        if stuck is not None:
+            faults.append((m.id, f"{stuck.pollutant} jumped out of a 6 h flat run (stuck sensor)"))
+            continue
         pm25, pm10 = st.latest(m.id, "pm25", hour, 0), st.latest(m.id, "pm10", hour, 0)
         if pm25 and pm10 and pm25.value > 1.1 * pm10.value:
             faults.append((m.id, "PM2.5 exceeds PM10 (physically impossible)"))
@@ -132,6 +136,14 @@ def candidates_at(st: Store, hour: datetime) -> tuple[list[Candidate], list[tupl
         best.if_anomaly, best.if_score = isolation_check(st, m.id, hour)
         out.append(best)
     return out, faults
+
+
+def _stuck_before(st: Store, station_id: str, pollutant: str, hour: datetime) -> bool:
+    """A run of >= 6 identical hourly values within the 9 h before this hour: a stuck sensor stepping, not air
+    (checked over 9 h so the 2nd and 3rd hour after the step are caught too)."""
+    ts = st.readings.get((station_id, pollutant))
+    prev = [r.value for _, r in ts.window(hour - timedelta(hours=10), hour - timedelta(hours=1))] if ts else []
+    return any(max(prev[i:i + 6]) - min(prev[i:i + 6]) < 0.05 for i in range(len(prev) - 5))
 
 
 def _pm_corise(st: Store, station_id: str, hour: datetime) -> bool:
@@ -160,8 +172,11 @@ def _clusters(cands: list[Candidate]) -> list[list[Candidate]]:
 
 
 def _confirmed(group: list[Candidate]) -> bool:
-    """One reference station with a consistent (strong) signal, or >= 2 agreeing sources."""
-    return any(c.kind == "reference" and c.strong for c in group) or len(group) >= 2
+    """One reference station with a consistent (strong) signal, or >= 2 sources agreeing on the same pollutant."""
+    if any(c.kind == "reference" and c.strong for c in group):
+        return True
+    pols = [c.pollutant for c in group]
+    return any(pols.count(p) >= 2 for p in set(pols))
 
 
 # hourly levels in the CPCB Very Poor / Severe bands (PM2.5 121 / 251, PM10 351 / 431 ug/m3)

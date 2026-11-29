@@ -119,3 +119,15 @@ def test_synthetic_construction_replay_produces_a_tracked_hotspot():
         assert all(h.provenance.origin == "replay" for hour in [store.current().hotspots] for h in hour)
     finally:
         replay.reset()
+
+
+def test_placement_suggestions_spread_and_avoid_covered_areas(client):
+    from vayunetra_api.engines import placement
+    st, now = _store({"a": 40, "b": 45, "c": 38})
+    sug = placement.suggest(st, 5)
+    assert len(sug) == 5 and len({x["ward_id"] for x in sug}) >= 4
+    gains = [x["covered_population_est"] for x in sug]
+    assert gains == sorted(gains, reverse=True)
+    for x in sug:   # never next to an existing healthy station
+        assert min(geo.haversine_km(x["lat"], x["lng"], m.lat, m.lng) for m in st.stations.values() if m.kind != "grid") > 3
+    assert client.get("/api/air/placement?k=3").status_code == 200

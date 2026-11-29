@@ -40,11 +40,11 @@ Run: `cd services/api && .venv/Scripts/python -m uvicorn vayunetra_api.main:app 
 | A15 | Episodes + graded stage, `/api/episodes` | R | Working | P(NAQI > 200 in 24 h) from the trained NAQI forecast (PM sub-indices, 24 h running means), start, peak, duration, GRAP stage I–IV; wards with P ≥ 0.10. **Diwali replay:** none at noon IST, P 0.57 stage I at 21:00 IST, P 1.0 stage II (peak ~312) at 23:00 IST around Sanathnagar — matching the observed 24 h NAQI 322 there while other stations stayed Moderate |
 | A16 | Weather-normalised trend + `ward_series`, `weather_normalised` ports | R | Working | Random-forest deweathering (`ml/train_deweather.py`, OOB R² PM2.5 0.41, PM10 0.63): each hour re-predicted with 100 ERA5 weather draws from the same month and IST hour + the hour's residual; p10–p90 over draws. Both ports live; all 13 §9.2 ports now implemented |
 | A17 | Wind field for leaflet-velocity | R | Working | Live from the Open-Meteo 0.1° grid (or replay archive), U/V 6 × 5. Particle rendering to be confirmed by Part C |
-| A18 | Anomaly and episode evaluation | R | Not built | |
+| A18 | Anomaly and episode evaluation | R | Working | `ml/evaluate_detectors.py` on real 2025 CPCB history → `ml/models/evaluation.json`, served in `/api/trust/metrics`. **Anomaly:** 30 windows with injected spikes and sensor faults: recall 0.97, precision 0.76 (9 fault-induced events: 5 CO jumps coinciding with a real PM co-rise, 2 PM2.5>PM10 at a station without PM10, 2 flatline cases not yet explained); 0.09 events per station-day on unlabelled real history. **Episode:** 1,402 station forecasts (test period, every 4th day): precision 1.0, recall 0.4 (4/10 exceedances), Brier 0.0073 vs base rate 0.0071 — no probabilistic skill over climatology for these rare events |
 | A19 | `/api/trust/sources` real values | R | Working | Live from ingestion status: provider, last success, freshness, simulated flag, licence, ok (false when stale or key missing) |
 | A20 | SHAP drivers (`explain=true`) | S | Working | LightGBM `pred_contrib` (TreeSHAP) of the p50 24 h model, top 5 by impact (µg/m³) |
-| A21 | Weekly backtest + drift | S | Not built | |
-| A22 | Sensor placement suggestions | S | Not built | |
+| A21 | Weekly backtest + drift | S | Not built | Skipped (stretch) |
+| A22 | Sensor placement suggestions | S | Working | Greedy max coverage of `population_est` on the 1 km grid (3 km discs, healthy stations already cover theirs); additive `GET /api/air/placement?k=` |
 
 ## A-P3 · Completion
 
