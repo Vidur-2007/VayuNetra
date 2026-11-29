@@ -6,18 +6,34 @@
 `subscribe()` gives an async iterator for one SSE client (/api/stream). emit() may be called from any thread
 (scheduler, replay step, request handlers); delivery to subscribers is thread-safe via call_soon_threadsafe.
 Event names in use (master §8.1): pollution_event, naqi_updated, replay_tick.
+
+`with handlers_muted():` (serverless.py) delivers events to SSE subscribers only: an instance rebuilding shared state
+another instance already processed must not call handlers again (B would open the incident twice).
 """
 import asyncio
 import logging
 import threading
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
 
 log = logging.getLogger("vayunetra.events")
 
 Handler = Callable[[Any], None]
+_local = threading.local()
+
+
+@contextmanager
+def handlers_muted() -> Iterator[None]:
+    """In this thread, emit() skips handlers (SSE subscribers still get the events)."""
+    prev = getattr(_local, "muted", False)
+    _local.muted = True
+    try:
+        yield
+    finally:
+        _local.muted = prev
 
 
 @dataclass(frozen=True)
@@ -60,7 +76,7 @@ class EventBus:
 
     def emit(self, name: str, data: Any) -> None:
         with self._lock:
-            handlers = list(self._handlers[name])
+            handlers = [] if getattr(_local, "muted", False) else list(self._handlers[name])
             subs = list(self._subs)
         for h in handlers:
             try:

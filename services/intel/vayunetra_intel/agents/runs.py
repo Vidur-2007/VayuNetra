@@ -3,6 +3,11 @@ and syncs node results into the incident/investigation the API serves.
 
 Steps are appended in one place (`emit`) under a lock, so seq is gap-free even with parallel branches.
 The investigation SSE endpoint follows the store, so a step appears on the stream only after it happened.
+
+Serverless (settings.serverless, Vercel): there is no thread that outlives a request. `start` only records the run;
+`drive` executes it under a lease (vayunetra_intel.shared) inside a request: the first /investigations/{id}/stream
+call, or the ingestion cron. A run cut off by the function time limit continues from its Postgres checkpoint the next
+time it is driven. Approvals resume inline in the approve request.
 """
 from __future__ import annotations
 
@@ -17,13 +22,27 @@ from typing import Any
 
 from sqlalchemy import insert
 
-from .. import persist
+from .. import persist, shared
 from ..config import get_settings
 from ..db import agent_steps, session_scope
 from ..sse import intel_bus
 
 log = logging.getLogger("vayunetra.intel.runs")
 current_trace: "contextvars.ContextVar[str | None]" = contextvars.ContextVar("vayunetra_trace", default=None)
+LEASE_S = 90.0          # a driver that has not emitted a step for this long is presumed gone (serverless)
+_driving: set[str] = set()
+_driving_lock = threading.Lock()
+
+
+def driving() -> set[str]:
+    """Investigation ids this process is executing right now."""
+    with _driving_lock:
+        return set(_driving)
+
+
+def is_driving(investigation_id: str) -> bool:
+    with _driving_lock:
+        return investigation_id in _driving
 
 
 def _now() -> str:
@@ -36,6 +55,7 @@ class Run:
         self.thread_id = investigation_id
         self.lock = threading.Lock()
         self.thread: threading.Thread | None = None
+        self.holder: str | None = None      # lease holder id while this process drives the run (serverless)
 
     def emit(self, agent: str, kind: str, tool: str | None = None, input: Any = None, output: Any = None,
              ms: float | None = None, ok: bool | None = None) -> dict:
@@ -54,6 +74,8 @@ class Run:
                                                       ms=ms, ok=ok, at=datetime.now(timezone.utc)))
         except Exception:
             log.warning("could not persist agent step %s/%s", self.investigation_id, step["seq"])
+        if self.holder:
+            shared.renew(f"inv:{self.investigation_id}", self.holder)
         from .. import tracing
         tracing.event(self.investigation_id, f"{agent}:{kind}",
                       {k: v for k, v in (("tool", tool), ("ms", ms), ("ok", ok)) if v is not None})
@@ -158,12 +180,83 @@ def _drive(run: Run, payload: Any) -> None:
 
 
 def _launch(run: Run, payload: Any) -> None:
-    if get_settings().run_inline:
+    s = get_settings()
+    if s.run_inline:
         _drive(run, payload)
         return
+    if s.serverless:
+        from langgraph.types import Command
+        if isinstance(payload, Command):          # an approval: resume now, inside the approve request
+            if not _drive_leased(run, payload):
+                from ..errors import err
+                raise err(409, "investigation_busy", "This investigation is being run elsewhere; try again shortly")
+        return                                    # a new run waits for its driver (stream request or cron)
     run.thread = threading.Thread(target=_drive, args=(run, payload), daemon=True,
                                   name=f"investigation-{run.investigation_id}")
     run.thread.start()
+
+
+def _drive_leased(run: Run, payload: Any) -> bool:
+    """Run `payload` through the graph while holding the investigation's lease. False when someone else holds it."""
+    holder = uuid.uuid4().hex
+    name = f"inv:{run.investigation_id}"
+    if not shared.acquire(name, holder, LEASE_S):
+        return False
+    with _driving_lock:
+        _driving.add(run.investigation_id)
+    run.holder = holder
+    try:
+        _drive(run, payload)
+    finally:
+        run.holder = None
+        with _driving_lock:
+            _driving.discard(run.investigation_id)
+        shared.release(name, holder)
+    return True
+
+
+def drive(investigation_id: str) -> bool:
+    """Serverless: execute a recorded run that nobody is driving — from the start, or from its last checkpoint if a
+    previous driver was cut off. Returns False when it is not running or another request holds the lease."""
+    from ..store import store
+    from .graph import get_graph, initial_state
+    with store.lock:
+        inv = store.investigations.get(investigation_id)
+        if inv is None or inv["status"] != "running":
+            return False
+        inc = dict(store.incidents.get(inv["incident_id"]) or {})
+    if not inc or is_driving(investigation_id):
+        return False
+    run = RUNS.get(investigation_id) or Run(investigation_id, inc["id"])
+    RUNS[investigation_id] = run
+    cfg = {"configurable": {"thread_id": run.thread_id}}
+    snap = get_graph().get_state(cfg)
+    nxt = tuple(snap.next) if snap else ()
+    if nxt == ("human_approval",) or (snap and snap.values and not nxt):
+        # the graph already paused for approval (or finished) but its driver stopped before recording it
+        holder = uuid.uuid4().hex
+        if not shared.acquire(f"inv:{investigation_id}", holder, LEASE_S):
+            return False
+        try:
+            values = snap.values if isinstance(snap.values, dict) else snap.values.model_dump()
+            _finish(run, values, interrupted=bool(nxt))
+        finally:
+            shared.release(f"inv:{investigation_id}", holder)
+        return True
+    if nxt:
+        payload = None                            # continue from the checkpoint
+    else:
+        stations = store.event_stations.get(inc["id"]) or shared.event_stations(store.event_ids.get(inc["id"], []))
+        payload = initial_state(investigation_id, {**inc, "station_ids": list(stations)})
+    return _drive_leased(run, payload)
+
+
+def pending() -> list[str]:
+    """Investigations recorded as running that this process is not driving (serverless cron picks them up)."""
+    from ..store import store
+    with store.lock:
+        ids = [i for i, inv in store.investigations.items() if inv["status"] == "running"]
+    return [i for i in ids if not is_driving(i)]
 
 
 def start(incident: dict) -> str:

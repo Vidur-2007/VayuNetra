@@ -161,6 +161,15 @@ citizen_reports = Table(
     Column("consent", Boolean, nullable=False),
 )
 
+alerts = Table(          # 1001_intel.sql; citizen/authority alerts (approval-generated and POST /api/alerts)
+    "alerts", metadata,
+    Column("id", Text, primary_key=True), Column("audience", Text, nullable=False),
+    Column("ward_id", Text, nullable=False), Column("kind", Text, nullable=False),
+    Column("severity", Text, nullable=False), Column("message", Doc, nullable=False),
+    Column("created_at", TS, nullable=False, server_default=func.now()), Column("incident_id", Text),
+    Column("pushed_at", TS),
+)
+
 reports = Table(
     "reports", metadata,
     Column("id", Text, primary_key=True), Column("incident_id", Text, nullable=False),
@@ -189,6 +198,11 @@ def init_engine(url: str | None = None) -> Engine:
     if url.startswith("sqlite"):
         LOCAL_DIR.mkdir(parents=True, exist_ok=True)
         kw["connect_args"] = {"check_same_thread": False}
+    else:
+        # no server-side prepared statements: works on Supabase's session and transaction poolers alike
+        kw["connect_args"] = {"prepare_threshold": None}
+        if get_settings().serverless:      # many small instances share the pooler's connection limit
+            kw.update(pool_size=1, max_overflow=2, pool_recycle=120)
     _engine = create_engine(url, **kw)
     _Session.configure(bind=_engine)
     if _engine.dialect.name == "sqlite":

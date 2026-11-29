@@ -331,9 +331,17 @@ def _checkpointer():
         try:
             from langgraph.checkpoint.postgres import PostgresSaver
             from psycopg import Connection
-            conn = Connection.connect(url.replace("postgresql+psycopg://", "postgresql://"), autocommit=True,
-                                      prepare_threshold=0)
-            saver = PostgresSaver(conn)
+            libpq = url.replace("postgresql+psycopg://", "postgresql://")
+            if get_settings().serverless:
+                # instances are frozen between requests and their connections go stale: a small pool that checks
+                # each connection before use; no prepared statements (Supabase transaction pooler)
+                from psycopg_pool import ConnectionPool
+                pool = ConnectionPool(libpq, min_size=0, max_size=2, open=True, check=ConnectionPool.check_connection,
+                                      kwargs={"autocommit": True, "prepare_threshold": None})
+                saver = PostgresSaver(pool)
+            else:
+                conn = Connection.connect(libpq, autocommit=True, prepare_threshold=0)
+                saver = PostgresSaver(conn)
             saver.setup()
             return saver
         except Exception as e:          # noqa: BLE001
