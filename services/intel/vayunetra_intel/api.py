@@ -109,6 +109,34 @@ def close(incident_id: str):
     return out(S.Incident, store.set_status(inc, "closed"))
 
 
+@router.post("/incidents/{incident_id}/reopen")
+def reopen(incident_id: str):
+    """Additive (C): reopen a closed or dismissed incident at the stage its work had reached."""
+    inc = _incident(incident_id)
+    if inc["status"] not in ("closed", "dismissed"):
+        raise err(409, "not_closed", f"Only closed or dismissed incidents can be reopened (is {inc['status']})")
+    inv = store.investigation(inc.get("investigation_id") or "") or {}
+    if store.verifications.get(incident_id):
+        status = "verifying"
+    elif any(a["incident_id"] == incident_id for a in store.assignments):
+        status = "action_assigned"
+    elif inv.get("status") == "awaiting_approval":
+        status = "awaiting_approval"
+    else:
+        status = "detected"
+    inc.pop("summary", None) if (inc.get("summary") or "").startswith("Dismissed") else None
+    return out(S.Incident, store.set_status(inc, status))
+
+
+# 1. assignments of an incident
+@router.get("/incidents/{incident_id}/assignments")
+def incident_assignments(incident_id: str):
+    """Additive (C): the incident's assignments with departments and deadlines."""
+    _incident(incident_id)
+    rows = [a for a in store.assignments if a["incident_id"] == incident_id]
+    return out(S.Assignment, sorted(rows, key=lambda a: a["deadline"]))
+
+
 # ---------- investigations
 @router.get("/investigations/{investigation_id}")
 def get_investigation(investigation_id: str):
@@ -179,8 +207,23 @@ def simulate(body: S.SimulateRequest):
 @router.post("/mitigation/optimise")
 def optimise(body: S.OptimiseRequest):
     from .agents.mitigation import build_portfolio
+    from .engines.actions import by_id, overridden
     inc = _incident(body.incident_id)
-    pf = build_portfolio(inc, _investigation_of(inc), body.budget_inr, body.max_lead_time_h, body.objective)
+    edits = {}
+    for o in body.actions_override or []:
+        if o.id not in by_id():
+            raise err(422, "validation_error", "unknown action id in actions_override", {"unknown": o.id})
+        e = o.model_dump(exclude_none=True, exclude={"id"})
+        a = {**by_id()[o.id], **e}
+        if a["effect_low"] > a["effect_high"]:
+            raise err(422, "validation_error", "effect_low must not exceed effect_high", {"id": o.id})
+        edits[o.id] = e
+    with overridden(edits):
+        pf = build_portfolio(inc, _investigation_of(inc), body.budget_inr, body.max_lead_time_h, body.objective)
+    if pf is not None and edits:
+        pf["id"] += "_edited"
+        pf["scenario"]["assumptions"].append(
+            "Edited assumptions used for: " + ", ".join(sorted(edits)) + " (values set in the Mitigation Studio).")
     if pf is None:
         raise err(422, "infeasible", "No action portfolio fits this budget and lead time",
                   {"budget_inr": body.budget_inr, "max_lead_time_h": body.max_lead_time_h})
@@ -300,8 +343,12 @@ def report_photo(report_id: str):
 
 
 @router.get("/reports")
-def list_reports(ids: str | None = None):
-    if ids:
+def list_reports(ids: str | None = None, incident_id: str | None = None):
+    """`?ids=a,b` or (additive, C) `?incident_id=` for the reports linked to an incident (duplicates included)."""
+    if incident_id:
+        rows = sorted((r for r in store.reports.values() if r.get("incident_id") == incident_id),
+                      key=lambda r: r["created_at"], reverse=True)
+    elif ids:
         wanted = [i for i in (x.strip() for x in ids.split(",")) if i]
         rows = [store.reports[i] for i in wanted if i in store.reports]
     else:

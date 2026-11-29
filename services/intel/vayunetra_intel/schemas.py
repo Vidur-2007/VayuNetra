@@ -506,11 +506,19 @@ class SimulateRequest(Model):
     action_ids: list[str] | None = None                                        # additive: simulate catalogue actions
 
 
+class ActionOverride(Model):
+    id: str
+    effect_low: float | None = Field(None, ge=0, le=1)
+    effect_high: float | None = Field(None, ge=0, le=1)
+    cost_inr: float | None = Field(None, gt=0)
+
+
 class OptimiseRequest(Model):
     incident_id: str
     budget_inr: float = Field(gt=0)
     max_lead_time_h: float = Field(gt=0)
     objective: Literal["reduction", "protected_exposure"]
+    actions_override: list[ActionOverride] | None = None     # additive (C's edited assumptions)
 
 
 class AlertCreateRequest(Model):

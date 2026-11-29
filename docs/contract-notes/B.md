@@ -73,6 +73,18 @@ The `verifier_decision` step output is `{ok, sufficient, problems[], rejected[{s
 - Ranges: `immediate.low ≤ immediate.high ≤ baseline_pm25`, and `forecast_impact[]` keeps `p10 ≤ p50 ≤ p90`. `naqi_after` is the CPCB PM2.5 sub-index of the reduced concentration, max'd with the other pollutants' current sub-indices.
 - `POST /api/mitigation/optimise` builds a portfolio from the incident's investigation and stores it on that investigation, so it can be approved or assigned. It is a PuLP/CBC mixed-integer program (`method: "lp"`), always with `greedy_comparison`. If the solver fails it falls back to `method: "greedy"`. Constraints: budget, `max_lead_time_h`, department capacity, exclusivity. `protected_exposure` also values advisories and sensitive sites within 1 km; those portfolio ids end in `_px`.
 
+## Requests from Part C (2026-11-29): all four done
+
+1. `GET /api/incidents/{id}/assignments` → `Assignment[]`, sorted by deadline. Returns `[]` before assignment.
+2. `GET /api/reports?incident_id=<id>` → `CitizenReport[]` linked to the incident, including duplicates (these carry `duplicate_of`). `?ids=` still works.
+3. `POST /api/incidents/{id}/reopen` → `Incident`. Only for `closed` or `dismissed` incidents, otherwise `409 not_closed`. The incident returns to the furthest stage its work reached: `verifying` (it has a verification), `action_assigned` (it has assignments), `awaiting_approval`, or `detected`.
+4. `POST /api/mitigation/optimise` accepts `actions_override: [{id, effect_low?, effect_high?, cost_inr?}]`.
+   - The edits apply to that request only; the catalogue is unchanged.
+   - The portfolio id ends in `_edited`, and `scenario.assumptions` lists the edited actions.
+   - An unknown id, or `effect_low > effect_high`, returns 422.
+
+Ward and station ids: in `PORTS_MODE=http` B uses A's ids, from A's events and ports. Only B's fixture incidents (`inc_diwali_kkp`, `inc_bhogi_mkg`, `inc_fault_snt`) keep B's short ward ids. In live mode A's ids are `W` + GHMC number, which differs from A's own fixture ids, so a fixed remap can't match both.
+
 ## Additive details
 
 - `POST /api/alerts` needs the header **`X-VayuNetra-Role: authority`** (demo role, no real auth); otherwise `403 forbidden`. B translates `message_en` into hi/te.
