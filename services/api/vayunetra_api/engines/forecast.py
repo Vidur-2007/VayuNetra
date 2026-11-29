@@ -286,6 +286,21 @@ def drivers(st: Store, sid: str, pol: str, t: datetime, h: int = 24, top: int = 
     return [s.Driver(feature=names[i], impact=round(float(contrib[i]), 2)) for i in order]
 
 
+def _inputs_stale(st: Store, kind: str, id: str, sid: str | None, t: datetime) -> bool:  # noqa: A002
+    """True when the forecast was built from snapshot data (station readings or the CAMS cell)."""
+    if sid:
+        r = st.latest(sid, "pm25", t) or st.latest(sid, "pm10", t)
+        if r is not None and r.provenance.stale:
+            return True
+    if kind == "ward":
+        w = geodata.ward(id)
+        lat, lng = w.lat, w.lng
+    else:
+        lat, lng = st.stations[id].lat, st.stations[id].lng
+    c = _cell_value(st, st.cams_cells, st.cams, lat, lng, "pm25", t + timedelta(hours=1))
+    return bool(c is not None and c.provenance.stale)
+
+
 def forecast(st: Store, kind: str, id: str, pollutant: str, now: datetime | None = None,  # noqa: A002
              explain: bool = False) -> s.Forecast | None:
     if not available():
@@ -313,11 +328,12 @@ def forecast(st: Store, kind: str, id: str, pollutant: str, now: datetime | None
     if pollutant == "naqi":
         note += "; NAQI from the PM2.5 and PM10 sub-indices only (24 h running means)"
     origin = "replay" if st.is_replay else "forecast"
+    stale = _inputs_stale(st, kind, id, sid, t)
     if st.is_replay:
         provider = f"replay:{st.replay_episode}"
         lineage.append("replay: archived weather and CAMS after the virtual clock")
     p = pv.make(origin, provider, resolution, averaging_period="24h" if pollutant == "naqi" else "1h",
-                uncertainty={"kind": "interval", "note": note}, lineage=lineage, generated_at=now or clock.now())
+                uncertainty={"kind": "interval", "note": note}, lineage=lineage, generated_at=now or clock.now(), stale=stale)
     drv = drivers(st, sid, "pm25" if pollutant == "naqi" else pollutant, t) if (explain and sid and method == "model") else None
     return s.Forecast(target=s.ForecastTarget(kind=kind, id=id), pollutant=pollutant, issued_at=clock.iso(t),
                       model_version=meta()["version"] if method == "model" else f"{meta()['version']}+cams-fallback",

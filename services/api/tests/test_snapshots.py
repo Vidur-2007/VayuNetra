@@ -62,6 +62,10 @@ def test_outage_serves_snapshot_marked_stale(env, client):
         body = client.get("/api/weather/now?lat=17.44&lng=78.47").json()
         assert body["provenance"]["stale"] is True
         assert client.get("/api/air/series?station_id=openaq-101&pollutant=pm25&hours=24").json()[0]["provenance"]["stale"]
+        assert client.get("/api/forecast?kind=ward&id=W091&pollutant=pm25").json()["provenance"]["stale"] is True
+        for path in ("/api/air/now?ward_id=W091", "/api/air/wards", "/api/air/grid?pollutant=pm25", "/api/air/stations",
+                     "/api/weather/wind-field", "/api/episodes", "/api/hotspots", "/api/trust/sources", "/api/fires"):
+            assert client.get(path).status_code == 200, path   # network off: everything still answers
     finally:
         set_backend(FixtureBackend())
 
