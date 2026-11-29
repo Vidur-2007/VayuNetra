@@ -28,7 +28,9 @@ async def lifespan(app: FastAPI):
         from . import persist, store
         from .engines import anomaly  # noqa: F401  (imports scikit-learn now, not on the first replay step)
         from .ingest import runner
+        from .engines import model_metrics
         persist.submit("wards", persist.ward_rows())
+        persist.submit("model_metrics", model_metrics.db_rows())
         if settings.enable_scheduler:
             runner.start(store.live)
     yield

@@ -144,6 +144,6 @@ def test_live_forecast_episodes_wind_metrics_endpoints(client, st):
         wf = client.get("/api/weather/wind-field").json()
         u, v = (s.VelocityRecord.model_validate(x) for x in wf)
         assert len(u.data) == u.header.nx * u.header.ny == 30 and u.header.la1 > u.header.la2
-        assert client.get("/api/trust/metrics").json() == []
+        TypeAdapter(list[s.ModelMetric]).validate_python(client.get("/api/trust/metrics").json())
     finally:
         set_backend(FixtureBackend())

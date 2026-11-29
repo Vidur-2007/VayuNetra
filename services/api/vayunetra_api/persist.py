@@ -67,6 +67,11 @@ SQL = {
             station_ids = excluded.station_ids, severity = excluded.severity""",
     "snapshots": """insert into snapshots (provider, key, payload, fetched_at) values (:provider, :key, cast(:payload as jsonb), :fetched_at)
         on conflict (provider, key) do update set payload = excluded.payload, fetched_at = excluded.fetched_at""",
+    "model_metrics": """insert into model_metrics (model, version, metric, horizon_h, value, baseline_name, baseline_value, split, computed_at)
+        select :model, :version, :metric, :horizon_h, :value, :baseline_name, :baseline_value, :split, :computed_at
+        where not exists (select 1 from model_metrics where model = :model and version = :version and metric = :metric
+            and horizon_h is not distinct from cast(:horizon_h as double precision)
+            and baseline_name is not distinct from cast(:baseline_name as text) and computed_at = cast(:computed_at as timestamptz))""",
     "replay_state": """update replay_state set active = :active, episode_id = :episode_id, clock = :clock, step_h = :step_h,
         updated_at = now() where id = 1""",
 }

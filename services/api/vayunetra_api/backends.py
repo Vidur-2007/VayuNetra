@@ -13,7 +13,7 @@ from . import fixtures as fx
 from . import geodata, store
 from . import schemas as s
 from .core import clock
-from .engines import airquality, forecast_interim, hotspots, windfield
+from .engines import airquality, forecast_interim, hotspots, model_metrics, windfield
 from .core.config import get_settings
 from .core.errors import ApiException, not_found
 from .geo import haversine_km
@@ -234,7 +234,7 @@ class LiveBackend(FixtureBackend):
         return forecast_interim.episodes(store.current())
 
     def metrics(self) -> list[s.ModelMetric]:
-        return []  # no model evaluated yet: A13 (forecast vs persistence/CAMS) and A18 (anomaly/episode) fill this
+        return list(model_metrics.all_metrics())
 
     # -- A9 grid and hotspots
     def grid(self, pollutant: str) -> s.GridCollection:
