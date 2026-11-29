@@ -1,0 +1,166 @@
+/* VayuNetra design tokens — master spec §12.4-§12.7. Citizen app + landing body are PAPER only (ink is
+ * the authority app's theme, owned by C); the landing hero is full-bleed 3D over its own dark backdrop,
+ * scoped to `.vn-hero`, not a global theme switch. */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './fonts.css';
+
+@custom-variant reduced (&:where([data-motion='reduced'], [data-motion='reduced'] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-2: #ece9e2;
+  --line: #ddd8ce;
+  --text: #16191b;
+  --text-2: #5d666b;
+  --accent: #2f5bd9;
+  --ai: #3f4fa8;
+  --success: #0d7038;
+  --warning: #8a5a00;
+  --danger: #b3122a;
+  --focus: var(--accent);
+
+  --radius-input: 6px;
+  --radius-card: 10px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Landing hero: full-bleed 3D over a desaturated cloudy-sky photo (master §12.6, §12.8). Ink-leaning so the
+ * point cloud and legend read clearly; scoped to the hero section only. */
+.vn-hero {
+  --hero-bg: #12141a;
+  --hero-surface: rgb(255 255 255 / 0.06);
+  --hero-text: #eef0f3;
+  --hero-text-2: rgb(238 240 243 / 0.7);
+  --hero-line: rgb(255 255 255 / 0.14);
+  background: var(--hero-bg);
+  color: var(--hero-text);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-accent: var(--accent);
+  --color-ai: var(--ai);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  /* shadcn/ui semantic names, mapped onto the tokens above */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--text-2);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--danger);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--focus);
+
+  --radius-sm: var(--radius-input);
+  --radius-md: var(--radius-card);
+  --radius-pill: var(--radius-pill);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-numbers);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --breakpoint-xs: 22.5rem; /* 360 */
+  --breakpoint-md: 48rem; /* 768 */
+  --breakpoint-xl: 90rem; /* 1440 */
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Browser default placeholder grey fails WCAG AA (~3.4:1); --text-2 clears it at 5.87:1. */
+  ::placeholder {
+    color: var(--text-2);
+    opacity: 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  /* Master §12.4: no negative letter-spacing anywhere. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    letter-spacing: 0;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.leaflet-container {
+  font-family: var(--font-body);
+  background: var(--surface-2);
+}

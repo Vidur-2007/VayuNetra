@@ -1,0 +1,29 @@
+/* Self-hosted fonts (Fontsource) — master §12.4. No Inter, no Instrument Serif. */
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource-variable/geist/index.css';
+@import '@fontsource-variable/geist-mono/index.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+@import '@fontsource/noto-sans-telugu/400.css';
+@import '@fontsource/noto-sans-telugu/600.css';
+
+:root {
+  --font-heading: 'Bricolage Grotesque Variable', 'Noto Sans Devanagari', 'Noto Sans Telugu', system-ui, sans-serif;
+  --font-body: 'Geist Variable', 'Noto Sans Devanagari', 'Noto Sans Telugu', system-ui, sans-serif;
+  --font-numbers: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* master §12.4: Hindi +1px, Telugu +2px / line-height +4px. */
+:lang(hi) {
+  font-size: calc(1em + 1px);
+}
+:lang(te) {
+  font-size: calc(1em + 2px);
+  line-height: calc(1.5 + 4 / 16);
+}
+[lang='hi'] {
+  font-family: 'Noto Sans Devanagari', 'Geist Variable', sans-serif;
+}
+[lang='te'] {
+  font-family: 'Noto Sans Telugu', 'Geist Variable', sans-serif;
+}

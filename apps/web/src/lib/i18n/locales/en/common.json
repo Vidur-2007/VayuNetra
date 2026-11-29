@@ -1,0 +1,154 @@
+{
+  "app": {
+    "name": "VayuNetra",
+    "tagline": "The eye on the air"
+  },
+  "nav": {
+    "my_air": "My Air",
+    "alerts": "Alerts",
+    "report": "Report & Ask",
+    "landing": "Home"
+  },
+  "landing": {
+    "headline": "Know your air. Know why. Know what to do.",
+    "subhead": "Live pollution monitoring, root-cause investigation and mitigation for Hyderabad.",
+    "cta_open_map": "Open the city map",
+    "cta_open_app": "Open VayuNetra",
+    "sections": {
+      "what_title": "What is the air like",
+      "where_title": "Where are the hotspots",
+      "why_title": "Why is it happening",
+      "next_title": "What happens next",
+      "do_title": "What should we do"
+    },
+    "portals": {
+      "citizen": "Citizen",
+      "citizen_desc": "My air, alerts and reports",
+      "authority": "Authority",
+      "authority_desc": "Investigation and mitigation command centre"
+    },
+    "footer": {
+      "sources": "Data sources",
+      "simulated_note": "Simulated and replayed data is always labelled."
+    }
+  },
+  "onboarding": {
+    "location_title": "Where are you?",
+    "location_choose_ward": "Choose your ward",
+    "language_title": "Choose your language",
+    "alerts_title": "Get air quality alerts?",
+    "alerts_desc": "We'll notify you when air quality changes near you.",
+    "alerts_yes": "Yes, alert me",
+    "alerts_no": "Not now",
+    "continue": "Continue"
+  },
+  "my_air": {
+    "title": "My Air",
+    "dominant_pollutant": "Dominant pollutant",
+    "forecast_24h": "Next 24 hours",
+    "best_time_outside": "Best time to be outside",
+    "precautions_title": "Precautions",
+    "precautions_link": "Official advisory",
+    "cigarette_equivalent": "Roughly like smoking {{count}} cigarettes today (approximate)",
+    "turn_on_alerts": "Turn on alerts",
+    "hotspots_nearby": "Hotspots nearby",
+    "no_hotspots": "No active hotspots nearby",
+    "push_denied": "Notifications are blocked — you can turn them on in your browser settings",
+    "push_subscribed": "You're subscribed to alerts for this device"
+  },
+  "severity": {
+    "warning": "Warning",
+    "severe": "Severe",
+    "critical": "Critical"
+  },
+  "alerts": {
+    "title": "Alerts & Routes",
+    "school_commute_title": "School-commute alert",
+    "school_commute_setup": "Set up a saved place and time",
+    "school_commute_place": "Place",
+    "school_commute_time": "Time",
+    "school_commute_save": "Save alert",
+    "school_commute_saved": "Saved — we'll alert you before this time",
+    "festival_title": "Festival alert",
+    "share_whatsapp": "Share on WhatsApp"
+  },
+  "alert_kind": {
+    "naqi": "Air quality",
+    "episode": "Episode",
+    "hotspot": "Hotspot",
+    "festival": "Festival",
+    "school": "School commute",
+    "incident": "Incident"
+  },
+  "report": {
+    "title": "Report & Ask",
+    "kind_burning": "Burning",
+    "kind_dust": "Dust",
+    "kind_smoke": "Smoke",
+    "kind_other": "Other",
+    "consent": "I consent to this report being used in the investigation.",
+    "submit": "Submit report",
+    "status_received": "Received",
+    "status_checked": "Checked",
+    "status_linked": "Linked to incident",
+    "describe_placeholder": "Describe what you see or smell (optional)",
+    "take_photo": "Take photo",
+    "retake_photo": "Retake photo",
+    "compressing_photo": "Compressing photo…",
+    "speak_instead": "Speak instead",
+    "listening": "Listening…",
+    "locating": "Finding your location…",
+    "location_ward_fallback": "Using your selected ward's location",
+    "location_found": "Location found",
+    "ask_placeholder": "Ask about your air quality…",
+    "ask_ask": "Ask",
+    "ask_voice": "Ask by voice",
+    "read_aloud": "Read aloud",
+    "stop_reading": "Stop"
+  },
+  "ward_card": {
+    "title": "Ward report card",
+    "weekly_grade": "This week's grade",
+    "top_source": "Top probable source"
+  },
+  "authority_placeholder": {
+    "title": "Coming from the authority app",
+    "body": "The authority dashboard lives in its own app and will be linked here after integration."
+  },
+  "install": {
+    "prompt": "Install VayuNetra for offline access and alerts",
+    "action": "Install",
+    "ios_hint": "Install: tap Share, then \"Add to Home Screen\""
+  },
+  "states": {
+    "loading": "Loading…",
+    "empty_title": "Nothing here yet",
+    "error_title": "Something went wrong",
+    "retry": "Try again",
+    "stale_banner": "Showing the last data we had"
+  },
+  "naqi_band": {
+    "good": "Good",
+    "satisfactory": "Satisfactory",
+    "moderate": "Moderate",
+    "poor": "Poor",
+    "very_poor": "Very Poor",
+    "severe": "Severe"
+  },
+  "origin": {
+    "observed": "Observed",
+    "modelled": "Modelled",
+    "forecast": "Forecast",
+    "interpolated": "Interpolated",
+    "simulated": "Simulated",
+    "replay": "Replay"
+  },
+  "common": {
+    "back": "Back",
+    "close": "Close",
+    "language_en": "English",
+    "language_hi": "Hindi",
+    "language_te": "Telugu",
+    "mock_data_badge": "Mock data"
+  }
+}
