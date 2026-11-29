@@ -41,6 +41,15 @@ class Settings(BaseSettings):
     sse_heartbeat_s: float = 15.0
     snapshot_cache_dir: str = str(API_DIR / ".cache" / "snapshots")  # last good provider responses (A3)
 
+    # Serverless (Vercel): no scheduler and no background threads; instances share state through the app_state
+    # table (supabase/migrations/0002_serverless.sql, serverless.py). Ingestion runs from /api/cron/refresh
+    # (Vercel Cron, Authorization: Bearer CRON_SECRET) and /api/refresh (any visitor, only when data is stale).
+    serverless: bool = False
+    cron_secret: str = ""
+    sync_interval_s: float = 3.0            # how often a request re-checks app_state versions
+    refresh_after_min: float = 55.0         # /api/refresh re-ingests when the live snapshot is older than this
+    sse_max_s: float = 270.0                # serverless: end SSE streams before the function time limit
+
     # Hyderabad demo bounding box (lng_min, lat_min, lng_max, lat_max)
     city_bbox: tuple[float, float, float, float] = (78.20, 17.20, 78.70, 17.60)
 

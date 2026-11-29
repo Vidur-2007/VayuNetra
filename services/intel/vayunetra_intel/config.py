@@ -1,4 +1,5 @@
 """Environment configuration for Part B (pydantic-settings). Names only live in .env.example; values never in git."""
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -11,7 +12,8 @@ INTEL_DIR = PKG_DIR.parent                             # services/intel
 REPO_DIR = INTEL_DIR.parents[1]                        # repo root
 DATA_DIR = REPO_DIR / "data"
 FIXTURES_DIR = INTEL_DIR / "fixtures"
-LOCAL_DIR = INTEL_DIR / ".local"                       # gitignored: SQLite db, uploads
+# gitignored: SQLite db, uploads, dev VAPID key. VAYUNETRA_LOCAL_DIR moves it (Vercel: only /tmp is writable).
+LOCAL_DIR = Path(os.environ.get("VAYUNETRA_LOCAL_DIR") or INTEL_DIR / ".local")
 SQLITE_URL = f"sqlite:///{(LOCAL_DIR / 'intel.db').as_posix()}"
 
 
@@ -62,6 +64,10 @@ class Settings(BaseSettings):
     sse_heartbeat_s: float = 15.0
     agent_step_delay_s: float = 0.25      # demo pacing between agent steps (0 in tests); never changes results
     run_inline: bool = False              # run investigations in the request thread (tests)
+    # Serverless (Vercel, set by api/index.py): no background run threads. A new investigation is driven by the
+    # first request that streams it (or by the ingestion cron); approvals resume inline. Others follow from the DB.
+    serverless: bool = False
+    sse_max_s: float = 270.0              # serverless: end SSE streams before the function time limit
 
     @field_validator("database_url")
     @classmethod

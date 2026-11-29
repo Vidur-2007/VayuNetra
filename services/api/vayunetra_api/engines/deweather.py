@@ -40,9 +40,21 @@ def model(pol: str):
     return joblib.load(MODEL_DIR / f"{pol}.joblib")
 
 
+def read_era5_points() -> pd.DataFrame:
+    """ERA5 points history. Parquet when a parquet engine is installed (dev); else the identical csv.gz copy
+    (the Vercel deployment omits pyarrow; scripts/export_runtime_history.py writes and checks the copy)."""
+    hist = REPO_DIR / "data" / "history"
+    try:
+        return pd.read_parquet(hist / "era5_points.parquet")
+    except ImportError:
+        w = pd.read_csv(hist / "era5_points.csv.gz", parse_dates=["hour"])
+        w["hour"] = w["hour"].astype("datetime64[ns, UTC]")
+        return w
+
+
 @lru_cache(maxsize=1)
 def weather_pool() -> pd.DataFrame:
-    w = pd.read_parquet(REPO_DIR / "data" / "history" / "era5_points.parquet").dropna()
+    w = read_era5_points().dropna()
     rad = np.radians(w["w_wd"])
     w["w_u"], w["w_v"] = -w["w_ws"] * np.sin(rad), -w["w_ws"] * np.cos(rad)
     ist = w["hour"] + pd.Timedelta(hours=5, minutes=30)

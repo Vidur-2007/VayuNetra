@@ -6,6 +6,10 @@ step   advances the clock; the pipeline processes each new hour (anomalies, hots
 stop   discards the replay store; the live store is served again.
 Every replay row carries origin='replay', provider='replay:<episode>', the original provider in lineage, and
 is_simulated=true for synthetic data. Queries never see data after the virtual clock.
+
+Serverless: the replay is one shared demo. start/step/stop publish {active, episode_id, clock, step_h}
+(serverless.publish_replay) and every other instance rebuilds the same state from the bundled episode file
+(apply_shared) — deterministic, because the pipeline processes every hour up to the clock.
 """
 from __future__ import annotations
 
@@ -129,8 +133,45 @@ def state() -> s.ReplayState:
 def _tick() -> s.ReplayState:
     st = state()
     persist.submit("replay_state", [{"active": st.active, "episode_id": st.episode_id, "clock": st.clock, "step_h": st.step_h}])
+    from .core.config import get_settings
+    if get_settings().serverless:
+        from . import serverless
+        serverless.publish_replay(st)
     events.emit("replay_tick", st)
     return st
+
+
+def apply_shared(target: s.ReplayState) -> bool:
+    """Serverless: bring this instance's replay to the shared state (callers mute event handlers: the instance that
+    stepped already handled the events). Returns True when anything changed."""
+    global _episode, _step_h
+    with _lock:
+        if not target.active:
+            if _episode is None:
+                return False
+            _episode, _step_h = None, None
+            store.set_replay(None)
+            clock.clear()
+            return True
+        t = clock.parse(target.clock)
+        if _episode is not None and _episode.id == target.episode_id and clock.now() <= t:
+            _step_h = target.step_h
+            if clock.now() == t:
+                return False
+            clock.set_virtual(t)
+            pipeline.process(store.current(), t)
+            return True
+        ep = get_episode(target.episode_id)
+        st = load(ep)
+        t0 = clock.parse(ep.start_at)
+        clock.set_virtual(t0)
+        store.set_replay(st)
+        _episode, _step_h = ep, target.step_h
+        pipeline.process(st, t0, detect_from=t0)
+        if t > t0:
+            clock.set_virtual(t)
+            pipeline.process(st, t)
+        return True
 
 
 def start(episode_id: str) -> s.ReplayState:

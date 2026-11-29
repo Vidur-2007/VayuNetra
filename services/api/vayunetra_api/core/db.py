@@ -51,8 +51,10 @@ def get_engine() -> Engine:
             raise RuntimeError("DATABASE_URL is not set (fixtures mode runs without a database)")
         # Supabase's pooler closes idle connections; pre-ping avoids stale ones. prepare_threshold=None keeps
         # psycopg compatible with the transaction pooler too.
-        _engine = create_engine(sqlalchemy_url(url), pool_pre_ping=True, pool_size=5, max_overflow=5,
-                                connect_args={"prepare_threshold": None})
+        # Serverless: many small instances share the pooler's connection limit.
+        pool = {"pool_size": 1, "max_overflow": 2, "pool_recycle": 120} if get_settings().serverless else             {"pool_size": 5, "max_overflow": 5}
+        _engine = create_engine(sqlalchemy_url(url), pool_pre_ping=True, connect_args={"prepare_threshold": None},
+                                **pool)
         SessionLocal.configure(bind=_engine)
     return _engine
 
