@@ -23,7 +23,7 @@ Keys in `services/api/.env` (never committed): `OPENAQ_API_KEY` (ground stations
 
 ## For Part B: ports are live — switch to `PORTS_MODE=http`
 
-Every §9.2 function except `weather_normalised` (A16, P2) is implemented in `vayunetra_api/engines/ports_impl.py`.
+All 13 §9.2 functions are implemented in `vayunetra_api/engines/ports_impl.py`.
 For http mode A adds one **additive dev endpoint** that runs exactly those functions:
 
 | Method | Path | Body | Returns |
@@ -32,7 +32,7 @@ For http mode A adds one **additive dev endpoint** that runs exactly those funct
 | POST | `/api/ports/{name}` | the function's keyword arguments as JSON (`at` as ISO 8601) | its return value as JSON (`replay_clock` → `{ "now": iso }`) |
 
 Errors: unknown function or id → 404 `not_found`; missing/unexpected/bad arguments → 422 `validation_error`;
-`weather_normalised` → 501 `not_implemented`.
+
 
 | Port | Status | Notes |
 |---|---|---|
@@ -43,11 +43,11 @@ Errors: unknown function or id → 404 `not_found`; missing/unexpected/bad argum
 | `wind_history(lat, lng, hours)` | live | Hourly, oldest first |
 | `fires_near(lat, lng, radius_km, hours)` | live | Empty until `FIRMS_MAP_KEY` is set |
 | `features_near(lat, lng, radius_km, kinds)` | live | GeoJSON; industrial and construction features carry **no names** |
-| `forecast(kind, id, pollutant)` | **interim** | `model_version: cams-passthrough@p1`: CAMS served directly; p10–p90 is an assumed band (provenance says so). A14 replaces it |
-| `episode(ward_id)` | **interim** | From the interim forecast. A15 replaces it |
+| `forecast(kind, id, pollutant)` | live | Trained LightGBM quantile model (`vayunetra-forecast@v1`); `+cams-fallback` (bias-corrected CAMS) when the station has < 36 h history |
+| `episode(ward_id)` | live | P(NAQI > 200 in 24 h), start, peak, duration, GRAP stage from the NAQI forecast |
 | `hotspots()` | live | Highest exposure priority first |
 | `ward_series(ward_id, pollutant, hours)` | live | 1 km grid estimate at the ward centroid per hour; `station_id = "ward:<id>"` |
-| `weather_normalised(ward_id, pollutant, hours)` | not built | A16 (P2) |
+| `weather_normalised(ward_id, pollutant, hours)` | live | Random-forest deweathering, pm25/pm10; `horizon_h` ≤ 0 = hours before now, `observed` = raw value, p10–p90 over weather draws |
 | `replay_clock()` | live | Virtual "now" during replay |
 
 Events: subscribe to `GET /api/stream` and handle `pollution_event`. All ports read the virtual clock, so during a

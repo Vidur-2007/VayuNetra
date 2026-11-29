@@ -152,8 +152,12 @@ def ward_series(ward_id: str, pollutant: str, hours: int) -> list[s.Reading]:
 
 
 def weather_normalised(ward_id: str, pollutant: str, hours: int) -> list[s.ForecastPoint]:
-    """Weather-normalised (deweathered) trend for a ward. A16."""
-    raise NotImplementedError("weather_normalised: A16 (P2)")
+    """Weather-normalised (deweathered) hourly ward series for the last `hours`, oldest first: random-forest
+    deweathering (engines/deweather.py). horizon_h <= 0 is hours before now; `observed` is the raw ward value."""
+    if geodata.ward(ward_id) is None:
+        raise LookupError(f"unknown ward {ward_id!r}")
+    from . import deweather
+    return deweather.weather_normalised(_st(), ward_id, pollutant, hours, ward_series(ward_id, pollutant, hours))
 
 
 def replay_clock() -> datetime:

@@ -19,7 +19,7 @@ from .stream import jsonable
 
 router = APIRouter(prefix="/api/ports", tags=["ports (dev)"])
 FUNCS = {f.__name__: f for f in ports_impl.PORT_FUNCTIONS}
-PENDING = {"weather_normalised"}
+PENDING: set[str] = set()
 
 
 @router.get("")

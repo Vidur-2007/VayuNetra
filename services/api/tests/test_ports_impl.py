@@ -63,6 +63,7 @@ CALLS = {
     "episode": ({"ward_id": "W091"}, s.Episode),
     "hotspots": ({}, list[s.Hotspot]),
     "ward_series": ({"ward_id": "W091", "pollutant": "pm25", "hours": 6}, list[s.Reading]),
+    "weather_normalised": ({"ward_id": "W091", "pollutant": "pm25", "hours": 6}, list[s.ForecastPoint]),
 }
 
 
@@ -94,8 +95,8 @@ def test_port_details(st):
                      (ports_impl.features_near, (W.lat, W.lng, 1, ["airports"]))):
         with pytest.raises(LookupError):
             fn(*args)
-    with pytest.raises(NotImplementedError):
-        ports_impl.weather_normalised("W091", "pm25", 24)
+    wn = ports_impl.weather_normalised("W091", "pm25", 12)
+    assert len(wn) == 12 and all(p.p10 <= p.p50 <= p.p90 and p.observed is not None and p.horizon_h <= 0 for p in wn)
 
 
 def test_ports_follow_the_replay_clock():
@@ -113,7 +114,7 @@ def test_ports_over_http(client, st):
     set_backend(LiveBackend())
     try:
         listing = {x["name"]: x for x in client.get("/api/ports").json()}
-        assert set(listing) == set(spec.port_signatures()) and listing["weather_normalised"]["live"] is False
+        assert set(listing) == set(spec.port_signatures()) and all(x["live"] for x in listing.values())
         assert listing["readings_near"]["params"] == ["lat", "lng", "radius_km", "hours"]
         r = client.post("/api/ports/naqi_now", json={"ward_id": "W091"})
         assert r.status_code == 200 and s.Naqi.model_validate(r.json()).value == ports_impl.naqi_now("W091").value
@@ -126,7 +127,9 @@ def test_ports_over_http(client, st):
         assert client.post("/api/ports/naqi_now", json={"ward_id": "W091", "x": 1}).status_code == 422
         assert client.post("/api/ports/naqi_now", json={"ward_id": "W999"}).status_code == 404
         assert client.post("/api/ports/weather_normalised",
-                           json={"ward_id": "W091", "pollutant": "pm25", "hours": 24}).status_code == 501
+                           json={"ward_id": "W091", "pollutant": "pm25", "hours": 6}).status_code == 200
+        assert client.post("/api/ports/weather_normalised",
+                           json={"ward_id": "W091", "pollutant": "so2", "hours": 6}).status_code == 404
     finally:
         set_backend(FixtureBackend())
 
