@@ -67,18 +67,18 @@ export function LayerPanel(props: Props) {
         <Rows {...props} />
       </section>
       {/* Mobile: one button, panel on demand */}
-      <div className="absolute top-3 left-3 z-[500] lg:hidden">
+      <div className="pointer-events-none absolute inset-x-3 top-3 bottom-16 z-[500] flex flex-col items-start lg:hidden">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="bg-surface text-text inline-flex h-11 items-center gap-2 rounded-[6px] px-3 text-[14px]"
+          className="bg-surface text-text pointer-events-auto inline-flex h-11 shrink-0 items-center gap-2 rounded-[6px] px-3 text-[14px]"
           data-testid="layers-toggle"
         >
           {open ? <X className="size-4" aria-hidden /> : <Layers className="size-4" aria-hidden />}
           Layers
         </button>
-        <section aria-label="Map layers" className={cn('bg-surface mt-2 max-h-[60dvh] w-[min(18rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[10px] p-2', !open && 'hidden')}>
+        <section aria-label="Map layers" className={cn('bg-surface pointer-events-auto mt-2 min-h-0 w-[min(18rem,100%)] overflow-y-auto overscroll-contain rounded-[10px] p-2', !open && 'hidden')}>
           <Rows {...props} />
         </section>
       </div>

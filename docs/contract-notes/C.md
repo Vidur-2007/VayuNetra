@@ -69,3 +69,11 @@ Config: `apps/authority/.env.local` (git-ignored) with `VITE_API_MODE=hybrid`, `
 | 2026-11-29 | Laptop 2 (192.168.29.122, gateway 192.168.29.1) cannot reach 192.168.1.17: ping and HTTP time out. The laptops are on different subnets, so not the same network. | Network setup, not code: both laptops must join the same Wi-Fi or hotspot. |
 | 2026-11-29 | B in `PORTS_MODE=http` uses A's live ward ids (`W` + GHMC number, e.g. `W059`). Only B's fixture incidents keep the short ids (`kukatpally`). | C needs no remap: ward names come from A's `/api/meta/wards`. A short fixture id shows as the raw id. |
 | 2026-11-29 | A has no Diwali replay yet. Live incidents come from A's `construction_synthetic` replay (ward `W059`). | The demo path runs on whichever incident B opens. The Diwali flow needs B in stub mode, or A's Diwali replay. |
+
+## C10–C11 (stretch)
+
+- Plume cone uses `GET /weather/now?lat=&lng=` at the incident: `wind_dir_deg` is the direction the wind comes **from**, so the cone points to +180°. It is display geometry, not dispersion.
+- Replay controls call `POST /replay/start {episode_id}`, `/replay/step {hours: 1}` and `/replay/stop`, and expect `replay_tick` on `/stream` after each. Episodes are listed in the app (`diwali_2025`, `bhogi_2025`, `construction_synthetic`), because A has no list endpoint. **Request to A (optional):** `GET /api/replay/episodes`.
+- On each `replay_tick`, C refetches `/hotspots` and `/air/*`. Snapshots of `/hotspots` per replay hour give the movement slider.
+- **Request to A:** fill `Ward.population` (optional in §7.3) in `/meta/wards` for the exposure overlay. Without it the layer says "No data".
+- **Mock-only:** wards get a stable made-up population, hotspots drift north-east with the replay clock, and the replay no longer ticks by itself. It moves only through the controls, as with A.

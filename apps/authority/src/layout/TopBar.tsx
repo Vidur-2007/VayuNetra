@@ -4,10 +4,10 @@ import { Link } from 'react-router';
 import { Popover } from 'radix-ui';
 import { Bell, Menu, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useReplayState } from '@/lib/api/hooks';
+import { ReplayControls } from './ReplayControls';
 import { useStreamStatus, type StreamStatus } from '@/lib/live/useEventStream';
 import { useNotes } from '@/lib/notifications';
-import { ageLabel, fmtDateTime, humanize } from '@/lib/format';
+import { ageLabel } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -30,20 +30,6 @@ function LiveDot() {
     <span data-testid="live-dot" data-status={status} className="text-text-2 inline-flex items-center gap-2 text-[13px] whitespace-nowrap" title={label}>
       <span aria-hidden className={cn('size-2 rounded-full', status === 'live' || status === 'mock' ? 'bg-text' : 'border-text-2 border', status === 'offline' && 'bg-transparent')} />
       <span className="hidden sm:inline">{label}</span>
-    </span>
-  );
-}
-
-function ReplayIndicator() {
-  const { t } = useTranslation();
-  const { data } = useReplayState();
-  if (!data?.active) return null;
-  return (
-    <span data-testid="replay-indicator" className="bg-surface-2 text-text inline-flex h-8 items-center gap-1.5 rounded-[6px] px-2.5 text-[13px] whitespace-nowrap">
-      <span aria-hidden>⟲</span>
-      <span>{t('shell.replay')}</span>
-      <span className="text-text-2 hidden md:inline">· {humanize(data.episode_id ?? '')}</span>
-      {data.clock && <span className="tabular text-text-2 hidden lg:inline">· {fmtDateTime(data.clock)} IST</span>}
     </span>
   );
 }
@@ -120,7 +106,7 @@ export function TopBar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () 
         <kbd className="tabular border-line ml-auto hidden rounded-[4px] border px-1.5 text-[12px] whitespace-nowrap lg:inline">{isMac ? '⌘' : 'Ctrl'} K</kbd>
       </button>
       <div className="ml-auto flex items-center gap-2 md:gap-3">
-        <ReplayIndicator />
+        <ReplayControls />
         <LiveDot />
         <Notifications />
       </div>

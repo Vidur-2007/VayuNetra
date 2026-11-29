@@ -363,3 +363,7 @@
     font-size: 14.5px;
   }
 }
+/* Leaflet panes use z-index 400–700: keep them inside the map so popovers, dialogs and toasts stay on top. */
+.leaflet-container {
+  isolation: isolate;
+}

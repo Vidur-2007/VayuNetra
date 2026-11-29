@@ -11,6 +11,7 @@ import type { FeatureCollection, FeatureKind, GridCollection, WardCollection, Wi
 import { bandInfo, BANDS } from '@/lib/naqi';
 import type { Pulse } from '@/lib/notifications';
 import type { LayerId, Selection, WardNaqiMap } from './layers';
+import { coneRing, type Plume } from '@/lib/geo';
 
 const TILE_URL = import.meta.env.VITE_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const HYDERABAD: L.LatLngTuple = [17.405, 78.47];
@@ -25,6 +26,13 @@ export interface CityMapData {
   incidents?: Incident[];
   wind?: WindField;
   features: Partial<Record<FeatureKind, FeatureCollection>>;
+  /** C10: plume cone for the active incident, and how much the chosen actions shrink it (0–1). */
+  plume?: { cone: Plume; baselineFill: string; withFill: string; reduction: number; label: string; withLabel: string };
+  scenarioMode?: 'baseline' | 'actions';
+  /** C11: population per ward id. */
+  population?: Map<string, number>;
+  /** C11: earlier hotspot centroids per hotspot id (oldest first), drawn as a dotted trail. */
+  hotspotTrail?: Map<string, [number, number][]>;
 }
 
 interface Props {
@@ -308,6 +316,103 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pulse?.id]);
+
+  // ---------------------------------------------------------------- C10 plume cone: baseline vs with actions
+  useEffect(() => {
+    const p = data.plume;
+    set(
+      'scenario',
+      visible.scenario && p
+        ? () => {
+            const g = L.featureGroup();
+            const withActions = data.scenarioMode === 'actions';
+            // Baseline outline always visible for comparison; the active scenario is filled.
+            L.polygon(coneRing(p.cone), {
+              pane: 'hotspots',
+              color: '#E9E7E2',
+              weight: 1.5,
+              dashArray: withActions ? '4 4' : undefined,
+              fillColor: p.baselineFill,
+              fillOpacity: withActions ? 0 : 0.35,
+              interactive: false,
+              className: 'vn-plume',
+            }).addTo(g);
+            if (withActions)
+              L.polygon(coneRing(p.cone, 1 - p.reduction * 0.6), { pane: 'hotspots', color: '#6E93FF', weight: 2, fillColor: p.withFill, fillOpacity: 0.35, className: 'vn-plume' })
+                .bindTooltip(p.withLabel, { sticky: true, className: 'vn-tip' })
+                .addTo(g);
+            else g.eachLayer((l) => (l as L.Polygon).bindTooltip(p.label, { sticky: true, className: 'vn-tip' }));
+            return g;
+          }
+        : null,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible.scenario, data.plume, data.scenarioMode]);
+
+  // ---------------------------------------------------------------- C11 population (neutral steps, never AQI colours)
+  useEffect(() => {
+    const pop = data.population;
+    set(
+      'population',
+      visible.population && data.wards && pop?.size
+        ? () => {
+            const max = Math.max(...pop.values());
+            return L.geoJSON(data.wards!, {
+              pane: 'wards',
+              style: (f) => {
+                const v = f ? (pop.get(f.properties.id) ?? 0) : 0;
+                return { color: '#283035', weight: 1, fillColor: '#E9E7E2', fillOpacity: 0.06 + 0.4 * (v / max) };
+              },
+              onEachFeature: (f, layer) => {
+                const v = pop.get(f.properties.id);
+                layer.bindTooltip(`${esc(f.properties.name)} · ${v ? `${Math.round(v / 1000)}k people` : 'population unknown'}`, { sticky: true, className: 'vn-tip' });
+                layer.on('click', () => selectRef.current({ kind: 'ward', id: f.properties.id }));
+              },
+            });
+          }
+        : null,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible.population, data.wards, data.population]);
+
+  // ---------------------------------------------------------------- C11 500 m buffers around schools and hospitals
+  useEffect(() => {
+    set(
+      'buffers',
+      visible.buffers && (data.features.school || data.features.hospital)
+        ? () => {
+            const renderer = L.canvas({ padding: 0.2 });
+            const g = L.layerGroup();
+            for (const kind of ['school', 'hospital'] as const)
+              for (const f of data.features[kind]?.features ?? [])
+                if (f.geometry?.type === 'Point') {
+                  const [lng, lat] = (f.geometry as GeoJSON.Point).coordinates;
+                  L.circle([lat, lng], { radius: 500, renderer, color: '#9AA4AA', weight: 0.6, fillColor: kind === 'school' ? '#E9E7E2' : '#9AA4AA', fillOpacity: 0.06, interactive: false }).addTo(g);
+                }
+            return g;
+          }
+        : null,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible.buffers, data.features.school, data.features.hospital]);
+
+  // ---------------------------------------------------------------- C11 hotspot movement trail
+  useEffect(() => {
+    const m = mapRef.current;
+    if (!m) return;
+    const trail = data.hotspotTrail;
+    const g = L.layerGroup();
+    if (visible.hotspots && trail)
+      for (const pts of trail.values())
+        if (pts.length > 1) {
+          L.polyline(pts, { pane: 'hotspots', color: '#9AA4AA', weight: 1.5, dashArray: '2 5', interactive: false }).addTo(g);
+          pts.slice(0, -1).forEach((pt) => L.circleMarker(pt, { pane: 'hotspots', radius: 2.5, color: '#9AA4AA', fillOpacity: 1, interactive: false }).addTo(g));
+        }
+    g.addTo(m);
+    return () => {
+      g.remove();
+    };
+  }, [visible.hotspots, data.hotspotTrail]);
 
   // ---------------------------------------------------------------- wind particles (leaflet-velocity needs a global L)
   useEffect(() => {

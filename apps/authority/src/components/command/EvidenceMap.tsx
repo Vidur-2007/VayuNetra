@@ -62,5 +62,5 @@ export default function EvidenceMap({ center, evidence, focused, onFocus }: Prop
     if (mk && map.current) map.current.panTo(mk.getLatLng());
   }, [focused, evidence]);
 
-  return <div ref={el} className="h-full min-h-[240px] w-full rounded-[10px]" role="region" aria-label="Evidence locations" data-testid="evidence-map" />;
+  return <div ref={el} className="isolate h-full min-h-[240px] w-full rounded-[10px]" role="region" aria-label="Evidence locations" data-testid="evidence-map" />;
 }

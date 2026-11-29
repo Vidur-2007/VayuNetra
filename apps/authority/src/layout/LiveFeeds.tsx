@@ -19,7 +19,12 @@ export function LiveFeeds() {
   const navigate = useNavigate();
 
   useEventStream(dataStream, {
-    replay_tick: (d) => qc.setQueryData(qk.replay, d as ReplayState),
+    replay_tick: (d) => {
+      qc.setQueryData(qk.replay, d as ReplayState);
+      // A new replay hour: hotspots and air values move with it.
+      void qc.invalidateQueries({ queryKey: qk.hotspots });
+      void qc.invalidateQueries({ queryKey: ['air'] });
+    },
     pollution_event: (d) => {
       const e = d as PollutionEvent;
       push({ id: `evt-${e.id}`, title: `${POLLUTANT_LABEL[e.pollutant]} spike detected`, body: `${fmt(e.value)} µg/m³ · baseline ${fmt(e.baseline)} · z ${e.z}`, at: e.detected_at });

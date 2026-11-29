@@ -22,6 +22,8 @@ export async function enter(page: Page, path = './', flags: MockFlags = {}) {
 
 /** Open the layer list (always visible on desktop, behind a button on narrow screens). */
 export async function layerList(page: Page) {
+  // The map (and its layer panel) is a lazy chunk: wait for it before deciding desktop vs phone.
+  await expect(page.getByTestId('city-map')).toBeVisible();
   const toggle = page.getByTestId('layers-toggle');
   if (await toggle.isVisible()) await toggle.click();
   return page.getByTestId('layer-list').locator('visible=true');

@@ -56,7 +56,16 @@ on('data', 'GET', '/health', async () => {
   const s = await db();
   return { ok: true, mode: 'mock', replay: s.replay, versions: { api: 'mock', contract: '§7.3', fixtures: 'A+B fixtures' } };
 });
-on('data', 'GET', '/meta/wards', () => fixture('a_wards'));
+on('data', 'GET', '/meta/wards', async () => {
+  // MOCK ONLY: A's wards carry no population yet (optional in §7.3). A stable made-up figure per ward lets the
+  // exposure overlay work in mock mode; contract notes ask A to fill Ward.population.
+  const fc = await fixture<{ features: { properties: { id: string; population?: number } }[] }>('a_wards');
+  for (const f of fc.features) {
+    const h = [...f.properties.id].reduce((t, c) => t * 31 + c.charCodeAt(0), 7) >>> 0;
+    f.properties.population ??= 60_000 + (h % 140) * 1_000;
+  }
+  return fc;
+});
 on('data', 'GET', '/meta/features', ({ query }) => {
   const kind = str(query.kind);
   if (!kind || !['roads_major', 'industrial', 'construction', 'school', 'hospital'].includes(kind))
@@ -90,7 +99,16 @@ on('data', 'GET', '/air/wards', () => fixture('a_air_wards'));
 on('data', 'GET', '/weather/now', () => fixture<Weather>('a_weather_now'));
 on('data', 'GET', '/weather/wind-field', () => fixture('a_wind_field'));
 on('data', 'GET', '/fires', () => fixture<Fire[]>('a_fires'));
-on('data', 'GET', '/hotspots', () => fixture<Hotspot[]>('a_hotspots'));
+on('data', 'GET', '/hotspots', async () => {
+  // MOCK ONLY: in replay, hotspots drift downwind (north-east) as the clock advances, so movement is visible.
+  const s = await db();
+  const hs = await fixture<Hotspot[]>('a_hotspots');
+  const hours = s.replay.active && s.replay.clock ? Math.max(0, (Date.parse(s.replay.clock) - Date.parse('2025-10-20T16:30:00Z')) / 3_600_000) : 0;
+  const dLng = hours * 0.004;
+  const dLat = hours * 0.002;
+  const move = (c: number[]) => [round5(c[0] + dLng), round5(c[1] + dLat)];
+  return hs.map((h) => ({ ...h, centroid: move(h.centroid) as [number, number], polygon: { ...h.polygon, coordinates: h.polygon.coordinates.map((ring) => ring.map(move)) } }));
+});
 on('data', 'GET', '/forecast', async ({ query }) => {
   const pollutant = str(query.pollutant) ?? 'pm25';
   if (!['pm25', 'pm10', 'naqi'].includes(pollutant))
@@ -125,7 +143,13 @@ on('data', 'GET', '/trust/sources', () => fixture<SourceStatus[]>('a_sources'));
 on('data', 'GET', '/replay/state', async () => (await db()).replay);
 on('data', 'POST', '/replay/start', async ({ body }) => {
   const s = await db();
-  s.replay = { active: true, episode_id: str(body.episode_id) ?? 'diwali_2025', clock: s.replay.clock, step_h: 1 };
+  const episodeId = str(body.episode_id) ?? 'diwali_2025';
+  const eps = await fixture<{ id: string; start_at: string }[]>('a_replay_episodes');
+  const ep = eps.find((e) => e.id === episodeId);
+  if (!ep) throw new MockHttpError(404, 'not_found', `unknown episode ${episodeId}`);
+  // Diwali starts at the detection hour so the demo incident lines up; others at their window start.
+  s.replay = { active: true, episode_id: episodeId, clock: episodeId === 'diwali_2025' ? '2025-10-20T16:30:00Z' : ep.start_at, step_h: 1 };
+  publish('data', 'replay_tick', s.replay);
   return s.replay;
 });
 on('data', 'POST', '/replay/step', async ({ body }) => {
@@ -139,6 +163,7 @@ on('data', 'POST', '/replay/step', async ({ body }) => {
 on('data', 'POST', '/replay/stop', async () => {
   const s = await db();
   s.replay = { active: false };
+  publish('data', 'replay_tick', s.replay);
   return s.replay;
 });
 
@@ -297,6 +322,7 @@ on('intel', 'GET', '/intel/metrics', () => fixture<ModelMetric[]>('b_intel_metri
 // ================================================================ helpers
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
+const round5 = (n: number) => Math.round(n * 1e5) / 1e5;
 
 // MOCK ONLY: A's engine computes NAQI. The mock converts B's Diwali PM2.5 forecast with the CPCB PM2.5
 // sub-index so the NAQI view of the demo ward is consistent with its PM2.5 view.

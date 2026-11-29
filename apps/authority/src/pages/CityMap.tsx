@@ -1,9 +1,14 @@
 // City Map (C1/C2): full-screen map, every layer, KPI strip, right drawer with provenance, one-time pulse for a
 // new incident. Primary action: "Open incident" (drawer). Bright moment: the new-hotspot pulse.
-import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useReducedMotion } from 'motion/react';
-import type { UseQueryResult } from '@tanstack/react-query';
+import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import type { Hotspot } from '@/contract/types';
+import { api, qk } from '@/lib/api/endpoints';
+import { compass, plumeFromWind } from '@/lib/geo';
+import { useReplayNow } from '@/lib/clock';
+import { cn } from '@/lib/utils';
 import { KpiTile } from '@/components/KpiTile';
 import { NaqiChip } from '@/components/NaqiChip';
 import { OriginBadge } from '@/components/OriginBadge';
@@ -14,9 +19,9 @@ import { LayerPanel } from '@/components/map/LayerPanel';
 import { MapDrawer } from '@/components/map/MapDrawer';
 import { LAYERS, type LayerId, type LayerStatus, type Selection } from '@/components/map/layers';
 import type { CityMapData } from '@/components/map/CityMapCanvas';
-import { useAirWards, useFeatures, useFires, useGrid, useHotspots, useIncidents, useStations, useWardName, useWards, useWindField } from '@/lib/api/hooks';
-import { ageLabel, ageMinutes } from '@/lib/format';
-import { bandFor } from '@/lib/naqi';
+import { useAirWards, useFeatures, useFires, useGrid, useHotspots, useIncident, useIncidents, useStations, useWardName, useWards, useWindField } from '@/lib/api/hooks';
+import { ageLabel, ageMinutes, fmt, fmtTime } from '@/lib/format';
+import { bandFor, bandForConcentration } from '@/lib/naqi';
 import { usePulse } from '@/lib/notifications';
 
 const CityMapCanvas = lazy(() => import('@/components/map/CityMapCanvas'));
@@ -48,8 +53,9 @@ export default function CityMap() {
   const wind = useWindField(visible.wind);
   const industrial = useFeatures('industrial', visible.industrial);
   const construction = useFeatures('construction', visible.construction);
-  const school = useFeatures('school', visible.school);
-  const hospital = useFeatures('hospital', visible.hospital);
+  const school = useFeatures('school', visible.school || visible.buffers);
+  const hospital = useFeatures('hospital', visible.hospital || visible.buffers);
+  const replayNow = useReplayNow();
 
   const wardNaqi = useMemo(() => new Map(airWards.data?.map((w) => [w.ward_id, w.naqi])), [airWards.data]);
   const openIncidents = useMemo(() => incidents.data?.filter((i) => OPEN.includes(i.status)) ?? [], [incidents.data]);
@@ -57,16 +63,72 @@ export default function CityMap() {
     () => ({ industrial: industrial.data, construction: construction.data, school: school.data, hospital: hospital.data }),
     [industrial.data, construction.data, school.data, hospital.data],
   );
+  // ---- C11: hotspot movement — a snapshot per replay hour, scrubbed with a slider.
+  const [history, setHistory] = useState<{ clock: string; hotspots: Hotspot[] }[]>([]);
+  const [at, setAt] = useState<number | null>(null);
+  useEffect(() => {
+    if (!hotspots.data) return;
+    const clock = replayNow !== undefined ? new Date(replayNow).toISOString() : new Date().toISOString();
+    setHistory((h) => (h.at(-1)?.clock === clock ? [...h.slice(0, -1), { clock, hotspots: hotspots.data }] : [...h, { clock, hotspots: hotspots.data }].slice(-24)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hotspots.data]);
+  const idx = at === null ? history.length - 1 : Math.min(at, history.length - 1);
+  const shownHotspots = history[idx]?.hotspots ?? hotspots.data;
+  const hotspotTrail = useMemo(() => {
+    const m = new Map<string, [number, number][]>();
+    for (const snap of history.slice(0, idx + 1)) for (const h of snap.hotspots) m.set(h.id, [...(m.get(h.id) ?? []), [h.centroid[1], h.centroid[0]]]);
+    return m;
+  }, [history, idx]);
+
+  // ---- C11: population per ward (exposure overlay)
+  const population = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const f of wards.data?.features ?? []) if (f.properties.population) m.set(f.properties.id, f.properties.population);
+    return m;
+  }, [wards.data]);
+
+  // ---- C10: plume cone for the newest open incident, baseline vs with the latest portfolio's actions
+  const [scenarioMode, setScenarioMode] = useState<'baseline' | 'actions'>('baseline');
+  const active = openIncidents[0];
+  const activeDetail = useIncident(visible.scenario ? active?.id : undefined);
+  const weather = useQuery({
+    queryKey: qk.weatherNow({ lat: active?.lat, lng: active?.lng }),
+    queryFn: ({ signal }) => api.weatherNow({ lat: active!.lat, lng: active!.lng }, signal),
+    enabled: visible.scenario && !!active,
+    staleTime: 5 * 60_000,
+  });
+  const plume = useMemo(() => {
+    if (!active || !weather.data) return undefined;
+    const w = weather.data;
+    const cone = plumeFromWind([active.lat, active.lng], w.wind_dir_deg, w.wind_speed_ms);
+    const pf = activeDetail.data?.investigation?.portfolios?.at(-1);
+    const reduction = pf ? Math.min(0.9, (pf.scenario.immediate.low + pf.scenario.immediate.high) / 2 / pf.scenario.baseline_pm25) : 0;
+    const after = active.peak_value * (1 - reduction);
+    return {
+      cone,
+      reduction,
+      hasActions: !!pf,
+      baselineFill: bandForConcentration('pm25', active.peak_value).fill,
+      withFill: bandForConcentration('pm25', after).fill,
+      label: `Plume, next 3 h (display estimate): wind ${fmt(w.wind_speed_ms, 1)} m/s from ${compass(w.wind_dir_deg)} · PM2.5 ${fmt(active.peak_value)} µg/m³ at the source`,
+      withLabel: `With the latest portfolio (under assumptions): about ${fmt(after)} µg/m³ at the source, ${Math.round(reduction * 100)} % lower`,
+    };
+  }, [active, weather.data, activeDetail.data]);
+
   const data: CityMapData = {
     wards: wards.data,
     wardNaqi,
     stations: stations.data,
     grid: grid.data,
-    hotspots: hotspots.data,
+    hotspots: shownHotspots,
     fires: fires.data,
     incidents: openIncidents,
     wind: wind.data,
     features,
+    plume,
+    scenarioMode: plume?.hasActions ? scenarioMode : 'baseline',
+    population,
+    hotspotTrail,
   };
 
   const status: Partial<Record<LayerId, LayerStatus>> = {
@@ -81,6 +143,9 @@ export default function CityMap() {
     stations: statusOf(stations, stations.data?.length),
     incidents: statusOf(incidents, openIncidents.length),
     wind: reduced ? { note: 'Paused: reduced motion' } : statusOf(wind),
+    scenario: !active ? { note: 'No open incident' } : statusOf(weather, plume ? 1 : undefined),
+    population: wards.isPending ? { loading: true } : population.size ? { count: population.size } : { note: 'No data' },
+    buffers: { ...statusOf(school), count: (school.data?.features.length ?? 0) + (hospital.data?.features.length ?? 0) || undefined },
   };
 
   const kpi = useMemo(() => {
@@ -177,7 +242,7 @@ export default function CityMap() {
           Ward values are {freshMin} min old{kpi?.stale ? ' and come from a saved snapshot' : ''}. The map shows the last data received.
         </StaleBanner>
       )}
-      <div className="relative min-h-[460px] flex-1 overflow-hidden" data-drawer={sel ? 'open' : undefined}>
+      <div className="relative isolate min-h-[460px] flex-1 overflow-hidden" data-drawer={sel ? 'open' : undefined}>
         {wards.isError && airWards.isError ? (
           <ErrorState
             className="p-6"
@@ -204,6 +269,42 @@ export default function CityMap() {
         )}
         {wards.isPending && <Skeleton className="absolute inset-0 z-[450] rounded-none opacity-60" />}
         <LayerPanel visible={visible} status={status} onToggle={(id, on) => setVisible((v) => ({ ...v, [id]: on }))} />
+        {visible.scenario && plume && (
+          <div className="bg-surface absolute top-3 left-1/2 z-[500] -translate-x-1/2 rounded-[6px] p-0.5 text-[13px]" role="radiogroup" aria-label="Plume scenario" data-testid="scenario-toggle">
+            {(['baseline', 'actions'] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                role="radio"
+                aria-checked={(plume.hasActions ? scenarioMode : 'baseline') === m}
+                disabled={m === 'actions' && !plume.hasActions}
+                title={m === 'actions' && !plume.hasActions ? 'Run the optimiser in Mitigation Studio first' : undefined}
+                onClick={() => setScenarioMode(m)}
+                className={cn('min-h-10 rounded-[5px] px-3 disabled:opacity-40 md:min-h-8', (plume.hasActions ? scenarioMode : 'baseline') === m ? 'bg-surface-2 text-text' : 'text-text-2 hover:text-text')}
+              >
+                {m === 'baseline' ? 'Baseline' : 'With actions'}
+              </button>
+            ))}
+          </div>
+        )}
+        {visible.hotspots && history.length > 1 && (
+          <div className="bg-surface absolute right-3 bottom-10 z-[500] w-[min(16rem,calc(100%-1.5rem))] rounded-[10px] p-3 text-[12px]" data-testid="hotspot-slider">
+            <label className="flex items-baseline justify-between gap-2">
+              <span>Hotspots over time</span>
+              <span className="tabular text-text-2">{idx === history.length - 1 ? 'now' : `${fmtTime(history[idx].clock)} IST`}</span>
+            </label>
+            <input
+              type="range"
+              min={0}
+              max={history.length - 1}
+              value={idx}
+              onChange={(e) => setAt(Number(e.target.value) === history.length - 1 ? null : Number(e.target.value))}
+              className="accent-accent mt-1 h-6 w-full"
+              aria-label="Hotspot snapshot"
+            />
+            <span className="text-text-2">{history.length} snapshots · dotted line = path</span>
+          </div>
+        )}
         <Legend />
         <MapDrawer sel={sel} incidents={incidents.data ?? []} onClose={() => select(null)} />
       </div>

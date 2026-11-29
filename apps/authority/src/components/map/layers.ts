@@ -13,7 +13,10 @@ export type LayerId =
   | 'fires'
   | 'stations'
   | 'incidents'
-  | 'wind';
+  | 'wind'
+  | 'scenario'
+  | 'population'
+  | 'buffers';
 
 export interface LayerDef {
   id: LayerId;
@@ -37,6 +40,9 @@ export const LAYERS: LayerDef[] = [
   { id: 'stations', glyph: '●', label: 'Stations', hint: 'Dashed ring = simulated', initial: true },
   { id: 'incidents', glyph: '!', label: 'Incidents', hint: 'Open incidents', initial: true },
   { id: 'wind', glyph: '≋', label: 'Wind', hint: 'Moving particles', initial: true },
+  { id: 'scenario', glyph: '◭', label: 'Plume and scenario', hint: 'Downwind cone, with or without actions', initial: false },
+  { id: 'population', glyph: '▤', label: 'Population', hint: 'People per ward (exposure)', initial: false },
+  { id: 'buffers', glyph: '◎', label: 'School and hospital buffers', hint: '500 m around each site', initial: false },
 ];
 
 export const FEATURE_LAYERS: FeatureKind[] = ['industrial', 'construction', 'school', 'hospital'];
