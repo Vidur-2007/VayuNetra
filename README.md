@@ -8,7 +8,7 @@
 
 **AI NEXTGEN Hackathon 2026 · AI-powered smart air-pollution monitoring, root-cause identification and mitigation**
 
-[**How the AI works**](#4-how-the-ai-works) · [**Measured results**](#5-our-models-and-results) · [**Screenshots**](#8-screenshots) · [**Run it**](#9-run-it-locally) · [**5-minute demo**](#10-demo-walkthrough) · [**Master spec**](docs/specs/00-MASTER-SPEC.md)
+[**How the AI works**](#4-how-the-ai-works) · [**Measured results**](#5-our-models-and-results) · [**Screenshots**](#8-screenshots) · [**Run it**](#9-run-it-locally) · [**5-minute demo**](#10-demo-walkthrough) · [**Full feature list (PDF, 345 features)**](docs/vayunetra-feature-list.pdf) · [**Master spec**](docs/specs/00-MASTER-SPEC.md)
 
 ![Python](https://img.shields.io/badge/Backend-Python%203.11%20·%20FastAPI-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/Agents-LangGraph-1C3C3C)
@@ -16,7 +16,7 @@
 ![XGBoost](https://img.shields.io/badge/Attribution-XGBoost-EB5E28)
 ![React](https://img.shields.io/badge/UI-React%2019-61DAFB?logo=react&logoColor=black)
 ![Supabase](https://img.shields.io/badge/Database-Supabase%20Postgres%20%2B%20PostGIS-3ECF8E?logo=supabase&logoColor=white)
-![Languages](https://img.shields.io/badge/Languages-English%20·%20हिन्दी%20·%20తెలుగు-2F6B4F)
+![Languages](https://img.shields.io/badge/Languages-English%20·%20Hindi%20·%20Telugu-2F6B4F)
 ![Cost](<https://img.shields.io/badge/Cost-%E2%82%B90%20(free%20tiers%20only)-brightgreen>)
 
 ![VayuNetra landing page: "The air, made visible." A 3D air sensor stands over the Hyderabad skyline; the card shows the live worst ward, Moghalpura, NAQI 153, Moderate](docs/screenshots/landing-hero.jpg)
@@ -233,6 +233,57 @@ Nine principles from our specification drove every decision:
 - **Three languages everywhere:** English, हिन्दी, తెలుగు.
 
 </details>
+
+### The full feature catalogue
+
+Before building, we planned every feature in one catalogue: [**the complete feature document (PDF, 36 pages)**](docs/vayunetra-feature-list.pdf). It was written under the project's working name, AERIS AI.
+
+The catalogue lists **345 candidate features across 22 modules**: the original 315, plus 30 added after review (module 22). Each feature has:
+- a **tier**:
+  - **MVP**: must work in the demo.
+  - **Core**: makes it an advanced prototype.
+  - **Stretch**: only if ahead of schedule.
+  - **Roadmap**: future scope, presented but not built.
+- an **owner** (Part A, B, C or D);
+- an **approach**: how it is built with free data and open-source tools.
+
+The document also covers:
+- the architecture and the agent graph;
+- the nine AI and ML models, with their inputs, outputs, methods and validation;
+- the technology stack and the screens;
+- the build roadmap and the demo flow;
+- the credibility safeguards and the trust architecture.
+
+| # | Module | Features | MVP | Core | Stretch | Roadmap |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | Real-time air quality monitoring | 1–15 | 12 | 3 | – | – |
+| 2 | Pollution source identification | 16–30 | 5 | 5 | 3 | 2 |
+| 3 | Source contribution analysis | 31–45 | 5 | 5 | 4 | 1 |
+| 4 | Hotspot detection | 46–60 | 7 | 6 | 2 | – |
+| 5 | Pollution prediction | 61–75 | 6 | 5 | 3 | 1 |
+| 6 | Weather and environmental intelligence | 76–90 | 4 | 7 | 3 | 1 |
+| 7 | Traffic and vehicular emissions | 91–105 | – | 5 | 7 | 3 |
+| 8 | Industrial pollution intelligence | 106–120 | – | 9 | 6 | – |
+| 9 | Construction and waste burning | 121–135 | 3 | 5 | 6 | 1 |
+| 10 | Satellite and remote sensing | 136–150 | 2 | 5 | 5 | 3 |
+| 11 | IoT and smart sensor network | 151–165 | 3 | 6 | 4 | 2 |
+| 12 | Anomaly and abnormal emission detection | 166–180 | 5 | 7 | 3 | – |
+| 13 | Alerts and notifications | 181–195 | 7 | 7 | – | 1 |
+| 14 | Citizen application | 196–210 | 7 | 6 | 2 | – |
+| 15 | Mitigation recommendation engine | 211–225 | 5 | 6 | 4 | – |
+| 16 | Mitigation simulation and impact | 226–240 | 9 | 4 | 1 | 1 |
+| 17 | Authority dashboard | 241–255 | 3 | 8 | 4 | – |
+| 18 | Geospatial intelligence and digital twin | 256–270 | 5 | 5 | 5 | – |
+| 19 | AI assistant and explainability | 271–285 | 7 | 6 | 1 | 1 |
+| 20 | Analytics and reporting | 286–300 | 4 | 7 | 2 | 2 |
+| 21 | Advanced AI and scalability | 301–315 | 2 | 2 | 3 | 8 |
+| 22 | v2 additions (investigation agent, replay, provenance, optimiser, DiD verification, RAG…) | 316–345 | 15 | 14 | 1 | – |
+| | **Total** | **345** | **116** | **133** | **69** | **27** |
+
+**Read this table as the plan, not as a list of finished work.** Following the document's own rule ("only Working features are claimed"), what is actually built and running is what this section describes above and what the [screenshots](#8-screenshots) show.
+
+- **Roadmap features are future scope and were not built.** Examples are federated learning, graph neural networks, SMS gateways and satellite imagery models.
+- **Some Stretch and Core features are partial or simulated.** Examples are traffic volumes and factory stacks, which are always labelled as simulated.
 
 ---
 
@@ -738,7 +789,8 @@ VayuNetra/
 ├─ e2e/                          cross-app Playwright demo path
 ├─ scripts/                      dev API launcher, Python venv setup
 ├─ starter/                      starter kits the parts were scaffolded from
-└─ docs/                         master spec, laptop specs, prompts, progress logs, contract notes, screenshots
+└─ docs/                         master spec, laptop specs, prompts, progress logs, contract notes,
+                                 feature list (PDF), screenshots
 ```
 
 **Contributing.** Issues and pull requests are welcome. Please keep to the project rules:
