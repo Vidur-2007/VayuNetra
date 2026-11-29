@@ -8,7 +8,7 @@
 
 **AI NEXTGEN Hackathon 2026 · AI-powered smart air-pollution monitoring, root-cause identification and mitigation**
 
-[**How the AI works**](#4-how-the-ai-works) · [**Measured results**](#5-our-models-and-results) · [**Screenshots**](#8-screenshots) · [**Run it**](#9-run-it-locally) · [**5-minute demo**](#10-demo-walkthrough) · [**Presentation (PDF, 15 slides)**](docs/vayunetra-presentation.pdf) · [**Full feature list (PDF, 345 features)**](docs/vayunetra-feature-list.pdf) · [**Master spec**](docs/specs/00-MASTER-SPEC.md)
+[**▶ Demo video (5 min)**](docs/VayuNetra_final.mp4) · [**How the AI works**](#4-how-the-ai-works) · [**Measured results**](#5-our-models-and-results) · [**Screenshots**](#8-screenshots) · [**Run it**](#9-run-it-locally) · [**5-minute demo**](#10-demo-walkthrough) · [**Presentation (PDF, 15 slides)**](docs/vayunetra-presentation.pdf) · [**Full feature list (PDF, 345 features)**](docs/vayunetra-feature-list.pdf) · [**Master spec**](docs/specs/00-MASTER-SPEC.md)
 
 ![Python](https://img.shields.io/badge/Backend-Python%203.11%20·%20FastAPI-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/Agents-LangGraph-1C3C3C)
@@ -644,6 +644,8 @@ npm run test:e2e -w apps/authority    # authority app end to end (mock mode)
 
 ## 10. Demo walkthrough
 
+**Watch first:** the [**5-minute demo video**](docs/VayuNetra_final.mp4) walks through VayuNetra.
+
 The demo runs in **replay mode**, so it never depends on live APIs or live LLMs. To reset to a cold start:
 
 ```bash
@@ -790,7 +792,7 @@ VayuNetra/
 ├─ scripts/                      dev API launcher, Python venv setup
 ├─ starter/                      starter kits the parts were scaffolded from
 └─ docs/                         master spec, laptop specs, prompts, progress logs, contract notes,
-                                 presentation and feature list (PDFs), screenshots
+                                 presentation and feature list (PDFs), demo video, screenshots
 ```
 
 **Contributing.** Issues and pull requests are welcome. Please keep to the project rules:
