@@ -253,7 +253,8 @@ def _brief(v: dict) -> dict:
 
 _ROUTES = [
     (re.compile(r"\bwhy\b|cause|source|reason|కారణ|क्यों|वजह", re.I), ["get_naqi", "incident_hypotheses"]),
-    (re.compile(r"forecast|tomorrow|next|later|will|రేపు|कल", re.I), ["forecast", "episode_risk"]),
+    (re.compile(r"forecast|tomorrow|next|later|will|coming|episode|expected|రేపు|రాబోయే|कल|आने वाले", re.I),
+     ["forecast", "episode_risk"]),
     (re.compile(r"fire|burn|smoke|మంట|आग", re.I), ["get_fires"]),
     (re.compile(r"rule|regulation|law|standard|limit|naaqs|grap|who", re.I), ["search_regulations"]),
 ]

@@ -213,6 +213,12 @@ def fuse(ctx: dict, extra: list[Evidence] | None = None) -> Fusion:
         b.add("timing", "timing", f"The event is at night ({h:.0f}:00 IST), when construction is usually idle.",
               ["household"], ["construction_dust"], "low", round(h, 1), "h IST")
 
+    # 4a cooking hours: household fuel use peaks 05–09 and 18–22 IST; needs a combustion signature without a NO2 rise
+    combustion = _ok(f["ratio_pm"]) and f["ratio_pm"] > 0.6 and _ok(co) and co >= 1.2
+    if not fest and combustion and (5 <= h < 9 or 18 <= h < 22) and not (_ok(no2) and no2 >= 1.2):
+        b.add("cooking_hours", "timing", f"A combustion rise at {h:.0f}:00 IST, in the morning/evening household "
+              "cooking hours, without a NO2 rise.", ["household"], [], "low", round(h, 1), "h IST", [readings_ev])
+
     # 4b off-peak: a sharp rise outside rush hours argues (weakly) against traffic
     if not rush and _ok(f["pm25_rise"]) and f["pm25_rise"] >= 1.5:
         b.add("offpeak", "timing", f"PM2.5 rose {f['pm25_rise']:g} times outside the morning and evening rush hours "
@@ -231,16 +237,18 @@ def fuse(ctx: dict, extra: list[Evidence] | None = None) -> Fusion:
     # 6 industry
     so2 = f["so2_rise"]
     ind = f["industrial_upwind"]
+    # two independent observations: the chemistry (SO2) and the land use (industry upwind)
     if _ok(so2):
-        if so2 >= 1.5 and _ok(ind) and ind >= 1:
-            b.add("industry", "land_use", f"SO2 rose {so2:g} times with {ind:g} industrial area(s) upwind within 3 km.",
-                  ["industry"], [], "high", so2, "x", [readings_ev, ins.get("features")])
-        elif so2 >= 1.5:
-            b.add("industry", "pollutant_ratio", f"SO2 rose {so2:g} times but no industrial area is upwind within 3 km.",
-                  ["industry"], [], "low", so2, "x", [readings_ev, ins.get("features")])
+        if so2 >= 1.5:
+            b.add("so2", "pollutant_ratio", f"SO2 rose {so2:g} times its baseline, a marker of fuel combustion in "
+                  "industry.", ["industry"], [], "high" if so2 >= 2 else "medium", so2, "x", [readings_ev])
         elif so2 < 1.2:
-            b.add("industry", "pollutant_ratio", f"SO2 stayed near its baseline ({so2:g} times).",
+            b.add("so2", "pollutant_ratio", f"SO2 stayed near its baseline ({so2:g} times).",
                   [], ["industry"], "medium" if _ok(ind) and ind >= 1 else "low", so2, "x", [readings_ev])
+    if _ok(ind) and ind >= 1:
+        b.add("industry_upwind", "land_use", f"{ind:g} industrial area(s) lie upwind within 3 km.",
+              ["industry"] if not (_ok(so2) and so2 < 1.2) else [], [], "medium" if _ok(so2) and so2 >= 1.5 else "low",
+              ind, "areas", [ins.get("features")])
 
     # 7 construction dust
     cons = _feature_items(ctx, "construction", 1.5)
@@ -273,15 +281,20 @@ def fuse(ctx: dict, extra: list[Evidence] | None = None) -> Fusion:
     # 9 regional transport
     rf, tkm, ws = f["regional_frac"], f["traj_km"], f["wind_speed"]
     local_traj = (ctx["trajectory"] or {}).get("local")
-    if _ok(rf) and rf >= 0.6 and local_traj is False and _ok(ws) and ws >= 1.5:
-        b.add("regional", "trajectory", f"{rf:.0%} of stations 5–15 km away also rose and the air arrived from "
-              f"{tkm:g} km away.", ["regional_transport"], ["construction_dust"], "high", rf, "share",
-              [ins.get("trajectory"), ins.get("regional")])
-    elif local_traj is True and _ok(ws) and ws < 1.5:
+    # two independent observations: neighbouring stations rose too, and the air came from far away
+    if _ok(rf) and rf >= 0.6:
+        b.add("regional", "neighbour_station", f"{rf:.0%} of stations 5–15 km away also rose: the rise is "
+              "widespread, not local.", ["regional_transport"], ["construction_dust"], "high", rf, "share",
+              [ins.get("regional")])
+    if local_traj is False and _ok(ws) and ws >= 1.5:
+        b.add("trajectory_far", "trajectory", f"The back-trajectory reaches {tkm:g} km with {ws:g} m/s winds: the "
+              "air mass came from outside the city area.", ["regional_transport"], [],
+              "medium" if _ok(rf) and rf >= 0.6 else "low", tkm, "km", [ins.get("trajectory"), ins.get("wind")])
+    if local_traj is True and _ok(ws) and ws < 1.5:
         b.add("regional", "trajectory", f"Calm wind ({ws:g} m/s) and a local back-trajectory ({tkm:g} km): the "
               "pollution built up locally.", [], ["regional_transport"], "high", tkm, "km",
               [ins.get("trajectory"), ins.get("wind")])
-    elif _ok(rf) and rf < 0.3:
+    if _ok(rf) and rf < 0.3:
         b.add("regional", "neighbour_station", f"Only {rf:.0%} of stations 5–15 km away rose: the rise is local.",
               [], ["regional_transport"], "medium", rf, "share", [ins.get("regional")])
 

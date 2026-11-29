@@ -339,8 +339,9 @@ def brief_today():
 
 @router.get("/intel/metrics")
 def intel_metrics():
+    from . import evaluation
     from .engines import attribution
-    trained = attribution.metrics()
+    trained = attribution.metrics() + evaluation.metrics()
     have = {(m["model"], m["metric"]) for m in trained}
     rows = trained + [m for m in store.metrics if (m["model"], m["metric"]) not in have]
     return out(S.ModelMetric, rows)
