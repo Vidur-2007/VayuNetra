@@ -16,7 +16,7 @@
 ![XGBoost](https://img.shields.io/badge/Attribution-XGBoost-EB5E28)
 ![React](https://img.shields.io/badge/UI-React%2019-61DAFB?logo=react&logoColor=black)
 ![Supabase](https://img.shields.io/badge/Database-Supabase%20Postgres%20%2B%20PostGIS-3ECF8E?logo=supabase&logoColor=white)
-![Languages](https://img.shields.io/badge/Languages-English%20·%20हिन्दी%20·%20తెలుగు-2F6B4F)
+![Languages](https://img.shields.io/badge/Languages-English%20·%20Hindi%20·%20Telugu-2F6B4F)
 ![Cost](<https://img.shields.io/badge/Cost-%E2%82%B90%20(free%20tiers%20only)-brightgreen>)
 
 ![VayuNetra landing page: "The air, made visible." A 3D air sensor stands over the Hyderabad skyline; the card shows the live worst ward, Moghalpura, NAQI 153, Moderate](docs/screenshots/landing-hero.jpg)
