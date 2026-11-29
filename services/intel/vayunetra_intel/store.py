@@ -60,6 +60,7 @@ class StubStore:
             self.event_ids: dict[str, list[str]] = {}          # incident id -> PollutionEvent ids merged into it
             self.graph_assignments: dict[str, list[dict]] = {}  # investigation id -> reporter's assignments
             self.last_push: dict[str, dict] = {}               # alert id -> web push result
+            self.approval_clock: dict[str, datetime] = {}      # incident id -> (virtual) time of approval
 
     # ---------- runs
     def _rewrite(self, obj: Any, inc_id: str, inv_id: str) -> Any:
@@ -126,7 +127,12 @@ class StubStore:
         return inc, True
 
     def approve(self, inc: dict, portfolio_id: str, note: str | None) -> dict:
+        from . import ports
         from .agents import runs
+        try:
+            self.approval_clock[inc["id"]] = ports.replay_clock()
+        except Exception:          # noqa: BLE001
+            self.approval_clock[inc["id"]] = datetime.now(timezone.utc)
         if runs.attach(inc["investigation_id"], inc["id"]):
             inv = self.investigations[inc["investigation_id"]]
             pf = next(p for p in inv.get("portfolios", []) if p["id"] == portfolio_id)

@@ -194,10 +194,22 @@ def optimise(body: S.OptimiseRequest):
 # ---------- verification
 @router.get("/verification/{incident_id}")
 def verification(incident_id: str):
-    _incident(incident_id)
-    v = store.verifications.get(incident_id)
-    if v is None:
-        raise err(404, "no_verification", "No verification yet: actions need post-action data first")
+    """B14: DiD against the best-matched control ward, bootstrap CI, before/after curves, explicit warnings."""
+    from .agents.verification import verify_incident
+    inc = _incident(incident_id)
+    if inc["status"] not in ("action_assigned", "verifying", "closed"):
+        raise err(404, "no_verification", "No verification yet: actions must be assigned first",
+                  {"status": inc["status"]})
+    try:
+        v = verify_incident(inc, store)
+    except Exception as e:          # noqa: BLE001 — not enough data yet
+        v = store.verifications.get(incident_id)
+        if v is None:
+            raise err(404, "no_verification", "Not enough readings before and after the actions yet",
+                      {"reason": str(e)[:200]})
+    store.verifications[incident_id] = v
+    if inc["status"] == "action_assigned":
+        store.set_status(inc, "verifying")
     return out(S.Verification, v)
 
 

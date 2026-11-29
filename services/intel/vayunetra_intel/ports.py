@@ -176,6 +176,9 @@ class StubPorts:
     def replay_clock(self) -> datetime:
         return parse_dt(self._raw("replay_clock")["clock"])
 
+    def ward_ids(self, lat: float | None = None, lng: float | None = None) -> list[str]:
+        return sorted(k for k in self._raw("ward_series") if not k.startswith("_")) + ["kukatpally"]
+
     def _last_hours(self, rows: list[Reading], hours: int) -> list[Reading]:
         clock = self.replay_clock()
         out = []
@@ -282,6 +285,21 @@ class Http81Ports:
         # Not in §8.1: A's additive /trend/weather-normalised (A16).
         rows = self._get("/trend/weather-normalised", ward_id=ward_id, pollutant=pollutant, hours=hours)
         return [ForecastPoint.model_validate(p) for p in rows]
+
+    def ward_ids(self, lat: float | None = None, lng: float | None = None, limit: int = 20,
+                 exclude_km: float = 3.0) -> list[str]:
+        """Candidate comparison wards from A's /meta/wards: the `limit` nearest, skipping neighbours within
+        `exclude_km` (they may share the treatment's effect)."""
+        fc = self._get("/meta/wards")
+        wards = []
+        for f in fc.get("features", []):
+            p = f.get("properties") or {}
+            c = p.get("centroid")
+            if p.get("id") and c:
+                d = haversine_km(lat, lng, c[1], c[0]) if lat is not None else 0.0
+                if lat is None or d >= exclude_km:
+                    wards.append((d, p["id"]))
+        return [w for _, w in sorted(wards)[:limit]]
 
     def replay_clock(self) -> datetime:
         st = self._get("/replay/state")
@@ -441,6 +459,10 @@ class InprocPorts:
     def weather_normalised(self, ward_id, pollutant, hours):
         return [_to_model(ForecastPoint, p) for p in self._call("weather_normalised", ward_id, pollutant, hours)]
 
+    def ward_ids(self, lat=None, lng=None):
+        fn = getattr(self.impl, "ward_ids", None)
+        return list(fn()) if fn else []
+
     def replay_clock(self):
         dt = self._call("replay_clock")
         return dt if isinstance(dt, datetime) else parse_dt(str(dt))
@@ -518,3 +540,11 @@ def weather_normalised(ward_id: str, pollutant: str, hours: int) -> list[Forecas
 
 def replay_clock() -> datetime:
     return get_ports().replay_clock()
+
+
+def ward_ids(lat: float | None = None, lng: float | None = None) -> list[str]:
+    """B-internal helper (not a §9.2 port): candidate wards for verification's comparison-ward matching."""
+    try:
+        return get_ports().ward_ids(lat, lng)
+    except Exception:          # noqa: BLE001
+        return []

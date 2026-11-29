@@ -55,6 +55,13 @@ Heartbeat on every stream: an SSE comment `: heartbeat` every 15 s (and one on c
 - The `report_ready` step output says whether the plan and each translation came from the LLM or the template.
 - Assignments (`asg_<incident>_<n>`) are created for the approved portfolio, the incident becomes `action_assigned`, and an `alert_created` event fires on `/api/intel/stream`.
 
+## Verification (B14)
+
+`GET /api/verification/{incident_id}` is computed live once actions are assigned. Before that it returns 404 `no_verification`. The first call moves the incident from `action_assigned` to `verifying`.
+- `effect` is in µg/m³ PM2.5; negative means improvement. `ci_low`/`ci_high` are the 95 % bootstrap interval.
+- `before`/`after` are hourly points: `observed` is the treated ward, and `p10/p50/p90` is the counterfactual built from the control ward. `horizon_h` is hours relative to when the actions took effect (negative before).
+- Always show `warnings`. They state when the result is weak (no control, short post period, replay data, interval includes zero).
+
 ## Verifier (B10)
 
 The `verifier_decision` step output is `{ok, sufficient, problems[], rejected[{source, rank, kinds, reason}], kept[], text_problems, loop, action}`. `action` is one of `loop`, `accept`, `accept_after_rejections`, `accept_with_fallback`, `no_hypothesis_met_the_evidence_bar`. Rejected hypotheses are removed from `Investigation.hypotheses`, which are re-ranked from 1. Show `rejected` in the Command Center as "not enough independent evidence".
