@@ -16,7 +16,7 @@ export function ProvenanceChip({ p, now, className }: { p: Provenance; now?: num
       <Popover.Trigger
         data-testid="provenance-chip"
         className={cn(
-          'bg-surface-2 hover:bg-line inline-flex min-h-11 md:min-h-7 max-w-full flex-wrap items-center gap-x-1.5 rounded-[6px] px-2 py-1 text-left text-[12px] leading-4 transition-colors',
+          'bg-surface-2 hover:bg-line inline-flex min-h-11 md:min-h-7 max-w-full flex-wrap items-center gap-x-1.5 rounded-[10px] px-2 py-1 text-left text-[12px] leading-4 transition-colors',
           className,
         )}
       >
@@ -32,7 +32,7 @@ export function ProvenanceChip({ p, now, className }: { p: Provenance; now?: num
         {p.stale && <span className="text-text whitespace-nowrap">· Stale</span>}
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content sideOffset={6} align="start" className="bg-surface-2 text-text z-50 w-72 rounded-[10px] p-4 text-[13px] leading-5 outline-none">
+        <Popover.Content sideOffset={6} align="start" className="bg-surface-2 text-text z-50 w-72 rounded-[18px] p-4 text-[13px] leading-5 outline-none">
           <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
             <dt className="text-text-2">Origin</dt>
             <dd>

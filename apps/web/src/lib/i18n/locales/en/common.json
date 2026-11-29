@@ -10,26 +10,167 @@
     "landing": "Home"
   },
   "landing": {
-    "headline": "Know your air. Know why. Know what to do.",
-    "subhead": "Live pollution monitoring, root-cause investigation and mitigation for Hyderabad.",
+    "subhead": "VayuNetra reads Hyderabad's air every hour, traces pollution to where it came from, and tells you when it is safe to step out.",
+    "cta_street": "Check my street",
     "cta_open_map": "Open the city map",
     "cta_open_app": "Open VayuNetra",
-    "sections": {
-      "what_title": "What is the air like",
-      "where_title": "Where are the hotspots",
-      "why_title": "Why is it happening",
-      "next_title": "What happens next",
-      "do_title": "What should we do"
+    "open_app": "Open the app",
+    "nav": {
+      "label": "Main",
+      "how": "How it works",
+      "street": "Your street",
+      "report": "Report smoke"
+    },
+    "statement": {
+      "p1": "We read the air on every street,",
+      "p2": "trace it back to the source,",
+      "p3": "and help clear it before it reaches you."
+    },
+    "morph": {
+      "side": "PM2.5 is thirty times thinner than a hair. It drifts across wards, settles over the city, and ends up in the people breathing it.",
+      "l1": "Smog has no edges.",
+      "l2": "It settles on a city.",
+      "l3": "Then it settles in us.",
+      "l4": "Until someone acts."
+    },
+    "story": {
+      "title": "One reading, start to finish",
+      "steps_label": "Steps",
+      "monitor": {
+        "k": "Monitor",
+        "d": "Ground stations, satellite-based CAMS and weather give every ward a reading each hour. Stuck sensors and bad values are flagged before anyone sees them."
+      },
+      "trace": {
+        "k": "Trace",
+        "d": "Wind, fires and land use point to the likely sources. Every hypothesis carries its evidence and a confidence, never a single name."
+      },
+      "forecast": {
+        "k": "Forecast",
+        "d": "The hours ahead, ward by ward, with a range showing how sure the model is."
+      },
+      "act": {
+        "k": "Act",
+        "d": "Officers get a ranked plan that fits the budget: water the sites, divert trucks, pause the burning. A person approves it."
+      },
+      "verify": {
+        "k": "Verify",
+        "d": "Afterwards the ward is compared with similar wards that had no action. If it did not work, we say so."
+      },
+      "chips": {
+        "monitor": "City NAQI {{value}} · {{band}}",
+        "trace": "Hotspots now: {{count}}",
+        "forecast": "Peak {{hour}} · NAQI {{value}}",
+        "act": "A person approves every plan",
+        "verify": "Checked against control wards"
+      }
+    },
+    "street": {
+      "title": "Your street, right now",
+      "body": "Pick a ward and what you are planning. We check the forecast and tell you the best time to go.",
+      "place": "Ward",
+      "activity": "Activity",
+      "when": "When",
+      "at_hour": "NAQI forecast for that hour",
+      "best": "Best two hours:",
+      "alerts_cta": "Get alerts for this ward",
+      "acts": {
+        "walk": "Walk",
+        "run": "Run",
+        "commute": "Commute",
+        "school": "School run"
+      },
+      "advice_ok": "{{hour}} is fine for a {{act}} in {{place}}.",
+      "advice_move": "Move your {{act}} to {{hour}}. The air is about {{pct}}% cleaner then.",
+      "advice_none": "No good window in {{place}} in the next day. Keep it short, or stay indoors.",
+      "loading": "Loading the forecast…",
+      "unavailable": "No forecast for this ward right now.",
+      "map_label": "Map of Hyderabad wards coloured by current NAQI",
+      "source_note": "From VayuNetra's NAQI forecast for the next 24 hours."
+    },
+    "people": {
+      "title": "Made for the people who breathe it",
+      "body": "Alerts in English, తెలుగు and हिन्दी. Nobody needs to read a chart.",
+      "c1": {
+        "t": "The 7 am walk moves to 6",
+        "d": "A nudge when the next hours look bad, with a better time to go."
+      },
+      "c2": {
+        "t": "Plan the school run",
+        "d": "Save your child's school and route. You hear when the trip looks bad, before you leave."
+      },
+      "c3": {
+        "t": "Every report gets a reply",
+        "d": "Report burning or dust. It reaches the ward officer, and you can follow what was done."
+      }
+    },
+    "nums": {
+      "wards": "GHMC wards covered",
+      "horizon": "hours forecast ahead",
+      "sources": "open data sources",
+      "langs": "languages for alerts"
     },
     "portals": {
       "citizen": "Citizen",
       "citizen_desc": "My air, alerts and reports",
       "authority": "Authority",
+      "authority_title": "For ward officers",
       "authority_desc": "Investigation and mitigation command centre"
+    },
+    "cta": {
+      "title": "Smell smoke? Tell us where",
+      "body": "A street name or landmark is enough. You can add a photo on the next screen.",
+      "label": "Street or landmark",
+      "placeholder": "e.g. behind Ameerpet metro, garbage burning",
+      "send": "Send",
+      "note": "Your report goes to the ward officer, and you can follow it in the app."
     },
     "footer": {
       "sources": "Data sources",
-      "simulated_note": "Simulated and replayed data is always labelled."
+      "simulated_note": "Simulated and replayed data is always labelled.",
+      "pilot": "Hyderabad pilot"
+    },
+    "track": {
+      "h1_1": "The air,",
+      "h1_2": "made visible.",
+      "note": "The haze over Hyderabad has a source. VayuNetra reads it ward by ward, then shows who needs to act and when.",
+      "note_hint": "Move across the city to see it on a clear day",
+      "card_label": "Worst ward right now",
+      "card_loading": "Loading live readings…",
+      "card_peak": "{{band}} · peak around {{hour}}",
+      "card_best": "{{band}} · best hour {{hour}}",
+      "cycle": "update",
+      "sensor_label": "A white VayuNetra air sensor whose ring shows the air quality band",
+      "sense_1": "Five things in the air,",
+      "sense_2": "read every hour",
+      "sense_3": "Each one points to a different source.",
+      "p_pm25": "Fine dust that reaches the lungs",
+      "p_pm10": "Road and construction dust",
+      "p_no2": "Traffic exhaust",
+      "p_so2": "Industrial chimneys",
+      "p_o3": "Sunlight on exhaust",
+      "phone_label": "Phone showing the same air alert in three languages",
+      "now": "now",
+      "alert": "{{ward}}: air turns {{band}} around {{peak}}. Go out at {{best}} instead.",
+      "alert_none": "{{ward}}: no forecast right now. Check the app before you go out.",
+      "tell_1": "It tells people,",
+      "tell_2": "in their language",
+      "tell_3": "A short warning before the air turns, with a better time to go out. English, తెలుగు and हिन्दी.",
+      "final_1": "Every street, watched.",
+      "final_2": "Every source, named.",
+      "index_label": "Chapters",
+      "idx_air": "The air",
+      "idx_reads": "What it reads",
+      "idx_alerts": "Alerts",
+      "idx_source": "The source"
+    },
+    "sheet": {
+      "badge": "Hyderabad pilot · every GHMC ward",
+      "quote_1": "You can't clear what you can't see.",
+      "quote_2": "So we made it visible.",
+      "about": "Air quality monitoring, source finding and action plans for Indian cities.",
+      "product": "Product",
+      "city": "Pilot",
+      "langs": "English · తెలుగు · हिन्दी"
     }
   },
   "onboarding": {

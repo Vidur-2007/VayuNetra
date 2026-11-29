@@ -7,6 +7,7 @@ import { Providers } from './providers';
 import { MockFallbackBadge } from '@/lib/api/MockFallbackBadge';
 import { LoadingSkeleton } from '@/design/components/StateViews';
 import { InstallBanner } from '@/design/components/InstallBanner';
+import { AppTopBar } from '@/design/components/AppTopBar';
 
 const Landing = lazy(() => import('@/pages/Landing'));
 const Welcome = lazy(() => import('@/pages/Welcome'));
@@ -31,6 +32,7 @@ function AnimatedRoutes() {
   return (
     <>
       {isCitizenApp && <InstallBanner />}
+      {isCitizenApp && <AppTopBar />}
       <AnimatePresence mode="wait" initial={false}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Landing />} />

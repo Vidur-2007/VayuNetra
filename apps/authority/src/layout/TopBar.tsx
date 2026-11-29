@@ -47,7 +47,7 @@ function Notifications() {
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={6} className="bg-surface-2 text-text z-50 w-[min(22rem,calc(100vw-1rem))] rounded-[10px] p-2 outline-none">
+        <Popover.Content align="end" sideOffset={6} className="bg-surface-2 text-text z-50 w-[min(22rem,calc(100vw-1rem))] rounded-[18px] p-2 outline-none">
           <p className="px-2 py-1.5 text-[13px] font-medium">{t('shell.notifications')}</p>
           {items.length === 0 ? (
             <p className="text-text-2 px-2 py-4 text-[13px]">{t('shell.no_notifications')}</p>
@@ -67,7 +67,7 @@ function Notifications() {
                   <li key={n.id}>
                     {n.href ? (
                       <Popover.Close asChild>
-                        <Link to={n.href} className="hover:bg-line block rounded-[6px] px-2 py-2">
+                        <Link to={n.href} className="hover:bg-line block rounded-[10px] px-2 py-2">
                           {body}
                         </Link>
                       </Popover.Close>
@@ -96,7 +96,7 @@ export function TopBar({ onSearch, onMenu }: { onSearch: () => void; onMenu: () 
         type="button"
         onClick={onSearch}
         data-testid="search-trigger"
-        className="bg-surface-2 text-text-2 hover:text-text flex h-11 min-w-0 flex-1 items-center gap-2 rounded-[6px] px-3 text-[14px] md:h-9 md:max-w-sm"
+        className="bg-surface-2 text-text-2 hover:text-text flex h-11 min-w-0 flex-1 items-center gap-2 rounded-[10px] px-3 text-[14px] md:h-9 md:max-w-sm"
       >
         <Search className="size-4 shrink-0" aria-hidden />
         <span className="truncate">

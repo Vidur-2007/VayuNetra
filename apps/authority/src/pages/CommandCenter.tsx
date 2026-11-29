@@ -141,7 +141,7 @@ export default function CommandCenter() {
 
       {streamStatus === 'offline' && <StaleBanner className="mb-4">Live updates paused. Showing the {steps.length} steps received so far.</StaleBanner>}
       {inc.status === 'dismissed' && (
-        <div className="bg-surface-2 mb-4 rounded-[6px] px-3 py-2 text-[14px]" role="status">
+        <div className="bg-surface-2 mb-4 rounded-[10px] px-3 py-2 text-[14px]" role="status">
           Dismissed{dismissedReason ? `: ${dismissedReason}` : ''}.
         </div>
       )}
@@ -159,7 +159,7 @@ export default function CommandCenter() {
       ) : (
         <>
           <div className="grid gap-4 lg:grid-cols-[minmax(300px,420px)_1fr]">
-            <section aria-labelledby="graph-title" className="bg-surface rounded-[10px] p-4">
+            <section aria-labelledby="graph-title" className="bg-surface rounded-[18px] p-4">
               <div className="flex items-baseline justify-between gap-3">
                 <h2 id="graph-title" className="text-[20px] leading-7 font-semibold">
                   Agents
@@ -174,7 +174,7 @@ export default function CommandCenter() {
               <p className="text-text-2 mt-2 text-[12px]">○ not started · ◐ running · ✓ done · ◇ waiting for you · ✗ failed. Select an agent to filter the feed.</p>
             </section>
 
-            <section aria-labelledby="feed-title" className="bg-surface min-w-0 rounded-[10px] p-4">
+            <section aria-labelledby="feed-title" className="bg-surface min-w-0 rounded-[18px] p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 id="feed-title" className="text-[20px] leading-7 font-semibold">
                   Live feed
@@ -184,7 +184,7 @@ export default function CommandCenter() {
                 </span>
               </div>
               {filter && (
-                <button type="button" onClick={() => setFilter(null)} className="bg-surface-2 hover:bg-line mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-[6px] px-2 text-[13px] md:min-h-8">
+                <button type="button" onClick={() => setFilter(null)} className="bg-surface-2 hover:bg-line mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-2 text-[13px] md:min-h-8">
                   {LABEL.get(filter)} only <X className="size-3.5" aria-label="Show all agents" />
                 </button>
               )}
@@ -198,7 +198,7 @@ export default function CommandCenter() {
             </section>
           </div>
 
-          <section aria-labelledby="hyp-title" className="bg-surface mt-4 rounded-[10px] p-4" data-testid="hypotheses-section">
+          <section aria-labelledby="hyp-title" className="bg-surface mt-4 rounded-[18px] p-4" data-testid="hypotheses-section">
             <h2 id="hyp-title" className="text-[20px] leading-7 font-semibold">
               Probable sources
             </h2>

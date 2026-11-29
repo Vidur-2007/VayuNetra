@@ -47,7 +47,7 @@ export function ErrorState({ error, onRetry, title = 'Could not load this', clas
 
 export function StaleBanner({ children, className }: { children?: ReactNode; className?: string }) {
   return (
-    <div role="status" data-testid="state-stale" className={cn('bg-surface-2 flex items-center gap-2 rounded-[6px] px-3 py-2 text-[13px] leading-5', className)}>
+    <div role="status" data-testid="state-stale" className={cn('bg-surface-2 flex items-center gap-2 rounded-[10px] px-3 py-2 text-[13px] leading-5', className)}>
       <Clock className="text-text-2 size-4 shrink-0" aria-hidden />
       <span>{children ?? 'Showing the last saved data: the live source is not answering.'}</span>
     </div>

@@ -72,14 +72,14 @@ function JsonToggles({ input, output }: { input: unknown; output: unknown }) {
             type="button"
             aria-expanded={open === k}
             onClick={() => setOpen((o) => (o === k ? null : k))}
-            className={cn('text-text-2 hover:text-text hover:bg-surface-2 min-h-11 rounded-[6px] px-2 text-[12px] md:min-h-7 md:px-1.5', open === k && 'bg-surface-2 text-text')}
+            className={cn('text-text-2 hover:text-text hover:bg-surface-2 min-h-11 rounded-[10px] px-2 text-[12px] md:min-h-7 md:px-1.5', open === k && 'bg-surface-2 text-text')}
           >
             {k === 'input' ? 'Input' : 'Output'} {open === k ? '▴' : '▾'}
           </button>
         ))}
       </span>
       {open && (
-        <pre className="bg-bg tabular mt-1 max-h-48 w-full basis-full overflow-auto rounded-[6px] p-2 text-[12px] leading-5 whitespace-pre-wrap">
+        <pre className="bg-bg tabular mt-1 max-h-48 w-full basis-full overflow-auto rounded-[10px] p-2 text-[12px] leading-5 whitespace-pre-wrap">
           {JSON.stringify(open === 'input' ? input : output, null, 2)}
         </pre>
       )}
@@ -136,7 +136,7 @@ export function StepFeed({ steps, filter, evidence, onEvidence }: Props) {
               initial="initial"
               animate="animate"
               data-kind={s.kind}
-              className={cn('border-line grid grid-cols-[4.25rem_1fr] gap-x-3 border-b py-1.5 text-[13px] leading-5 last:border-0', important && 'bg-surface-2/60 -mx-2 rounded-[6px] border-0 px-2')}
+              className={cn('border-line grid grid-cols-[4.25rem_1fr] gap-x-3 border-b py-1.5 text-[13px] leading-5 last:border-0', important && 'bg-surface-2/60 -mx-2 rounded-[10px] border-0 px-2')}
             >
               <span className="tabular text-text-2 pt-px text-[12px]">{fmtTime(s.at, { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
               <div className="min-w-0">
@@ -163,7 +163,7 @@ export function StepFeed({ steps, filter, evidence, onEvidence }: Props) {
                           key={id}
                           type="button"
                           onClick={() => onEvidence(id)}
-                          className="bg-bg hover:bg-line min-h-11 rounded-[6px] px-2 text-left text-[12px] transition-colors md:min-h-7"
+                          className="bg-bg hover:bg-line min-h-11 rounded-[10px] px-2 text-left text-[12px] transition-colors md:min-h-7"
                           title={ev?.summary}
                         >
                           <span className="tabular">{id}</span>

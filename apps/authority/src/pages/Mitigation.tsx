@@ -49,7 +49,7 @@ function PickIncident() {
               .filter((i) => i.investigation_id && i.status !== 'dismissed')
               .map((i) => (
                 <li key={i.id}>
-                  <Link to={`/mitigation/${i.id}`} className="bg-surface hover:bg-surface-2 flex flex-wrap items-baseline justify-between gap-2 rounded-[10px] px-4 py-3 transition-colors">
+                  <Link to={`/mitigation/${i.id}`} className="bg-surface hover:bg-surface-2 flex flex-wrap items-baseline justify-between gap-2 rounded-[18px] px-4 py-3 transition-colors">
                     <span className="font-medium">
                       {POLLUTANT_LABEL[i.pollutant]} {i.kind} · {wardName(i.ward_id)}
                     </span>
@@ -187,7 +187,7 @@ function Studio({ id }: { id: string }) {
         }
       />
       {approved && (
-        <div role="status" className="bg-surface-2 mb-4 rounded-[6px] px-3 py-2 text-[14px]">
+        <div role="status" className="bg-surface-2 mb-4 rounded-[10px] px-3 py-2 text-[14px]">
           A portfolio is approved and its actions are assigned. You can still explore scenarios.{' '}
           <Link className="text-accent hover:underline" to="/incidents">
             Open Incident Command
@@ -208,7 +208,7 @@ function Studio({ id }: { id: string }) {
       ) : (
         <>
           {/* Budget on top */}
-          <section aria-label="Budget and optimiser" className="bg-surface mb-4 flex flex-wrap items-end gap-4 rounded-[10px] p-4">
+          <section aria-label="Budget and optimiser" className="bg-surface mb-4 flex flex-wrap items-end gap-4 rounded-[18px] p-4">
             <label className="grid gap-1 text-[13px]">
               <span className="text-text-2">Budget</span>
               <span className="flex items-center gap-2">
@@ -219,7 +219,7 @@ function Studio({ id }: { id: string }) {
                   min={0}
                   step={25000}
                   onChange={(e) => setBudget(Math.max(0, Number(e.target.value)))}
-                  className="tabular bg-bg border-line h-10 w-32 rounded-[6px] border px-2 text-right md:h-8"
+                  className="tabular bg-bg border-line h-10 w-32 rounded-[10px] border px-2 text-right md:h-8"
                   data-testid="budget-input"
                   aria-label="Budget in rupees (number)"
                 />
@@ -227,7 +227,7 @@ function Studio({ id }: { id: string }) {
             </label>
             <label className="grid gap-1 text-[13px]">
               <span className="text-text-2">Max lead time</span>
-              <select value={lead} onChange={(e) => setLead(Number(e.target.value))} className="bg-bg border-line h-10 rounded-[6px] border px-2 md:h-8" data-testid="lead-input">
+              <select value={lead} onChange={(e) => setLead(Number(e.target.value))} className="bg-bg border-line h-10 rounded-[10px] border px-2 md:h-8" data-testid="lead-input">
                 {[1, 2, 3, 4, 6, 12, 24].map((h) => (
                   <option key={h} value={h}>
                     {h} h
@@ -237,7 +237,7 @@ function Studio({ id }: { id: string }) {
             </label>
             <label className="grid gap-1 text-[13px]">
               <span className="text-text-2">Objective</span>
-              <select value={objective} onChange={(e) => setObjective(e.target.value as Objective)} className="bg-bg border-line h-10 rounded-[6px] border px-2 md:h-8">
+              <select value={objective} onChange={(e) => setObjective(e.target.value as Objective)} className="bg-bg border-line h-10 rounded-[10px] border px-2 md:h-8">
                 <option value="reduction">{objectiveLabel('reduction')}</option>
                 <option value="protected_exposure">{objectiveLabel('protected_exposure')}</option>
               </select>
@@ -251,7 +251,7 @@ function Studio({ id }: { id: string }) {
                 : 'The optimiser uses the catalogue assumptions. Edit any action below and the next run uses your values.'}
             </p>
             {optimise.isError && (
-              <p role="alert" className="bg-surface-2 basis-full rounded-[6px] px-3 py-2 text-[13px]" data-testid="optimiser-error">
+              <p role="alert" className="bg-surface-2 basis-full rounded-[10px] px-3 py-2 text-[13px]" data-testid="optimiser-error">
                 {errorMessage(optimise.error)}
               </p>
             )}
@@ -260,7 +260,7 @@ function Studio({ id }: { id: string }) {
           <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             {/* Left: sources and actions */}
             <div className="grid min-w-0 content-start gap-4">
-              <section aria-labelledby="src-title" className="bg-surface rounded-[10px] p-4">
+              <section aria-labelledby="src-title" className="bg-surface rounded-[18px] p-4">
                 <h2 id="src-title" className="text-[20px] leading-7 font-semibold">
                   Reduce each probable source
                 </h2>
@@ -292,7 +292,7 @@ function Studio({ id }: { id: string }) {
                 </ul>
               </section>
 
-              <section aria-labelledby="act-title" className="bg-surface min-w-0 rounded-[10px] p-4">
+              <section aria-labelledby="act-title" className="bg-surface min-w-0 rounded-[18px] p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2 id="act-title" className="text-[20px] leading-7 font-semibold">
                     Actions
@@ -338,12 +338,12 @@ function Studio({ id }: { id: string }) {
 
             {/* Right: scenario, outputs, portfolios, approval */}
             <div className="grid min-w-0 content-start gap-4">
-              <section aria-labelledby="sc-title" className="bg-surface rounded-[10px] p-4">
+              <section aria-labelledby="sc-title" className="bg-surface rounded-[18px] p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2 id="sc-title" className="text-[20px] leading-7 font-semibold">
                     Scenario
                   </h2>
-                  <div role="radiogroup" aria-label="Scenario shown" className="bg-surface-2 inline-flex rounded-[6px] p-0.5 text-[13px]">
+                  <div role="radiogroup" aria-label="Scenario shown" className="bg-surface-2 inline-flex rounded-[10px] p-0.5 text-[13px]">
                     {(['manual', 'a', 'b'] as const).map((v) => {
                       const disabled = (v === 'a' && !pA) || (v === 'b' && !pB);
                       return (
@@ -388,7 +388,7 @@ function Studio({ id }: { id: string }) {
               )}
 
               {(pA || pB) && (
-                <section aria-labelledby="pf-title" className="bg-surface grid gap-3 rounded-[10px] p-4" data-testid="portfolios">
+                <section aria-labelledby="pf-title" className="bg-surface grid gap-3 rounded-[18px] p-4" data-testid="portfolios">
                   <h2 id="pf-title" className="text-[20px] leading-7 font-semibold">
                     Portfolios
                   </h2>
@@ -405,13 +405,13 @@ function Studio({ id }: { id: string }) {
                           min={0}
                           step={25000}
                           onChange={(e) => setBudgetB(Math.max(0, Number(e.target.value)))}
-                          className="tabular bg-bg border-line h-10 w-32 rounded-[6px] border px-2 text-right md:h-8"
+                          className="tabular bg-bg border-line h-10 w-32 rounded-[10px] border px-2 text-right md:h-8"
                           data-testid="budget-b"
                         />
                       </label>
                       <label className="grid gap-1 text-[13px]">
                         <span className="text-text-2">Objective B</span>
-                        <select value={objectiveB} onChange={(e) => setObjectiveB(e.target.value as Objective)} className="bg-bg border-line h-10 rounded-[6px] border px-2 md:h-8">
+                        <select value={objectiveB} onChange={(e) => setObjectiveB(e.target.value as Objective)} className="bg-bg border-line h-10 rounded-[10px] border px-2 md:h-8">
                           <option value="reduction">{objectiveLabel('reduction')}</option>
                           <option value="protected_exposure">{objectiveLabel('protected_exposure')}</option>
                         </select>
@@ -426,7 +426,7 @@ function Studio({ id }: { id: string }) {
               )}
 
               {/* C6: approval */}
-              <section aria-labelledby="ap-title" className="bg-surface rounded-[10px] p-4" data-testid="approval">
+              <section aria-labelledby="ap-title" className="bg-surface rounded-[18px] p-4" data-testid="approval">
                 <h2 id="ap-title" className="text-[20px] leading-7 font-semibold">
                   Approve
                 </h2>
@@ -451,10 +451,10 @@ function Studio({ id }: { id: string }) {
                     </p>
                     <label className="grid gap-1 text-[13px]">
                       <span>Note for the record (optional)</span>
-                      <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} className="bg-bg border-line rounded-[6px] border p-2 text-[14px]" data-testid="approve-note" />
+                      <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} className="bg-bg border-line rounded-[10px] border p-2 text-[14px]" data-testid="approve-note" />
                     </label>
                     {approve.isError && (
-                      <p role="alert" className="bg-surface-2 rounded-[6px] px-3 py-2 text-[13px]">
+                      <p role="alert" className="bg-surface-2 rounded-[10px] px-3 py-2 text-[13px]">
                         Not approved. {errorMessage(approve.error)}
                       </p>
                     )}

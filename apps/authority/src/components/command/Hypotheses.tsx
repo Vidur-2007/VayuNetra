@@ -17,7 +17,7 @@ function EvidenceItem({ id, ev, mark, focused, onFocus }: { id: string; ev?: Evi
         onClick={() => onFocus(id)}
         aria-pressed={focused}
         data-testid={`evidence-${id}`}
-        className={cn('hover:bg-surface-2 grid w-full grid-cols-[1.25rem_1fr] gap-x-2 rounded-[6px] px-2 py-1.5 text-left text-[13px] leading-5 transition-colors', focused && 'bg-surface-2')}
+        className={cn('hover:bg-surface-2 grid w-full grid-cols-[1.25rem_1fr] gap-x-2 rounded-[10px] px-2 py-1.5 text-left text-[13px] leading-5 transition-colors', focused && 'bg-surface-2')}
       >
         <span aria-label={mark === '✓' ? 'supports' : 'contradicts'}>{mark}</span>
         <span className="min-w-0">
@@ -57,7 +57,7 @@ export function Hypotheses({ hypotheses, evidence, focused, onFocus }: Props) {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        className="bg-surface-2 rounded-[10px] p-4 md:p-5"
+        className="bg-surface-2 rounded-[18px] p-4 md:p-5"
         data-testid="leading-hypothesis"
         aria-labelledby="lead-title"
       >

@@ -3,9 +3,15 @@ import type { Alert, CitizenReport, Episode, Forecast, Hotspot, Lang, Naqi, AirN
 import { API_MODE, DATA_BASE, INTEL_BASE, get, post } from './client';
 import { streamAssistantAnswer, type AssistantChunk } from '@/mocks/data/assistant';
 
+export type LngLat = [number, number];
+/** A's /meta/wards serves real ward boundaries (Polygon/MultiPolygon); the mock fixture uses centroids (Point). */
+export type WardGeometry =
+  | { type: 'Point'; coordinates: LngLat }
+  | { type: 'Polygon'; coordinates: LngLat[][] }
+  | { type: 'MultiPolygon'; coordinates: LngLat[][][] };
 export interface WardsGeoJSON {
   type: 'FeatureCollection';
-  features: { type: 'Feature'; properties: { id: string; name: string; population?: number }; geometry: { type: 'Point'; coordinates: [number, number] } }[];
+  features: { type: 'Feature'; properties: { id: string; name: string; population?: number }; geometry: WardGeometry }[];
 }
 
 export interface AirNowQuery {

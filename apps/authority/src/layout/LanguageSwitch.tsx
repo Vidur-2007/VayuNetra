@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 export function LanguageSwitch() {
   const { t, i18n } = useTranslation();
   return (
-    <div role="radiogroup" aria-label={t('shell.language')} className="bg-bg flex rounded-[6px] p-0.5" data-testid="language-switch">
+    <div role="radiogroup" aria-label={t('shell.language')} className="bg-bg flex rounded-[10px] p-0.5" data-testid="language-switch">
       {LANGS.map((l) => (
         <button
           key={l.id}

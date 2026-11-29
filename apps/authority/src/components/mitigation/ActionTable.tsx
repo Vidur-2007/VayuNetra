@@ -39,7 +39,7 @@ function NumField({ label, value, onChange, min, max, step, suffix, testId }: { 
           const v = Number(e.target.value);
           if (Number.isFinite(v)) onChange(Math.min(max, Math.max(min, v)));
         }}
-        className={cn('tabular bg-bg border-line h-10 rounded-[6px] border px-2 text-right text-[14px] md:h-8', suffix === '₹' ? 'w-24' : 'w-14')}
+        className={cn('tabular bg-bg border-line h-10 rounded-[10px] border px-2 text-right text-[14px] md:h-8', suffix === '₹' ? 'w-24' : 'w-14')}
         data-testid={testId}
       />
       <span className="text-text-2 text-[12px]">{suffix}</span>

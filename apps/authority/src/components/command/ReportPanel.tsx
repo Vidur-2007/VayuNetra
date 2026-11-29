@@ -6,7 +6,7 @@ const LANG = { en: 'English', hi: 'Hindi', te: 'Telugu' } as const;
 
 export function ReportPanel({ report }: { report: Report }) {
   return (
-    <section aria-labelledby="report-title" className="bg-surface mt-4 rounded-[10px] p-4" data-testid="report-panel">
+    <section aria-labelledby="report-title" className="bg-surface mt-4 rounded-[18px] p-4" data-testid="report-panel">
       <h2 id="report-title" className="text-[20px] leading-7 font-semibold">
         Action plan and alerts
       </h2>
@@ -33,7 +33,7 @@ export function ReportPanel({ report }: { report: Report }) {
         <section aria-label="Citizen alerts" className="grid content-start gap-2" data-testid="report-alerts">
           <h3 className="text-[13px] font-medium">Citizen alert</h3>
           {(['en', 'hi', 'te'] as const).map((l) => (
-            <div key={l} className="bg-surface-2 rounded-[6px] p-3">
+            <div key={l} className="bg-surface-2 rounded-[10px] p-3">
               <p className="text-text-2 text-[12px]">{LANG[l]}</p>
               <p lang={l} className="text-[14px] leading-6">
                 {report.alerts[l] || '—'}

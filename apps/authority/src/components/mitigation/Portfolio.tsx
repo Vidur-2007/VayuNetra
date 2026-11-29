@@ -31,7 +31,7 @@ export function PortfolioCard({
   const name = (id: string) => actions.find((a) => a.id === id)?.name ?? id;
   const mid = (p.scenario.immediate.low + p.scenario.immediate.high) / 2;
   return (
-    <article className={cn('bg-surface-2 rounded-[10px] p-4', chosen && 'outline-accent outline-2')} data-testid="portfolio-card" aria-label={label}>
+    <article className={cn('bg-surface-2 rounded-[18px] p-4', chosen && 'outline-accent outline-2')} data-testid="portfolio-card" aria-label={label}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-[16px] font-semibold">{label}</h3>
         <span className="text-text-2 text-[12px]">
@@ -134,7 +134,7 @@ export function CompareTable({ a, b, actions }: { a: PortfolioT; b: PortfolioT; 
 export function Outputs({ scenario, scenarioLabel, verification, verificationState }: { scenario?: ScenarioResult; scenarioLabel: string; verification?: Verification; verificationState: 'loading' | 'none' | 'error' | 'ok' }) {
   return (
     <div className="grid gap-3 md:grid-cols-3" data-testid="outputs">
-      <section className="bg-surface-2 rounded-[10px] p-3" aria-labelledby="out-1">
+      <section className="bg-surface-2 rounded-[18px] p-3" aria-labelledby="out-1">
         <h3 id="out-1" className="text-[13px] font-medium">
           1 · Estimated immediate impact
         </h3>
@@ -155,7 +155,7 @@ export function Outputs({ scenario, scenarioLabel, verification, verificationSta
           <p className="text-text-2 mt-2 text-[13px]">Choose actions, move a slider or run the optimiser.</p>
         )}
       </section>
-      <section className="bg-surface-2 rounded-[10px] p-3" aria-labelledby="out-2">
+      <section className="bg-surface-2 rounded-[18px] p-3" aria-labelledby="out-2">
         <h3 id="out-2" className="text-[13px] font-medium">
           2 · Forecast under assumptions
         </h3>
@@ -169,7 +169,7 @@ export function Outputs({ scenario, scenarioLabel, verification, verificationSta
           <p className="text-text-2 mt-2 text-[13px]">Appears with a scenario.</p>
         )}
       </section>
-      <section className="bg-surface-2 rounded-[10px] p-3" aria-labelledby="out-3" data-testid="observed-output">
+      <section className="bg-surface-2 rounded-[18px] p-3" aria-labelledby="out-3" data-testid="observed-output">
         <h3 id="out-3" className="text-[13px] font-medium">
           3 · Observed after action
         </h3>

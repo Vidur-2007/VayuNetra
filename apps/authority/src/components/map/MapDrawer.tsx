@@ -128,7 +128,7 @@ function WardBody({ id, incidents }: { id: string; incidents: Incident[] }) {
         </dl>
       </section>
       {ep && (
-        <section className="bg-surface-2 rounded-[6px] p-3 text-[13px]">
+        <section className="bg-surface-2 rounded-[10px] p-3 text-[13px]">
           <p className="font-medium">Episode risk {Math.round(ep.probability * 100)} %</p>
           <p className="text-text-2">
             NAQI above {ep.threshold} from {fmtDateTime(ep.start_at)} IST{ep.graded_stage ? ` · stage ${ep.graded_stage}` : ''}
@@ -315,7 +315,7 @@ export function MapDrawer({ sel, incidents, onClose }: { sel: Selection | null; 
       transition={drawer}
       aria-labelledby="drawer-title"
       data-testid="map-drawer"
-      className="bg-surface absolute inset-x-0 bottom-0 z-[600] max-h-[70%] overflow-y-auto rounded-t-[10px] p-4 md:inset-x-auto md:top-0 md:right-0 md:bottom-0 md:max-h-none md:w-[380px] md:rounded-none md:p-5"
+      className="bg-surface absolute inset-x-0 bottom-0 z-[600] max-h-[70%] overflow-y-auto rounded-t-[18px] p-4 md:inset-x-auto md:top-0 md:right-0 md:bottom-0 md:max-h-none md:w-[380px] md:rounded-none md:p-5"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <h2 id="drawer-title" ref={heading} tabIndex={-1} className="font-display text-[20px] leading-7 font-semibold outline-none">

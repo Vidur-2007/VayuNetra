@@ -24,7 +24,7 @@ export function ErrorBars({ rows, metric }: { rows: ErrorRow[]; metric: string }
           <Legend wrapperStyle={{ fontSize: 12 }} iconType="square" formatter={(v) => <span style={{ color: 'var(--text-2)' }}>{String(v)}</span>} />
           <Bar dataKey="model" name="VayuNetra model" fill="var(--accent)" radius={[3, 3, 0, 0]} isAnimationActive={false} />
           <Bar dataKey="cams" name="CAMS" fill="var(--text-2)" radius={[3, 3, 0, 0]} isAnimationActive={false} />
-          <Bar dataKey="persistence" name="Persistence" fill="#5D666B" radius={[3, 3, 0, 0]} isAnimationActive={false} />
+          <Bar dataKey="persistence" name="Persistence" fill="var(--text-2)" radius={[3, 3, 0, 0]} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>

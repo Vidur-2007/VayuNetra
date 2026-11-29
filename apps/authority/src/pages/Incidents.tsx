@@ -33,7 +33,7 @@ function Card({ i, onOpen }: { i: Incident; onOpen: () => void }) {
   const replayNow = useReplayNow();
   return (
     <li>
-      <button type="button" onClick={onOpen} className="bg-surface hover:bg-surface-2 grid w-full gap-2 rounded-[10px] p-3 text-left transition-colors" data-testid={`incident-card-${i.id}`}>
+      <button type="button" onClick={onOpen} className="bg-surface hover:bg-surface-2 grid w-full gap-2 rounded-[18px] p-3 text-left transition-colors" data-testid={`incident-card-${i.id}`}>
         <span className="font-medium">
           {POLLUTANT_LABEL[i.pollutant]} {i.kind} · {wardName(i.ward_id)}
         </span>
@@ -51,7 +51,7 @@ function Card({ i, onOpen }: { i: Incident; onOpen: () => void }) {
 function Brief() {
   const brief = useBrief();
   return (
-    <details className="bg-surface rounded-[10px] p-4" data-testid="brief">
+    <details className="bg-surface rounded-[18px] p-4" data-testid="brief">
       <summary className="flex min-h-9 cursor-pointer items-center text-[16px] font-semibold">Today's brief</summary>
       <div className="mt-2">
         {brief.isPending ? (

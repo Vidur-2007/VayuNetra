@@ -122,7 +122,7 @@ function Body({ id }: { id: string }) {
           </Button>
         </div>
         {(close.isError || reopen.isError) && (
-          <p role="alert" className="bg-surface-2 rounded-[6px] px-3 py-2 text-[13px]">
+          <p role="alert" className="bg-surface-2 rounded-[10px] px-3 py-2 text-[13px]">
             {errorMessage(close.error ?? reopen.error)}
           </p>
         )}
@@ -134,7 +134,7 @@ function Body({ id }: { id: string }) {
       ) : verification.data ? (
         <VerificationCard v={verification.data} wardName={wardName} />
       ) : verificationMissing ? (
-        <section className="bg-surface-2 rounded-[10px] p-4 text-[14px]" data-testid="verification-pending">
+        <section className="bg-surface-2 rounded-[18px] p-4 text-[14px]" data-testid="verification-pending">
           <h3 className="font-medium">Verification</h3>
           <p className="text-text-2">{isOpen ? 'Appears once actions have run and post-action readings arrive. Closing the incident checks it.' : 'No post-action data for this incident.'}</p>
         </section>
@@ -179,7 +179,7 @@ function Body({ id }: { id: string }) {
             {assignments.data.map((a) => {
               const overdue = a.status !== 'done' && Date.parse(a.deadline) < (replayRef(a.deadline, replayNow) ?? Date.now());
               return (
-                <li key={a.id} className="bg-surface-2 rounded-[6px] px-3 py-2 text-[14px]">
+                <li key={a.id} className="bg-surface-2 rounded-[10px] px-3 py-2 text-[14px]">
                   <span className="block">{actionName(a.action_id)}</span>
                   <span className="text-text-2 text-[12px]">
                     {a.department} · due <span className="tabular">{fmtDateTime(a.deadline)}</span> IST · {a.status === 'done' ? '✓ Done' : a.status === 'in_progress' ? '◐ In progress' : '○ Pending'}
@@ -205,11 +205,11 @@ function Body({ id }: { id: string }) {
         ) : (
           <ul className="mt-2 grid gap-2" data-testid="citizen-reports">
             {reports.data.map((r) => (
-              <li key={r.id} className="bg-surface-2 grid grid-cols-[4rem_1fr] gap-3 rounded-[6px] p-2 text-[14px]">
+              <li key={r.id} className="bg-surface-2 grid grid-cols-[4rem_1fr] gap-3 rounded-[10px] p-2 text-[14px]">
                 {r.photo_url ? (
-                  <img src={r.photo_url} alt={`Citizen photo: ${r.kind}`} className="size-16 rounded-[6px] object-cover" loading="lazy" />
+                  <img src={r.photo_url} alt={`Citizen photo: ${r.kind}`} className="size-16 rounded-[10px] object-cover" loading="lazy" />
                 ) : (
-                  <span className="bg-bg text-text-2 grid size-16 place-items-center rounded-[6px] text-center text-[12px]">No photo</span>
+                  <span className="bg-bg text-text-2 grid size-16 place-items-center rounded-[10px] text-center text-[12px]">No photo</span>
                 )}
                 <span className="min-w-0">
                   <span className="block">

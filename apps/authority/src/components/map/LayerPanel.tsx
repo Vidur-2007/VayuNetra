@@ -32,7 +32,7 @@ function Rows({ visible, status, onToggle }: Props) {
         const on = visible[l.id];
         const s = status[l.id];
         return (
-          <li key={l.id} className="flex min-h-11 items-center gap-3 rounded-[6px] px-2 lg:min-h-9">
+          <li key={l.id} className="flex min-h-11 items-center gap-3 rounded-[10px] px-2 lg:min-h-9">
             <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
               <input
                 type="checkbox"
@@ -62,7 +62,7 @@ export function LayerPanel(props: Props) {
   return (
     <>
       {/* Desktop: always-open rail */}
-      <section aria-label="Map layers" className="bg-surface absolute top-3 left-3 z-[500] hidden max-h-[calc(100%-8.5rem)] w-60 overflow-y-auto rounded-[10px] p-2 lg:block">
+      <section aria-label="Map layers" className="bg-surface absolute top-3 left-3 z-[500] hidden max-h-[calc(100%-8.5rem)] w-64 overflow-y-auto rounded-[18px] p-2 lg:block">
         <h2 className="px-2 pt-1 pb-2 text-[14px] font-medium">Layers</h2>
         <Rows {...props} />
       </section>
@@ -72,13 +72,13 @@ export function LayerPanel(props: Props) {
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="bg-surface text-text pointer-events-auto inline-flex h-11 shrink-0 items-center gap-2 rounded-[6px] px-3 text-[14px]"
+          className="bg-surface text-text pointer-events-auto inline-flex h-11 shrink-0 items-center gap-2 rounded-[10px] px-3 text-[14px]"
           data-testid="layers-toggle"
         >
           {open ? <X className="size-4" aria-hidden /> : <Layers className="size-4" aria-hidden />}
           Layers
         </button>
-        <section aria-label="Map layers" className={cn('bg-surface pointer-events-auto mt-2 min-h-0 w-[min(18rem,100%)] overflow-y-auto overscroll-contain rounded-[10px] p-2', !open && 'hidden')}>
+        <section aria-label="Map layers" className={cn('bg-surface pointer-events-auto mt-2 min-h-0 w-[min(18rem,100%)] overflow-y-auto overscroll-contain rounded-[18px] p-2', !open && 'hidden')}>
           <Rows {...props} />
         </section>
       </div>

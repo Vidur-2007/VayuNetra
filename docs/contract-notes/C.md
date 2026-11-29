@@ -107,3 +107,8 @@ All 19 A endpoints and every B endpoint C uses return contract shapes with CORS 
 | Local setup only: lightgbm and xgboost on macOS need `libomp` (`brew install libomp`). | setup | Ran with the libomp bundled in scikit-learn's wheel via `DYLD_FALLBACK_LIBRARY_PATH`. |
 
 Still not done: the same run against **laptop 1's live data** over the network. The two laptops are on different subnets, and the tunnel URLs have not arrived.
+
+## Main theme (branch feat/citizen-landing-redesign)
+
+- Authority app re-themed to the VayuNetra main theme (same as the citizen landing): `data-theme="paper"` by default with paper `#f3efe7`, ink `#1e1d1a`, neem accent `#2f6b4f`; `ink` is now the theme's warm night palette. Fraunces headings (h1/h2), Manrope text and tabular numbers; softer radii (10/18 px) and pill buttons.
+- Change is token-level (`design/tokens.css`, `design/fonts.css`); components keep their Tailwind token classes. Map overlay colours that Leaflet writes into SVG/canvas now resolve from the tokens at runtime (`lib/theme.ts`), and the paper basemap is a warm, desaturated OSM so AQI colour stays the loudest thing.

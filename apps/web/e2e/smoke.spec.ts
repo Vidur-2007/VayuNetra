@@ -41,14 +41,21 @@ test('Report & Ask renders', async ({ page }) => {
   await expectRendered(page);
 });
 
-test('ward card and authority placeholder render', async ({ page }) => {
+// /authority/ is the authority app itself since integration v1 (proxied on one origin), not a citizen-app
+// placeholder; the root e2e (e2e/demo.spec.ts) covers it against the integrated stack.
+test('ward card renders', async ({ page }) => {
   await page.goto('/app/ward/W078');
-  await expectRendered(page);
-  await page.goto('/authority');
   await expectRendered(page);
 });
 
 test('unknown route shows 404', async ({ page }) => {
   await page.goto('/definitely-not-a-page');
   await expect(page.getByTestId('not-found')).toBeVisible();
+});
+
+test('citizen app pages link back to the main page', async ({ page }) => {
+  await page.goto('/app');
+  await page.getByTestId('app-home').click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('h1')).toContainText('The air,');
 });
