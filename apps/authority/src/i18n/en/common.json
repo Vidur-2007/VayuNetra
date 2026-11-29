@@ -1,5 +1,8 @@
 {
-  "app": { "name": "VayuNetra", "portal": "Authority" },
+  "app": {
+    "name": "VayuNetra",
+    "portal": "Authority"
+  },
   "nav": {
     "main": "Main",
     "map": "City Map",
@@ -22,7 +25,8 @@
     "live": "Live",
     "mock": "Mock stream",
     "connecting": "Connecting",
-    "offline": "Offline"
+    "offline": "Offline",
+    "language": "Language"
   },
   "signin": {
     "title": "VayuNetra for authorities",
@@ -38,5 +42,29 @@
     "wards": "Wards",
     "incidents": "Incidents",
     "empty": "No match"
+  },
+  "page": {
+    "map": "City Map",
+    "command": "Agent Command Center",
+    "command_desc": "Follow an investigation as the agents gather evidence, rank probable sources and wait for your approval.",
+    "forecast": "Forecast & Early Warning",
+    "forecast_desc": "The next 24 hours for a ward or station, with the likely range, the NAQI 200 line and the chance of an episode.",
+    "mitigation": "Mitigation Studio",
+    "mitigation_desc": "Plan actions for an incident within a budget and lead time, then approve them.",
+    "incidents": "Incident Command",
+    "incidents_desc": "Every incident from detection to verified improvement. Open one to see its timeline, assignments and verification.",
+    "trust": "Trust & Model Centre",
+    "trust_desc": "Where the data comes from, how fresh it is, how well the models do against simple baselines, and what they cannot do."
+  },
+  "action": {
+    "approve_findings": "Approve findings",
+    "issue_advisory": "Issue advisory",
+    "run_optimiser": "Run optimiser",
+    "approve_assign": "Approve and assign",
+    "close_incident": "Close incident",
+    "reopen": "Reopen",
+    "export_excel": "Export Excel",
+    "export_pdf": "Export PDF",
+    "open_incident": "Open incident"
   }
 }

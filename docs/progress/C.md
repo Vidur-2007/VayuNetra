@@ -23,7 +23,7 @@ Modes: copy `.env.example` to `.env.local`, then set `VITE_API_MODE=mock|hybrid|
 |---|---|---|
 | C-P0 · toolkit + scaffold | `npm run dev` shows the shell and all six routes in mock mode; build and smoke test green | **Met** (2026-11-28) |
 | C-P1 · core screens | City Map, Command Center and Forecast in mock mode with every state; screenshots at 360/768/1440 | **Met** (2026-11-29). City Map with all layers and the drawer, the recorded stream end to end in the Command Center, and the Diwali episode in Forecast, all in mock mode with every state. 54 Playwright tests green on chromium, msedge and mobile-chrome (18 tests × 3 projects) |
-| C-P2 · decisions and trust | C5–C9 | In progress: C5–C8 done; C9 (hybrid against laptop 1) next |
+| C-P2 · decisions and trust | C5–C9 | C5–C8 and the stretch tasks C10–C12 done in mock mode. **C9 blocked:** laptop 2 cannot reach laptop 1 (different networks); waiting for Cloudflare quick-tunnel URLs for A and B |
 | C-P3 · completion | Playwright suite + Impeccable pass | Not started |
 
 ## Tasks
@@ -48,7 +48,7 @@ Modes: copy `.env.example` to `.env.local`, then set `VITE_API_MODE=mock|hybrid|
 | C9 | Hybrid mode against laptop 1 | R | Not built | |
 | C10 | Scenario layer on map | S | Working | "Plume and scenario" layer: a downwind cone from the newest open incident, built from the wind at that point (long and narrow in steady wind, short and wide in calm air), filled with the PM2.5 band at the source. "Baseline / With actions" switch: with actions draws the latest portfolio's smaller, lower-band cone over the dashed baseline. Labelled as a display estimate, not a dispersion model. Tested |
 | C11 | Exposure overlays, hotspot movement, replay controls | S | Working | Population overlay (neutral steps, never AQI colours); 500 m buffers around every school and hospital (canvas renderer). Hotspot snapshots per replay hour with a slider and a dotted path. Replay controls on the top-bar indicator (episode, start/restart, +1 h, play/pause every 4 s, stop) on every screen. Fixes found here: Leaflet panes were covering popovers (map now isolated), and the phone layer panel was clipped by the map edge (now scrolls inside it). Tested |
-| C12 | hi/te labels | S | Not built | |
+| C12 | hi/te labels | S | Working | English / हिंदी / తెలుగు switch in the sidebar (and the phone menu); the choice persists and sets `<html lang>`, so the Noto Devanagari and Telugu faces and their +1/+2 px body sizes apply (§12.4). Translated: navigation, top bar, sign-in, command palette, the six page titles and descriptions, and the main actions (approve findings, issue advisory, run optimiser, approve and assign, close/reopen, exports, open incident). Data, board columns and detailed panels stay English. Translations were written for this build and **need a native-speaker review**. Fixed on the way: `:lang()` font sizes were overriding every size utility. Tested |
 
 ## Completion checklist (spec)
 

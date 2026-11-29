@@ -2,6 +2,7 @@
 // Every number comes from /api/trust/metrics + /api/trust/sources (A) and /api/intel/metrics (B).
 // Bright moment: the model vs CAMS forecast-error comparison.
 import { lazy, Suspense, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ModelMetric } from '@/contract/types';
 import { PageHeader, PageTransition } from '@/components/PageTransition';
 import { EmptyState, ErrorState, LoadingState, QueryView, StaleBanner } from '@/components/StateViews';
@@ -59,6 +60,7 @@ function Stat({ label, m, unit = '', percent = false, testId }: { label: string;
 }
 
 export default function Trust() {
+  const { t } = useTranslation();
   const sources = useTrustSources();
   const metrics = useTrustMetrics();
   const intel = useIntelMetrics();
@@ -88,7 +90,7 @@ export default function Trust() {
 
   return (
     <PageTransition className="bg-blueprint min-h-full p-4 md:p-6">
-      <PageHeader title="Trust & Model Centre" description="Where the data comes from, how fresh it is, how well the models do against simple baselines, and what they cannot do." />
+      <PageHeader title={t('page.trust')} description={t('page.trust_desc')} />
       <nav aria-label="On this page" className="mb-4 flex flex-wrap gap-2 text-[14px]">
         {SECTIONS.map(([id, label]) => (
           <a key={id} href={`#${id}`} className="bg-surface hover:bg-surface-2 inline-flex min-h-10 items-center rounded-[6px] px-3 md:min-h-8">

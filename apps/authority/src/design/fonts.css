@@ -13,13 +13,20 @@
   --font-numbers: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Hindi +1 px, Telugu +2 px and line-height +4 (§12.4). */
-:lang(hi) {
+/* Hindi +1 px, Telugu +2 px and line-height +4 (§12.4) on the body text base. Scoped to <html lang> + body:
+ * a bare :lang() rule would match every element and override every size utility. */
+html:lang(hi) {
   --font-body: 'Noto Sans Devanagari', 'Geist Variable', system-ui, sans-serif;
+  --font-heading: 'Bricolage Grotesque Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+html:lang(hi) body {
   font-size: 16px;
 }
-:lang(te) {
+html:lang(te) {
   --font-body: 'Noto Sans Telugu', 'Geist Variable', system-ui, sans-serif;
+  --font-heading: 'Bricolage Grotesque Variable', 'Noto Sans Telugu', system-ui, sans-serif;
+}
+html:lang(te) body {
   font-size: 17px;
   line-height: 28px;
 }

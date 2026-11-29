@@ -1,5 +1,6 @@
 // /incident without an id: pick an investigation (or wait for one: they start on their own).
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { PageHeader, PageTransition } from '@/components/PageTransition';
 import { EmptyState, QueryView } from '@/components/StateViews';
 import { useIncidents, useWardName } from '@/lib/api/hooks';
@@ -7,11 +8,12 @@ import { ageLabel, fmt, humanize } from '@/lib/format';
 import { POLLUTANT_LABEL } from '@/lib/naqi';
 
 export default function CommandIndex() {
+  const { t } = useTranslation();
   const incidents = useIncidents();
   const wardName = useWardName();
   return (
     <PageTransition className="p-4 md:p-6">
-      <PageHeader title="Agent Command Center" description="Follow an investigation as the agents gather evidence, rank probable sources and wait for your approval." />
+      <PageHeader title={t('page.command')} description={t('page.command_desc')} />
       <QueryView
         query={incidents}
         isEmpty={(d) => !d.some((i) => i.investigation_id)}

@@ -3,6 +3,7 @@
 // model error vs CAMS and persistence. Primary action: "Issue advisory" (POST /api/alerts).
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import type { Episode, Forecast as ForecastT, Pollutant } from '@/contract/types';
 import { PageHeader, PageTransition } from '@/components/PageTransition';
 import { ProvenanceChip } from '@/components/ProvenanceChip';
@@ -166,6 +167,7 @@ function ModelVsBaselines({ pollutant }: { pollutant: Unit }) {
 }
 
 export default function Forecast() {
+  const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
   const kind = (params.get('kind') === 'station' ? 'station' : 'ward') as 'ward' | 'station';
   const unit = (UNITS.some((u) => u.id === params.get('pollutant')) ? params.get('pollutant') : 'pm25') as Unit;
@@ -199,11 +201,11 @@ export default function Forecast() {
   return (
     <PageTransition className="p-4 md:p-6">
       <PageHeader
-        title="Forecast & Early Warning"
-        description="The next 24 hours for a ward or station, with the likely range, the NAQI 200 line and the chance of an episode."
+        title={t('page.forecast')}
+        description={t('page.forecast_desc')}
         actions={
           <Button variant="primary" onClick={() => setAdvisory(true)} disabled={!wardId} data-testid="issue-advisory">
-            Issue advisory
+            {t('action.issue_advisory')}
           </Button>
         }
       />

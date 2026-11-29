@@ -71,11 +71,11 @@ test('evidence with coordinates focuses the mini-map; agent filter narrows the f
   await expect(page.locator('.vn-ev.is-focused')).toHaveCount(1);
 
   await page.getByTestId('agent-node-forecast_agent').click();
+  await expect(page.getByTestId('agent-node-forecast_agent')).toHaveAttribute('aria-pressed', 'true');
   const rows = page.getByTestId('step-feed').locator('li');
-  await expect(rows.first()).toBeVisible();
-  const n = await rows.count();
-  expect(n).toBeGreaterThan(0);
-  expect(n).toBeLessThan(36);
+  // The filtered list re-renders after the click: wait for it rather than counting once.
+  await expect.poll(async () => rows.count()).toBeLessThan(36);
+  expect(await rows.count()).toBeGreaterThan(0);
 });
 
 test('dismissed sensor fault shows the reason', async ({ page }) => {

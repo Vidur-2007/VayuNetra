@@ -2,6 +2,7 @@
 // new incident. Primary action: "Open incident" (drawer). Bright moment: the new-hotspot pulse.
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { useReducedMotion } from 'motion/react';
 import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 import type { Hotspot } from '@/contract/types';
@@ -36,6 +37,7 @@ const statusOf = (q: UseQueryResult<unknown>, count?: number): LayerStatus => ({
 });
 
 export default function CityMap() {
+  const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
   const reduced = useReducedMotion() ?? false;
   const [visible, setVisible] = useState<Record<LayerId, boolean>>(() => Object.fromEntries(LAYERS.map((l) => [l.id, l.initial])) as Record<LayerId, boolean>);
@@ -171,7 +173,7 @@ export default function CityMap() {
 
   return (
     <PageTransition className="relative flex h-full flex-col">
-      <h1 className="sr-only">City Map</h1>
+      <h1 className="sr-only">{t('page.map')}</h1>
       <section aria-label="City summary" className="grid shrink-0 grid-cols-2 gap-2 p-2 md:p-3 lg:grid-cols-4" data-testid="kpi-strip">
         <KpiTile
           label="City NAQI"

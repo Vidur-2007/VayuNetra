@@ -4,6 +4,7 @@
 // Primary action: "Approve and assign". Bright moment: the forecast curve dropping when the optimiser runs.
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { Action, Portfolio, SourceCategory } from '@/contract/types';
@@ -31,11 +32,12 @@ export default function Mitigation() {
 }
 
 function PickIncident() {
+  const { t } = useTranslation();
   const incidents = useIncidents();
   const wardName = useWardName();
   return (
     <PageTransition className="p-4 md:p-6">
-      <PageHeader title="Mitigation Studio" description="Plan actions for an incident within a budget and lead time, then approve them." />
+      <PageHeader title={t('page.mitigation')} description={t('page.mitigation_desc')} />
       <QueryView
         query={incidents}
         isEmpty={(d) => !d.some((i) => i.investigation_id && i.status !== 'dismissed')}
@@ -65,6 +67,7 @@ function PickIncident() {
 const mid = (a: Action) => (a.effect_low + a.effect_high) / 2;
 
 function Studio({ id }: { id: string }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const navigate = useNavigate();
   const incident = useIncident(id);
@@ -175,7 +178,7 @@ function Studio({ id }: { id: string }) {
   return (
     <PageTransition className="p-4 md:p-6">
       <PageHeader
-        title={`Mitigation Studio · ${wardName(inc.ward_id)}`}
+        title={`${t('page.mitigation')} · ${wardName(inc.ward_id)}`}
         description={`${POLLUTANT_LABEL[inc.pollutant]} ${inc.kind}, peak ${fmt(inc.peak_value)} µg/m³. Weigh actions against the budget, then approve one portfolio.`}
         actions={
           <Link to={`/incident/${id}`} className="text-text-2 hover:text-text text-[14px]">
@@ -240,7 +243,7 @@ function Studio({ id }: { id: string }) {
               </select>
             </label>
             <Button variant="secondary" onClick={() => optimise.mutate('a')} disabled={optimise.isPending || budget <= 0} data-testid="run-optimiser">
-              {optimise.isPending && optimise.variables === 'a' ? 'Optimising…' : 'Run optimiser'}
+              {optimise.isPending && optimise.variables === 'a' ? 'Optimising…' : t('action.run_optimiser')}
             </Button>
             <p className="text-text-2 basis-full text-[12px]" data-testid="optimiser-basis">
               {Object.keys(edits).length
@@ -456,7 +459,7 @@ function Studio({ id }: { id: string }) {
                       </p>
                     )}
                     <Button type="submit" variant="primary" disabled={approve.isPending} data-testid="approve-assign" className="justify-self-start">
-                      {approve.isPending ? 'Approving…' : approve.isError ? 'Retry approval' : 'Approve and assign'}
+                      {approve.isPending ? 'Approving…' : approve.isError ? 'Retry approval' : t('action.approve_assign')}
                     </Button>
                   </form>
                 )}

@@ -3,6 +3,7 @@
 // Bright moment: the verified-improvement card (in the drawer).
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import type { Incident } from '@/contract/types';
 import { IncidentDrawer } from '@/components/incidents/IncidentDrawer';
@@ -69,6 +70,7 @@ function Brief() {
 }
 
 export default function Incidents() {
+  const { t } = useTranslation();
   const incidents = useIncidents();
   const wardName = useWardName();
   const [params, setParams] = useSearchParams();
@@ -79,8 +81,8 @@ export default function Incidents() {
   return (
     <PageTransition className="p-4 md:p-6">
       <PageHeader
-        title="Incident Command"
-        description="Every incident from detection to verified improvement. Open one to see its timeline, assignments and verification."
+        title={t('page.incidents')}
+        description={t('page.incidents_desc')}
         actions={
           <Button
             variant="outline"
@@ -88,7 +90,7 @@ export default function Incidents() {
             data-testid="export-xlsx"
             onClick={() => void exportIncidentsXlsx(incidents.data ?? [], wardName).catch((e) => toast('Excel export failed', { description: errorMessage(e) }))}
           >
-            Export Excel
+            {t('action.export_excel')}
           </Button>
         }
       />

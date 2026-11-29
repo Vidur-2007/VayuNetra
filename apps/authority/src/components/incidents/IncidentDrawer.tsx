@@ -1,6 +1,7 @@
 // Incident drawer (C7): timeline (agent steps + human actions), assignments with deadlines, linked citizen
 // reports with vision labels, verification card, close / reopen, PDF export. Primary action: Close / reopen.
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { AgentStep, Incident } from '@/contract/types';
@@ -57,6 +58,7 @@ export function IncidentDrawer({ id, onClose }: { id: string | null; onClose: ()
 }
 
 function Body({ id }: { id: string }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const incident = useIncident(id);
   const verification = useVerification(id);
@@ -97,11 +99,11 @@ function Body({ id }: { id: string }) {
         <div className="flex flex-wrap gap-2">
           {isOpen ? (
             <Button variant="primary" onClick={() => close.mutate()} disabled={close.isPending} data-testid="close-incident">
-              {close.isPending ? 'Closing…' : 'Close incident'}
+              {close.isPending ? 'Closing…' : t('action.close_incident')}
             </Button>
           ) : (
             <Button variant="primary" onClick={() => reopen.mutate()} disabled={reopen.isPending} data-testid="reopen-incident">
-              {reopen.isPending ? 'Reopening…' : 'Reopen'}
+              {reopen.isPending ? 'Reopening…' : t('action.reopen')}
             </Button>
           )}
           <Button asChild variant="outline">
@@ -116,7 +118,7 @@ function Body({ id }: { id: string }) {
               )
             }
           >
-            Export PDF
+            {t('action.export_pdf')}
           </Button>
         </div>
         {(close.isError || reopen.isError) && (

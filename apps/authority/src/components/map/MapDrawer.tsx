@@ -1,6 +1,7 @@
 // Right drawer (C1): details for whatever was clicked, with provenance on every value and "Open incident".
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { useQuery } from '@tanstack/react-query';
 import { X } from 'lucide-react';
@@ -81,11 +82,12 @@ function Sparkline({ rows }: { rows: Reading[] }) {
 }
 
 function OpenIncident({ incidents }: { incidents: Incident[] }) {
+  const { t } = useTranslation();
   if (!incidents.length) return <p className="text-text-2 text-[13px]">No open incident here.</p>;
   const i = incidents[0];
   return (
     <Button asChild variant="primary" className="w-full" data-testid="open-incident">
-      <Link to={`/incident/${i.id}`}>Open incident</Link>
+      <Link to={`/incident/${i.id}`}>{t('action.open_incident')}</Link>
     </Button>
   );
 }

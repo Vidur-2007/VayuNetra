@@ -4,6 +4,7 @@
 // Bright moment: the leading-hypothesis card resolving.
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { X } from 'lucide-react';
 import type { AgentStep, Evidence } from '@/contract/types';
@@ -31,6 +32,7 @@ const REFETCH_ON = new Set(['hypothesis_ranked', 'awaiting_approval', 'report_re
 
 export default function CommandCenter() {
   const { id = '' } = useParams();
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const incident = useIncident(id);
   const invId = incident.data?.investigation_id;
@@ -99,7 +101,7 @@ export default function CommandCenter() {
         <div className="min-w-0">
           <p className="text-text-2 text-[13px]">
             <Link to="/incident" className="hover:text-text">
-              Command Center
+              {t('nav.command')}
             </Link>{' '}
             · {humanize(inc.status)}
           </p>
@@ -127,7 +129,7 @@ export default function CommandCenter() {
             </Button>
           ) : (
             <Button asChild={awaiting} variant="primary" disabled={!awaiting} data-testid="approve-findings">
-              {awaiting ? <Link to={`/mitigation/${inc.id}`}>Approve findings</Link> : <span>Approve findings</span>}
+              {awaiting ? <Link to={`/mitigation/${inc.id}`}>{t('action.approve_findings')}</Link> : <span>{t('action.approve_findings')}</span>}
             </Button>
           )}
           <p className="text-text-2 text-[12px]">

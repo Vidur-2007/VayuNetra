@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
 import { Logo } from './Logo';
 import { NAV } from './nav';
+import { LanguageSwitch } from './LanguageSwitch';
 
 export function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
@@ -41,6 +42,7 @@ export function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           );
         })}
       </nav>
+      <LanguageSwitch />
       <button
         type="button"
         onClick={() => {
