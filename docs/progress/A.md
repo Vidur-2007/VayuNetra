@@ -33,7 +33,7 @@ Run: `cd services/api && .venv/Scripts/python -m uvicorn vayunetra_api.main:app 
 
 | # | Task | R/S | Status | Notes |
 |---|---|---|---|---|
-| A11 | Training dataset (Kaggle + archive weather + CAMS) | R | Not built | |
+| A11 | Training dataset (Kaggle + archive weather + CAMS) | R | Working | Kaggle needs a login, so the same CPCB data comes from the public Vonter/india-cpcb-aqi archive (15-min, 2019–2025, 14 Hyderabad stations, read by HTTP range: ~6 s/year), **timestamps corrected from IST to UTC**, + ERA5 weather + CAMS history (Aug 2022+) → `data/history/panel.parquet` (857 k station-hours) |
 | A12 | LightGBM quantile forecast PM2.5/PM10 | R | Not built | |
 | A13 | Baselines + metrics → `model_metrics` | R | Not built | Live `/api/trust/metrics` returns `[]` (no placeholder numbers); fixtures mode still serves labelled placeholders |
 | A14 | `/api/forecast` serving + CAMS fallback | R | Partial | Live endpoint serves the interim CAMS pass-through (`cams-passthrough@p1`, assumed p10–p90, labelled); the trained model replaces it |

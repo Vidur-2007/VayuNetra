@@ -1,0 +1,19 @@
+{
+ "note": "Hyderabad CPCB/TSPCB CAAQMS stations in the Vonter/india-cpcb-aqi archive. The archive carries no coordinates: these are approximate station locations (about 1-2 km), labelled as such in lineage.",
+ "stations": [
+  {"id": "site_199", "name": "Bollaram Industrial Area, Hyderabad - TSPCB", "lat": 17.5402, "lng": 78.3577},
+  {"id": "site_251", "name": "ICRISAT Patancheru, Hyderabad - TSPCB", "lat": 17.5184, "lng": 78.2788},
+  {"id": "site_262", "name": "Central University, Hyderabad - TSPCB", "lat": 17.4600, "lng": 78.3341},
+  {"id": "site_275", "name": "IDA Pashamylaram, Hyderabad - TSPCB", "lat": 17.5316, "lng": 78.2183},
+  {"id": "site_294", "name": "Sanathnagar, Hyderabad - TSPCB", "lat": 17.4559, "lng": 78.4332},
+  {"id": "site_298", "name": "Zoo Park, Hyderabad - TSPCB", "lat": 17.3497, "lng": 78.4510},
+  {"id": "site_5595", "name": "New Malakpet, Hyderabad - TSPCB", "lat": 17.3730, "lng": 78.5098},
+  {"id": "site_5596", "name": "ECIL Kapra, Hyderabad - TSPCB", "lat": 17.4700, "lng": 78.5660},
+  {"id": "site_5597", "name": "IITH Kandi, Hyderabad - TSPCB", "lat": 17.5940, "lng": 78.1230},
+  {"id": "site_5598", "name": "Somajiguda, Hyderabad - TSPCB", "lat": 17.4173, "lng": 78.4573},
+  {"id": "site_5599", "name": "Kompally Municipal Office, Hyderabad - TSPCB", "lat": 17.5449, "lng": 78.4859},
+  {"id": "site_5600", "name": "Nacharam_TSIIC IALA, Hyderabad - TSPCB", "lat": 17.4291, "lng": 78.5594},
+  {"id": "site_5602", "name": "Ramachandrapuram, Hyderabad - TSPCB", "lat": 17.5281, "lng": 78.2865},
+  {"id": "site_5604", "name": "Kokapet, Hyderabad - TSPCB", "lat": 17.3937, "lng": 78.3369}
+ ]
+}
