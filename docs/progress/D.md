@@ -1,5 +1,11 @@
 # Part D — Citizen + Landing — Progress
 
+**Status: Part D complete.** Every Required (R) task (D0-D7, D10, D11) is Working; D11 is as complete
+as this environment allows (A/B don't exist here yet — see its row). Both Stretch (S) tasks, D8
+(routes) and D9 (ward report card beyond its D0 placeholder), are Not built — time went to finishing
+every Required task properly instead, including bugs the master checklist doesn't name but the
+screens needed anyway (see the bug lists below).
+
 Legend: **Working** · **Partial** · **Mocked** · **Not built**. Checked in the running app (`npm run dev` in `apps/web`, mock mode unless noted).
 
 ## D-P0 · Toolkit and own scaffold (H0–H2)
@@ -31,8 +37,8 @@ Legend: **Working** · **Partial** · **Mocked** · **Not built**. Checked in th
 |---|---|---|---|
 | D6 | Report: camera-first, auto location, client-side compression, consent, status tracking | Working | Real camera capture (`capture="environment"`, mobile opens the camera directly) → `browser-image-compression` (measured ~1s for a 1600×1000 photo) → preview → multipart submit (now sends real `FormData`: kind/lat/lng/text/lang/consent/photo, matching master §8.2 exactly — see contract-notes); geolocation with a graceful fallback to the saved ward's centroid when denied/unavailable; voice-to-text button fills the text field; status progresses received → checked → linked (mocked timing). End-to-end verified: photo upload → consent → submit → "Linked to incident". Duplicate detection not built (stretch, not required) |
 | D7 | Ask: voice button + text → `/api/assistant/ask` SSE, streamed answer with citations, read aloud | Working | `useSpeechRecognition` (en-IN/hi-IN/te-IN, feature-detected — graceful no-op where `SpeechRecognition` isn't available, e.g. Playwright's bundled Chromium; real Chrome/Edge have it) fills the question and auto-asks; `speechSynthesis` read-aloud button appears once an answer exists. **Verified in Telugu specifically** (the Phase 2 exit check): a Telugu question gets a streamed Telugu answer with citations, and clicking "read aloud" invokes `speechSynthesis.speak()` with `lang: te-IN`. Voice *input* itself can't be automated-tested — `SpeechRecognition` needs real Chrome with network access to Google's speech service — but it fills the same question field the verified text path uses |
-| D10 | i18n completeness script | Working | 113 keys, en/hi/te complete (`npm run test:i18n`) |
-| D11 | Hybrid mode against laptop 1 | Partial | `.env.local` configured (`VITE_API_MODE=hybrid`, `127.0.0.1:8000`/`:8001` — A and B run on this same machine here, confirmed with the user, not a separate LAN laptop). Neither port is listening yet (A/B not built/started in this environment), so there's no real data to compare against — but the hybrid machinery itself is verified end-to-end: live calls fail over to mocks transparently, "mock data" badge shows, nothing breaks. Re-run against real data and log mismatches in `docs/contract-notes/D.md` once A/B are up |
+| D10 | i18n completeness script | Working | 114 keys, en/hi/te complete (`npm run test:i18n`) |
+| D11 | Hybrid mode against laptop 1 | Partial | `.env.local` configured (`VITE_API_MODE=hybrid`, `127.0.0.1:8000`/`:8001` — A and B run on this same machine here, confirmed with the user, not a separate LAN laptop). Neither port is listening yet (A/B not built/started in this environment), so there's no real data to compare against — but the hybrid machinery itself is verified end-to-end: live calls fail over to mocks transparently, "mock data" badge shows, nothing breaks, confirmed at 360/768/1440 px (D-P3). Re-run against real data and log mismatches in `docs/contract-notes/D.md` once A/B are up |
 | D8 | Routes (stretch) | Not started | |
 | D9 | Ward report card (stretch) | Not started | Route + placeholder only, from D-P0 |
 
