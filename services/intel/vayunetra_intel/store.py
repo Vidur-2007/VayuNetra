@@ -101,6 +101,8 @@ class StubStore:
         with self.lock:
             t = parse_dt(event["detected_at"])
             for inc in self.incidents.values():
+                if inc["id"] not in self.event_ids:
+                    continue            # fixture incidents are recorded examples, never live state to merge into
                 if (inc["status"] in OPEN_STATUSES and inc["ward_id"] == event["ward_id"]
                         and inc["pollutant"] == event["pollutant"]
                         and abs((parse_dt(inc["detected_at"]) - t).total_seconds()) <= 3 * 3600):

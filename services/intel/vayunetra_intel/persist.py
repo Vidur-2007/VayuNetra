@@ -158,6 +158,8 @@ def load_all(store) -> int:
                  "severity": r.severity, "is_replay": r.is_replay, "investigation_id": r.investigation_id,
                  "summary": r.summary}
             store.incidents[r.id] = {k: v for k, v in d.items() if v is not None}
+            if r.event_ids:
+                store.event_ids[r.id] = list(r.event_ids)        # dedupe keeps working after a restart
         for r in inv_rows:
             inv = {"id": r.id, "incident_id": r.incident_id, "status": r.status, "steps": [], "evidence": [],
                    "hypotheses": []}

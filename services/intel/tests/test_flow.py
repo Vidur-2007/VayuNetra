@@ -72,6 +72,14 @@ def test_same_ward_pollutant_within_3h_is_deduplicated(client):
     assert other["id"] != first["id"]
 
 
+def test_live_event_never_merges_into_a_fixture_incident(client):
+    """Regression (B-P3): the Diwali event at the fixture's own time must start a live investigation."""
+    ev = json.loads((FIXTURES_DIR / "api" / "pollution_event.json").read_text(encoding="utf-8"))
+    inc = on_pollution_event({**ev, "id": "evt_diwali_live"})
+    assert inc.id != "inc_diwali_kkp" and inc.investigation_id in __import__(
+        "vayunetra_intel.agents.runs", fromlist=["RUNS"]).RUNS
+
+
 def test_on_pollution_event_accepts_dicts_and_models(client):
     ev = json.loads((FIXTURES_DIR / "api" / "pollution_event.json").read_text(encoding="utf-8"))
     ev.update(id="evt_dict", ward_id="uppal", detected_at="2026-01-01T00:00:00Z")
