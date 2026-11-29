@@ -41,10 +41,10 @@ test('Report & Ask renders', async ({ page }) => {
   await expectRendered(page);
 });
 
-test('ward card and authority placeholder render', async ({ page }) => {
+// /authority/ is the authority app itself since integration v1 (proxied on one origin), not a citizen-app
+// placeholder; the root e2e (e2e/demo.spec.ts) covers it against the integrated stack.
+test('ward card renders', async ({ page }) => {
   await page.goto('/app/ward/W078');
-  await expectRendered(page);
-  await page.goto('/authority');
   await expectRendered(page);
 });
 

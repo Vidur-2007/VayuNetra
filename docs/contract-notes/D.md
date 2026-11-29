@@ -76,3 +76,14 @@ Done on laptop 1 at the team's request; every decision below is logged here as I
 **For Part B (not an integration fix):** in the integrated Diwali run, B's leading hypothesis is "industry" (medium), ahead of "other". Diwali fireworks are biomass/other combustion, so it's worth a look in B's attribution.
 
 **Not done here (needs accounts or credentials):** I3 migrations on Supabase (no `DATABASE_URL`); I5 `vercel.json` / Render deployment (the combined Python bundle, with lightgbm, sklearn, xgboost and langgraph, is far above Vercel's function limit, so per I5 the API goes to Render); I8 deploy and `v1-integrated` tag after the PR is merged.
+
+## Landing redesign (branch feat/citizen-landing-redesign)
+
+- `/` rebuilt to the editorial paper/ink design: illustrated city scene (2D canvas, `pages/landing/scene.ts`), particle morph (three.js, `Morph.tsx`), pinned five-step story (`Story.tsx`), "Your street" tool (`Street.tsx`), people cards, number tickers, report box, portals, wordmark footer. Replaces the WebGL ward point-cloud hero (`CityCloud.tsx`, `CloudTexture.tsx` removed).
+- No invented numbers: hero tiles, story chips, the street tool and the tickers read A's `/meta/wards`, `/air/wards`, `/hotspots` and `/forecast?kind=ward&pollutant=naqi`. Unknown values show "–".
+- Report box hands its text to `/app/report?text=…` (Report.tsx reads it as the initial description).
+- Negative letter-spacing only under `:lang(en)`; hi/te keep master §12.4's zero tracking.
+- e2e: `landing.spec.ts` rewritten for the new page; the smoke test no longer visits `/authority` (the authority app since integration v1).
+- Theme merge ("The air, made visible"): the page now opens with a pinned 620vh sensor track (`SensorTrack.tsx`, `track.css`): a three.js sensor over a smog/clear Hyderabad skyline (cursor reveals the clear day), then the five pollutants, a phone alert in en/te/hi and a night pedestal. The hero card shows the live worst ward (NAQI, band, PM2.5/PM10/NO₂, forecast peak and best hour); alerts are built from that same forecast.
+- `theme.css` (loaded last) re-skins every earlier section in the new theme: Fraunces + Manrope, paper `#f3efe7`, neem `#2f6b4f`, glass pill nav that turns dark over `[data-dark]` sections, and a dark "sheet" footer that now holds the report box.
+- Phones (≤760px): the nav keeps language + Authority; "Open the app" moves into the hero under the ward card. The WebGL canvas hides itself while the track is off screen.

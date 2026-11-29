@@ -1,6 +1,7 @@
 // Report & Ask (D6/D7, master §12.8): primary action "Submit report"; Ask is secondary on this screen.
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Camera, Mic, Square, Volume2 } from 'lucide-react';
 import { PageTransition } from '@/design/components/PageTransition';
@@ -26,7 +27,9 @@ export default function Report() {
   const ward = WARDS.find((w) => w.id === prefs.ward_id) ?? WARDS[0];
 
   const [kind, setKind] = useState<CitizenReport['kind']>('smoke');
-  const [text, setText] = useState('');
+  // The landing's "Smell smoke? Tell us where" box hands its text over as ?text=.
+  const [params] = useSearchParams();
+  const [text, setText] = useState(() => params.get('text') ?? '');
   const [consent, setConsent] = useState(false);
   const [reportId, setReportId] = useState<string | null>(null);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
