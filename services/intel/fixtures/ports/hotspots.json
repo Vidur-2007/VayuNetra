@@ -1,0 +1,93 @@
+[
+ {
+  "id": "hs_kukatpally_1",
+  "centroid": [
+   78.4138,
+   17.4849
+  ],
+  "polygon": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      78.4018,
+      17.4729
+     ],
+     [
+      78.4258,
+      17.4729
+     ],
+     [
+      78.4258,
+      17.4969
+     ],
+     [
+      78.4018,
+      17.4969
+     ],
+     [
+      78.4018,
+      17.4729
+     ]
+    ]
+   ]
+  },
+  "ward_ids": [
+   "kukatpally"
+  ],
+  "peak_pm25": 224.0,
+  "duration_h": 4,
+  "severity": "severe",
+  "exposure_priority": 0.87,
+  "factors": [
+   {
+    "name": "severity",
+    "value": 0.9,
+    "weight": 0.35
+   },
+   {
+    "name": "duration",
+    "value": 0.5,
+    "weight": 0.2
+   },
+   {
+    "name": "population",
+    "value": 0.95,
+    "weight": 0.3
+   },
+   {
+    "name": "sensitive_sites",
+    "value": 0.8,
+    "weight": 0.15
+   }
+  ],
+  "sensitive_sites": [
+   {
+    "kind": "school",
+    "name": "Government school, KPHB"
+   },
+   {
+    "kind": "hospital",
+    "name": "Area hospital, Kukatpally"
+   }
+  ],
+  "provenance": {
+   "origin": "interpolated",
+   "provider": "fixture:diwali_2025/vayunetra-idw",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T16:30:00Z",
+   "resolution": "grid-1km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T16:30:00Z",
+   "averaging_period": "1h",
+   "uncertainty": {
+    "kind": "interval",
+    "low": 188,
+    "high": 251,
+    "note": "IDW leave-one-out error"
+   }
+  }
+ }
+]

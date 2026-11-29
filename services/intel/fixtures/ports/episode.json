@@ -1,0 +1,29 @@
+{
+ "kukatpally": {
+  "ward_id": "kukatpally",
+  "threshold": 200,
+  "probability": 0.82,
+  "start_at": "2025-10-20T15:30:00Z",
+  "peak_at": "2025-10-20T17:30:00Z",
+  "peak_value": 312,
+  "duration_h": 9,
+  "graded_stage": "II",
+  "provenance": {
+   "origin": "forecast",
+   "provider": "fixture:diwali_2025/vayunetra-forecast@v1",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T16:30:00Z",
+   "resolution": "ward",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "averaging_period": "24h",
+   "uncertainty": {
+    "kind": "interval",
+    "low": 0.7,
+    "high": 0.9,
+    "note": "episode probability"
+   }
+  }
+ }
+}

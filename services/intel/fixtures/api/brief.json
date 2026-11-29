@@ -1,0 +1,20 @@
+{
+ "id": "brief_20251020",
+ "incident_id": "inc_diwali_kkp",
+ "citations": [
+  {
+   "title": "CPCB National Ambient Air Quality Standards (2009)",
+   "url": "https://cpcb.nic.in/uploads/National_Ambient_Air_Quality_Standards.pdf"
+  },
+  {
+   "title": "CPCB National Air Quality Index",
+   "url": "https://cpcb.nic.in/National-Air-Quality-Index/"
+  }
+ ],
+ "alerts": {
+  "en": "Kukatpally: air quality is very poor tonight (NAQI 359). Avoid outdoor activity and keep windows closed.",
+  "hi": "कुकटपल्ली: आज रात वायु गुणवत्ता बहुत खराब है (NAQI 359)। बाहर की गतिविधि से बचें और खिड़कियाँ बंद रखें।",
+  "te": "కూకట్‌పల్లి: ఈ రాత్రి గాలి నాణ్యత చాలా పేలవంగా ఉంది (NAQI 359). బయటి కార్యకలాపాలను నివారించండి, కిటికీలు మూసి ఉంచండి."
+ },
+ "markdown": "# Hyderabad air brief — 20 Oct 2025 (replay)\n\n- Kukatpally is the worst ward tonight: NAQI 359, very poor [S2].\n- Episode risk for the next 24 h is 82 % (graded stage II).\n- Leading hypothesis: festival firecracker smoke, evidence-weighted contribution 45–65 %.\n- Awaiting approval: two action portfolios (₹3 lakh and ₹6 lakh).\n\nStandards: PM2.5 24 h limit 60 µg/m³ [S1]."
+}

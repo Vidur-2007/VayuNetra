@@ -1,0 +1,66 @@
+{
+ "_default": {
+  "value": 359,
+  "band": "very_poor",
+  "dominant": "pm25",
+  "sufficient": true,
+  "sub_indices": {
+   "pm25": 359,
+   "pm10": 218.0,
+   "no2": 52.0,
+   "so2": 9.0,
+   "co": 88.0,
+   "o3": 19.0
+  },
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T16:30:00Z",
+   "resolution": "ward",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T16:30:00Z",
+   "averaging_period": "24h",
+   "quality_score": 0.81,
+   "uncertainty": {
+    "kind": "quality",
+    "level": "medium",
+    "note": "2 simulated + 1 reference station"
+   }
+  }
+ },
+ "kukatpally": {
+  "value": 359,
+  "band": "very_poor",
+  "dominant": "pm25",
+  "sufficient": true,
+  "sub_indices": {
+   "pm25": 359,
+   "pm10": 218.0,
+   "no2": 52.0,
+   "so2": 9.0,
+   "co": 88.0,
+   "o3": 19.0
+  },
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T16:30:00Z",
+   "resolution": "ward",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T16:30:00Z",
+   "averaging_period": "24h",
+   "quality_score": 0.81,
+   "uncertainty": {
+    "kind": "quality",
+    "level": "medium",
+    "note": "2 simulated + 1 reference station"
+   }
+  }
+ }
+}

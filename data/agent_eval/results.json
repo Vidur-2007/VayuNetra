@@ -1,0 +1,521 @@
+{
+ "model": "agents",
+ "version": "v1",
+ "split": "scripted_eval",
+ "n_scenarios": 20,
+ "computed_at": "2026-11-29T05:08:33Z",
+ "metrics": {
+  "tool_selection_accuracy": 1.0,
+  "assistant_tool_selection_accuracy": 1.0,
+  "evidence_citation_accuracy": 1.0,
+  "unnecessary_calls_per_run": 0.0,
+  "p50_latency_s": 0.6495,
+  "p95_latency_s": 0.824,
+  "leading_top1_accuracy": 1.0,
+  "leading_top3_accuracy": 1.0,
+  "dismissal_accuracy": 1.0
+ },
+ "scenarios": [
+  {
+   "id": "trf1",
+   "truth": "traffic",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "traffic"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "incident_hypotheses",
+    "get_naqi"
+   ],
+   "assistant_ok": true,
+   "latency_s": 5.278,
+   "assistant_latency_s": 0.018,
+   "verifier_loops": 0
+  },
+  {
+   "id": "trf2",
+   "truth": "traffic",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "traffic"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "forecast",
+    "episode_risk"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.72,
+   "assistant_latency_s": 0.017,
+   "verifier_loops": 0
+  },
+  {
+   "id": "con1",
+   "truth": "construction_dust",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "construction_dust",
+    "road_dust"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 2,
+   "citations_n": 2,
+   "assistant_tools": [
+    "incident_hypotheses",
+    "get_naqi"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.788,
+   "assistant_latency_s": 0.017,
+   "verifier_loops": 0
+  },
+  {
+   "id": "con2",
+   "truth": "construction_dust",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "construction_dust"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "search_regulations"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.734,
+   "assistant_latency_s": 0.025,
+   "verifier_loops": 0
+  },
+  {
+   "id": "ind1",
+   "truth": "industry",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "industry"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "incident_hypotheses",
+    "get_naqi"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.56,
+   "assistant_latency_s": 0.017,
+   "verifier_loops": 0
+  },
+  {
+   "id": "ind2",
+   "truth": "industry",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "industry"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "forecast",
+    "episode_risk"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.62,
+   "assistant_latency_s": 0.016,
+   "verifier_loops": 0
+  },
+  {
+   "id": "wst1",
+   "truth": "waste_burning",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "waste_burning",
+    "biomass_burning",
+    "household"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 3,
+   "citations_n": 3,
+   "assistant_tools": [
+    "incident_hypotheses",
+    "get_naqi"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.782,
+   "assistant_latency_s": 0.018,
+   "verifier_loops": 0
+  },
+  {
+   "id": "wst2",
+   "truth": "waste_burning",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "waste_burning",
+    "other",
+    "household",
+    "biomass_burning"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 4,
+   "citations_n": 4,
+   "assistant_tools": [
+    "get_fires"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.727,
+   "assistant_latency_s": 0.02,
+   "verifier_loops": 0
+  },
+  {
+   "id": "bio1",
+   "truth": "biomass_burning",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "biomass_burning"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "get_fires"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.679,
+   "assistant_latency_s": 0.017,
+   "verifier_loops": 0
+  },
+  {
+   "id": "bio2",
+   "truth": "biomass_burning",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "biomass_burning",
+    "waste_burning"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 2,
+   "citations_n": 2,
+   "assistant_tools": [
+    "incident_hypotheses",
+    "get_naqi"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.539,
+   "assistant_latency_s": 0.017,
+   "verifier_loops": 0
+  },
+  {
+   "id": "rd1",
+   "truth": "road_dust",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "road_dust"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "incident_hypotheses",
+    "get_naqi"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.683,
+   "assistant_latency_s": 0.017,
+   "verifier_loops": 0
+  },
+  {
+   "id": "rd2",
+   "truth": "road_dust",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "road_dust"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "forecast",
+    "episode_risk"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.683,
+   "assistant_latency_s": 0.018,
+   "verifier_loops": 0
+  },
+  {
+   "id": "nd1",
+   "truth": "natural_dust",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "natural_dust",
+    "regional_transport"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 2,
+   "citations_n": 2,
+   "assistant_tools": [
+    "incident_hypotheses",
+    "get_naqi"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.615,
+   "assistant_latency_s": 0.016,
+   "verifier_loops": 0
+  },
+  {
+   "id": "nd2",
+   "truth": "natural_dust",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "natural_dust",
+    "regional_transport"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 2,
+   "citations_n": 2,
+   "assistant_tools": [
+    "forecast",
+    "episode_risk"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.552,
+   "assistant_latency_s": 0.015,
+   "verifier_loops": 0
+  },
+  {
+   "id": "reg1",
+   "truth": "regional_transport",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "regional_transport"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "incident_hypotheses",
+    "get_naqi"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.538,
+   "assistant_latency_s": 0.015,
+   "verifier_loops": 0
+  },
+  {
+   "id": "reg2",
+   "truth": "regional_transport",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "regional_transport"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "search_regulations"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.56,
+   "assistant_latency_s": 0.02,
+   "verifier_loops": 0
+  },
+  {
+   "id": "fest",
+   "truth": "other",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "other",
+    "waste_burning"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 2,
+   "citations_n": 2,
+   "assistant_tools": [
+    "incident_hypotheses",
+    "get_naqi"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.615,
+   "assistant_latency_s": 0.019,
+   "verifier_loops": 0
+  },
+  {
+   "id": "hh",
+   "truth": "household",
+   "fault": false,
+   "status": "awaiting_approval",
+   "ranked": [
+    "household"
+   ],
+   "top1": true,
+   "top3": true,
+   "dismissed": false,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 1,
+   "citations_n": 1,
+   "assistant_tools": [
+    "forecast",
+    "episode_risk"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.824,
+   "assistant_latency_s": 0.015,
+   "verifier_loops": 0
+  },
+  {
+   "id": "flt1",
+   "truth": "sensor_fault",
+   "fault": true,
+   "status": "dismissed",
+   "ranked": [],
+   "top1": null,
+   "top3": null,
+   "dismissed": true,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 0,
+   "citations_n": 0,
+   "assistant_tools": [
+    "get_naqi"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.238,
+   "assistant_latency_s": 0.016,
+   "verifier_loops": 0
+  },
+  {
+   "id": "flt2",
+   "truth": "sensor_fault",
+   "fault": true,
+   "status": "dismissed",
+   "ranked": [],
+   "top1": null,
+   "top3": null,
+   "dismissed": true,
+   "tools_ok": true,
+   "unnecessary_calls": 0,
+   "missing_tools": [],
+   "citations_ok": 0,
+   "citations_n": 0,
+   "assistant_tools": [
+    "get_fires"
+   ],
+   "assistant_ok": true,
+   "latency_s": 0.25,
+   "assistant_latency_s": 0.014,
+   "verifier_loops": 0
+  }
+ ],
+ "note": "20 scripted synthetic scenarios (data/agent_eval/scenarios.json), written by the Part B team alongside the evidence rules: they show the agents call the right tools, cite evidence and follow their rules end to end. They are not an independent or field validation of attribution accuracy. LLM providers as configured when run."
+}

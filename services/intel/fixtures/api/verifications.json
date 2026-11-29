@@ -1,0 +1,229 @@
+[
+ {
+  "incident_id": "inc_bhogi_mkg",
+  "method": "did",
+  "treated_ward": "malkajgiri",
+  "control_ward": "uppal",
+  "effect": -27.6,
+  "ci_low": -36.1,
+  "ci_high": -18.4,
+  "before": [
+   {
+    "valid_at": "2026-01-13T13:30:00Z",
+    "horizon_h": 0,
+    "p10": 82.0,
+    "p50": 89.6,
+    "p90": 99.3,
+    "observed": 115.0
+   },
+   {
+    "valid_at": "2026-01-13T14:30:00Z",
+    "horizon_h": 0,
+    "p10": 81.7,
+    "p50": 92.9,
+    "p90": 97.2,
+    "observed": 114.2
+   },
+   {
+    "valid_at": "2026-01-13T15:30:00Z",
+    "horizon_h": 0,
+    "p10": 85.9,
+    "p50": 94.0,
+    "p90": 98.4,
+    "observed": 120.0
+   },
+   {
+    "valid_at": "2026-01-13T16:30:00Z",
+    "horizon_h": 0,
+    "p10": 82.6,
+    "p50": 90.9,
+    "p90": 97.1,
+    "observed": 113.4
+   },
+   {
+    "valid_at": "2026-01-13T17:30:00Z",
+    "horizon_h": 0,
+    "p10": 85.6,
+    "p50": 93.6,
+    "p90": 102.8,
+    "observed": 121.0
+   },
+   {
+    "valid_at": "2026-01-13T18:30:00Z",
+    "horizon_h": 0,
+    "p10": 84.8,
+    "p50": 89.1,
+    "p90": 98.2,
+    "observed": 123.3
+   },
+   {
+    "valid_at": "2026-01-13T19:30:00Z",
+    "horizon_h": 0,
+    "p10": 81.6,
+    "p50": 92.7,
+    "p90": 98.0,
+    "observed": 117.9
+   },
+   {
+    "valid_at": "2026-01-13T20:30:00Z",
+    "horizon_h": 0,
+    "p10": 86.4,
+    "p50": 90.2,
+    "p90": 100.7,
+    "observed": 112.5
+   },
+   {
+    "valid_at": "2026-01-13T21:30:00Z",
+    "horizon_h": 0,
+    "p10": 84.8,
+    "p50": 92.5,
+    "p90": 98.8,
+    "observed": 122.8
+   },
+   {
+    "valid_at": "2026-01-13T22:30:00Z",
+    "horizon_h": 0,
+    "p10": 85.8,
+    "p50": 93.6,
+    "p90": 101.3,
+    "observed": 115.4
+   },
+   {
+    "valid_at": "2026-01-13T23:30:00Z",
+    "horizon_h": 0,
+    "p10": 86.0,
+    "p50": 91.7,
+    "p90": 99.0,
+    "observed": 118.9
+   },
+   {
+    "valid_at": "2026-01-14T00:30:00Z",
+    "horizon_h": 0,
+    "p10": 86.2,
+    "p50": 94.0,
+    "p90": 98.6,
+    "observed": 123.9
+   }
+  ],
+  "after": [
+   {
+    "valid_at": "2026-01-14T04:30:00Z",
+    "horizon_h": 0,
+    "p10": 80.9,
+    "p50": 89.2,
+    "p90": 98.1,
+    "observed": 87.2
+   },
+   {
+    "valid_at": "2026-01-14T05:30:00Z",
+    "horizon_h": 0,
+    "p10": 77.1,
+    "p50": 89.3,
+    "p90": 98.0,
+    "observed": 84.4
+   },
+   {
+    "valid_at": "2026-01-14T06:30:00Z",
+    "horizon_h": 0,
+    "p10": 81.8,
+    "p50": 86.0,
+    "p90": 98.4,
+    "observed": 80.1
+   },
+   {
+    "valid_at": "2026-01-14T07:30:00Z",
+    "horizon_h": 0,
+    "p10": 80.1,
+    "p50": 86.9,
+    "p90": 97.6,
+    "observed": 85.5
+   },
+   {
+    "valid_at": "2026-01-14T08:30:00Z",
+    "horizon_h": 0,
+    "p10": 82.5,
+    "p50": 86.9,
+    "p90": 95.7,
+    "observed": 83.5
+   },
+   {
+    "valid_at": "2026-01-14T09:30:00Z",
+    "horizon_h": 0,
+    "p10": 79.8,
+    "p50": 85.6,
+    "p90": 98.7,
+    "observed": 82.4
+   },
+   {
+    "valid_at": "2026-01-14T10:30:00Z",
+    "horizon_h": 0,
+    "p10": 82.5,
+    "p50": 89.5,
+    "p90": 97.6,
+    "observed": 83.3
+   },
+   {
+    "valid_at": "2026-01-14T11:30:00Z",
+    "horizon_h": 0,
+    "p10": 81.9,
+    "p50": 87.1,
+    "p90": 99.0,
+    "observed": 80.7
+   },
+   {
+    "valid_at": "2026-01-14T12:30:00Z",
+    "horizon_h": 0,
+    "p10": 77.3,
+    "p50": 88.1,
+    "p90": 94.7,
+    "observed": 80.2
+   },
+   {
+    "valid_at": "2026-01-14T13:30:00Z",
+    "horizon_h": 0,
+    "p10": 81.8,
+    "p50": 89.6,
+    "p90": 96.6,
+    "observed": 88.2
+   },
+   {
+    "valid_at": "2026-01-14T14:30:00Z",
+    "horizon_h": 0,
+    "p10": 81.7,
+    "p50": 89.5,
+    "p90": 94.5,
+    "observed": 87.5
+   },
+   {
+    "valid_at": "2026-01-14T15:30:00Z",
+    "horizon_h": 0,
+    "p10": 80.0,
+    "p50": 89.1,
+    "p90": 95.2,
+    "observed": 80.5
+   }
+  ],
+  "warnings": [
+   "Post-action data come from the bhogi_2026 replay, not live readings.",
+   "Control ward pre-period correlation is 0.81 (best available match)."
+  ],
+  "provenance": {
+   "origin": "modelled",
+   "provider": "fixture:bhogi_2026/vayunetra-verification@v1",
+   "is_simulated": false,
+   "generated_at": "2026-01-14T16:30:00Z",
+   "resolution": "ward",
+   "lineage": [
+    "intel-stub-fixture",
+    "fixture:bhogi_2026"
+   ],
+   "averaging_period": "1h",
+   "uncertainty": {
+    "kind": "interval",
+    "low": -36.1,
+    "high": -18.4,
+    "note": "95 % bootstrap CI"
+   }
+  }
+ }
+]

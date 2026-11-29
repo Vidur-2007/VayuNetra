@@ -1,0 +1,18 @@
+# Part B — services/intel (Python 3.11+). Install: pip install -r services/intel/requirements.txt
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+httpx>=0.27
+sqlalchemy>=2.0.30
+psycopg[binary]>=3.2
+python-multipart>=0.0.9
+numpy>=1.26
+xgboost>=2.0
+pulp>=2.8
+pywebpush>=2.0
+Pillow>=10.3
+mcp>=2.0
+langgraph>=1.0
+langgraph-checkpoint-postgres>=2.0
+pytest>=8

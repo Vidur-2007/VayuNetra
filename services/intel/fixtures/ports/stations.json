@@ -1,0 +1,46 @@
+[
+ {
+  "id": "ls_kukatpally_01",
+  "name": "Kukatpally KPHB (low-cost, simulated)",
+  "lat": 17.4935,
+  "lng": 78.399,
+  "ward_id": "kukatpally",
+  "kind": "simulated",
+  "provider": "sensor-sim",
+  "is_simulated": true,
+  "health": "ok"
+ },
+ {
+  "id": "ls_kukatpally_02",
+  "name": "Kukatpally Y-junction (low-cost, simulated)",
+  "lat": 17.48,
+  "lng": 78.421,
+  "ward_id": "kukatpally",
+  "kind": "simulated",
+  "provider": "sensor-sim",
+  "is_simulated": true,
+  "health": "ok"
+ },
+ {
+  "id": "sanathnagar_tspcb",
+  "name": "Sanathnagar (reference)",
+  "lat": 17.456,
+  "lng": 78.443,
+  "ward_id": "sanathnagar",
+  "kind": "reference",
+  "provider": "openaq",
+  "is_simulated": false,
+  "health": "ok"
+ },
+ {
+  "id": "ls_sanathnagar_03",
+  "name": "Sanathnagar Erragadda (low-cost, simulated)",
+  "lat": 17.459,
+  "lng": 78.434,
+  "ward_id": "sanathnagar",
+  "kind": "simulated",
+  "provider": "sensor-sim",
+  "is_simulated": true,
+  "health": "flatline"
+ }
+]

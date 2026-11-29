@@ -1,0 +1,21 @@
+{
+ "temp_c": 23.2,
+ "rh": 68.0,
+ "wind_speed_ms": 0.7,
+ "wind_dir_deg": 316.0,
+ "pressure_hpa": 1011.8,
+ "blh_m": 131.0,
+ "precip_mm": 0.0,
+ "provenance": {
+  "origin": "replay",
+  "provider": "fixture:diwali_2025/open-meteo-weather",
+  "is_simulated": false,
+  "generated_at": "2025-10-20T16:30:00Z",
+  "resolution": "grid-11km",
+  "lineage": [
+   "intel-stub-fixture"
+  ],
+  "observed_at": "2025-10-20T16:30:00Z",
+  "averaging_period": "1h"
+ }
+}

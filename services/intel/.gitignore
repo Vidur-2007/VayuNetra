@@ -1,0 +1,4 @@
+# Part B local state (root .gitignore covers .env, .venv, __pycache__)
+.local/
+.env
+*.db

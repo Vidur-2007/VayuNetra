@@ -1,0 +1,1824 @@
+[
+ {
+  "id": "inv_diwali_kkp",
+  "incident_id": "inc_diwali_kkp",
+  "status": "awaiting_approval",
+  "steps": [
+   {
+    "seq": 1,
+    "agent": "supervisor",
+    "kind": "step_started",
+    "at": "2025-10-20T16:30:05.270Z",
+    "output": {
+     "plan": [
+      "data_agent",
+      "sensor_validation",
+      "parallel",
+      "mitigation_agent",
+      "verifier"
+     ]
+    }
+   },
+   {
+    "seq": 2,
+    "agent": "data_agent",
+    "kind": "step_started",
+    "at": "2025-10-20T16:30:05.540Z"
+   },
+   {
+    "seq": 3,
+    "agent": "data_agent",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:05.810Z",
+    "tool": "get_readings",
+    "input": {
+     "lat": 17.4849,
+     "lng": 78.4138,
+     "radius_km": 5,
+     "hours": 6
+    }
+   },
+   {
+    "seq": 4,
+    "agent": "data_agent",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:06.014Z",
+    "tool": "get_readings",
+    "output": {
+     "readings": 108,
+     "stations": 3
+    },
+    "ms": 84,
+    "ok": true
+   },
+   {
+    "seq": 5,
+    "agent": "data_agent",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:06.284Z",
+    "tool": "get_weather",
+    "input": {
+     "lat": 17.4849,
+     "lng": 78.4138
+    }
+   },
+   {
+    "seq": 6,
+    "agent": "data_agent",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:06.465Z",
+    "tool": "get_weather",
+    "output": {
+     "wind_speed_ms": 0.9,
+     "blh_m": 140
+    },
+    "ms": 61,
+    "ok": true
+   },
+   {
+    "seq": 7,
+    "agent": "data_agent",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:06.735Z",
+    "tool": "get_fires",
+    "input": {
+     "lat": 17.4849,
+     "lng": 78.4138,
+     "radius_km": 25,
+     "hours": 24
+    }
+   },
+   {
+    "seq": 8,
+    "agent": "data_agent",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:06.902Z",
+    "tool": "get_fires",
+    "output": {
+     "fires": 0,
+     "evidence": [
+      "ev_5"
+     ]
+    },
+    "ms": 47,
+    "ok": true
+   },
+   {
+    "seq": 9,
+    "agent": "sensor_validation",
+    "kind": "step_started",
+    "at": "2025-10-20T16:30:07.172Z"
+   },
+   {
+    "seq": 10,
+    "agent": "sensor_validation",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:07.442Z",
+    "tool": "get_station_health",
+    "input": {
+     "station_ids": [
+      "ls_kukatpally_01",
+      "ls_kukatpally_02",
+      "sanathnagar_tspcb"
+     ]
+    }
+   },
+   {
+    "seq": 11,
+    "agent": "sensor_validation",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:07.600Z",
+    "tool": "get_station_health",
+    "output": {
+     "ok": 3,
+     "faults": 0
+    },
+    "ms": 38,
+    "ok": true
+   },
+   {
+    "seq": 12,
+    "agent": "sensor_validation",
+    "kind": "finding",
+    "at": "2025-10-20T16:30:07.870Z",
+    "output": {
+     "real_event": true,
+     "evidence": [
+      "ev_7"
+     ]
+    }
+   },
+   {
+    "seq": 13,
+    "agent": "weather_transport",
+    "kind": "step_started",
+    "at": "2025-10-20T16:30:08.140Z"
+   },
+   {
+    "seq": 14,
+    "agent": "source_attribution",
+    "kind": "step_started",
+    "at": "2025-10-20T16:30:08.410Z"
+   },
+   {
+    "seq": 15,
+    "agent": "forecast_agent",
+    "kind": "step_started",
+    "at": "2025-10-20T16:30:08.680Z"
+   },
+   {
+    "seq": 16,
+    "agent": "weather_transport",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:08.950Z",
+    "tool": "back_trajectory",
+    "input": {
+     "lat": 17.4849,
+     "lng": 78.4138,
+     "hours": 6
+    }
+   },
+   {
+    "seq": 17,
+    "agent": "source_attribution",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:09.220Z",
+    "tool": "nearby_features",
+    "input": {
+     "lat": 17.4849,
+     "lng": 78.4138,
+     "radius_km": 2,
+     "kinds": [
+      "roads_major",
+      "construction",
+      "industrial"
+     ]
+    }
+   },
+   {
+    "seq": 18,
+    "agent": "forecast_agent",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:09.490Z",
+    "tool": "forecast",
+    "input": {
+     "kind": "ward",
+     "id": "kukatpally",
+     "pollutant": "pm25"
+    }
+   },
+   {
+    "seq": 19,
+    "agent": "weather_transport",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:09.722Z",
+    "tool": "back_trajectory",
+    "output": {
+     "max_distance_km": 4.0,
+     "evidence": [
+      "ev_3",
+      "ev_4"
+     ]
+    },
+    "ms": 112,
+    "ok": true
+   },
+   {
+    "seq": 20,
+    "agent": "source_attribution",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:09.937Z",
+    "tool": "nearby_features",
+    "output": {
+     "roads_major": 2,
+     "construction": 2,
+     "industrial": 1,
+     "evidence": [
+      "ev_8"
+     ]
+    },
+    "ms": 95,
+    "ok": true
+   },
+   {
+    "seq": 21,
+    "agent": "forecast_agent",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:10.197Z",
+    "tool": "forecast",
+    "output": {
+     "points": 24,
+     "peak_p50": 205.6
+    },
+    "ms": 140,
+    "ok": true
+   },
+   {
+    "seq": 22,
+    "agent": "source_attribution",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:10.467Z",
+    "tool": "traffic_load",
+    "input": {
+     "road": "NH65 KPHB"
+    }
+   },
+   {
+    "seq": 23,
+    "agent": "source_attribution",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:10.609Z",
+    "tool": "traffic_load",
+    "output": {
+     "ratio": 1.3,
+     "simulated": true,
+     "evidence": [
+      "ev_6"
+     ]
+    },
+    "ms": 22,
+    "ok": true
+   },
+   {
+    "seq": 24,
+    "agent": "source_attribution",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:10.879Z",
+    "tool": "citizen_reports_near",
+    "input": {
+     "lat": 17.4849,
+     "lng": 78.4138,
+     "radius_km": 2,
+     "hours": 2
+    }
+   },
+   {
+    "seq": 25,
+    "agent": "source_attribution",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:11.030Z",
+    "tool": "citizen_reports_near",
+    "output": {
+     "reports": 3,
+     "evidence": [
+      "ev_9"
+     ]
+    },
+    "ms": 31,
+    "ok": true
+   },
+   {
+    "seq": 26,
+    "agent": "forecast_agent",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:11.300Z",
+    "tool": "episode_risk",
+    "input": {
+     "ward_id": "kukatpally"
+    }
+   },
+   {
+    "seq": 27,
+    "agent": "forecast_agent",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:11.464Z",
+    "tool": "episode_risk",
+    "output": {
+     "probability": 0.82,
+     "graded_stage": "II"
+    },
+    "ms": 44,
+    "ok": true
+   },
+   {
+    "seq": 28,
+    "agent": "source_attribution",
+    "kind": "hypothesis_ranked",
+    "at": "2025-10-20T16:30:11.734Z",
+    "output": {
+     "leading": "other",
+     "ranked": [
+      "other",
+      "traffic",
+      "waste_burning",
+      "construction_dust"
+     ]
+    }
+   },
+   {
+    "seq": 29,
+    "agent": "mitigation_agent",
+    "kind": "step_started",
+    "at": "2025-10-20T16:30:12.004Z"
+   },
+   {
+    "seq": 30,
+    "agent": "mitigation_agent",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:12.274Z",
+    "tool": "optimise",
+    "input": {
+     "budget_inr": 300000,
+     "max_lead_time_h": 4
+    }
+   },
+   {
+    "seq": 31,
+    "agent": "mitigation_agent",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:12.604Z",
+    "tool": "optimise",
+    "output": {
+     "portfolio_id": "pf_diwali_300k"
+    },
+    "ms": 210,
+    "ok": true
+   },
+   {
+    "seq": 32,
+    "agent": "mitigation_agent",
+    "kind": "tool_called",
+    "at": "2025-10-20T16:30:12.874Z",
+    "tool": "optimise",
+    "input": {
+     "budget_inr": 600000,
+     "max_lead_time_h": 4
+    }
+   },
+   {
+    "seq": 33,
+    "agent": "mitigation_agent",
+    "kind": "tool_result",
+    "at": "2025-10-20T16:30:13.192Z",
+    "tool": "optimise",
+    "output": {
+     "portfolio_id": "pf_diwali_600k"
+    },
+    "ms": 198,
+    "ok": true
+   },
+   {
+    "seq": 34,
+    "agent": "verifier",
+    "kind": "step_started",
+    "at": "2025-10-20T16:30:13.462Z"
+   },
+   {
+    "seq": 35,
+    "agent": "verifier",
+    "kind": "verifier_decision",
+    "at": "2025-10-20T16:30:13.732Z",
+    "output": {
+     "ok": true,
+     "checked_claims": 4,
+     "loops": 0
+    }
+   },
+   {
+    "seq": 36,
+    "agent": "human_approval",
+    "kind": "awaiting_approval",
+    "at": "2025-10-20T16:30:14.002Z",
+    "output": {
+     "portfolios": [
+      "pf_diwali_300k",
+      "pf_diwali_600k"
+     ]
+    }
+   }
+  ],
+  "evidence": [
+   {
+    "id": "ev_1",
+    "kind": "pollutant_ratio",
+    "summary": "PM2.5/PM10 ratio is 0.78 at the peak hour, typical of combustion rather than coarse dust.",
+    "supports": [
+     "biomass_burning",
+     "waste_burning",
+     "traffic",
+     "other"
+    ],
+    "contradicts": [
+     "construction_dust",
+     "road_dust",
+     "natural_dust"
+    ],
+    "provenance": {
+     "origin": "modelled",
+     "provider": "vayunetra-evidence@v1",
+     "is_simulated": false,
+     "generated_at": "2025-10-20T16:32:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:diwali_2025"
+     ],
+     "observed_at": "2025-10-20T16:30:00Z",
+     "uncertainty": {
+      "kind": "strength",
+      "level": "high"
+     }
+    },
+    "value": 0.78,
+    "unit": "ratio"
+   },
+   {
+    "id": "ev_2",
+    "kind": "timing",
+    "summary": "The rise starts at 19:30 IST on Diwali night and peaks between 21:00 and 23:00 IST.",
+    "supports": [
+     "other"
+    ],
+    "contradicts": [
+     "construction_dust"
+    ],
+    "provenance": {
+     "origin": "modelled",
+     "provider": "vayunetra-evidence@v1",
+     "is_simulated": false,
+     "generated_at": "2025-10-20T16:32:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:diwali_2025"
+     ],
+     "observed_at": "2025-10-20T16:30:00Z",
+     "uncertainty": {
+      "kind": "strength",
+      "level": "medium"
+     }
+    },
+    "value": 3.0,
+    "unit": "h"
+   },
+   {
+    "id": "ev_3",
+    "kind": "wind",
+    "summary": "Wind is calm (0.9 m/s) from the north-west with a 140 m boundary layer: pollution is trapped locally.",
+    "supports": [],
+    "contradicts": [
+     "regional_transport"
+    ],
+    "provenance": {
+     "origin": "replay",
+     "provider": "fixture:diwali_2025/open-meteo-weather",
+     "is_simulated": false,
+     "generated_at": "2025-10-20T16:32:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:diwali_2025"
+     ],
+     "observed_at": "2025-10-20T16:30:00Z",
+     "uncertainty": {
+      "kind": "strength",
+      "level": "high"
+     }
+    },
+    "value": 0.9,
+    "unit": "m/s"
+   },
+   {
+    "id": "ev_4",
+    "kind": "trajectory",
+    "summary": "The 6 h back-trajectory stays within 4 km of the ward, so the air mass is local.",
+    "supports": [],
+    "contradicts": [
+     "regional_transport"
+    ],
+    "provenance": {
+     "origin": "modelled",
+     "provider": "vayunetra-evidence@v1",
+     "is_simulated": false,
+     "generated_at": "2025-10-20T16:32:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:diwali_2025"
+     ],
+     "observed_at": "2025-10-20T16:30:00Z",
+     "uncertainty": {
+      "kind": "strength",
+      "level": "medium"
+     }
+    },
+    "value": 4.0,
+    "unit": "km"
+   },
+   {
+    "id": "ev_5",
+    "kind": "fire",
+    "summary": "NASA FIRMS shows no active fire within 25 km in the last 24 h.",
+    "supports": [],
+    "contradicts": [
+     "biomass_burning"
+    ],
+    "provenance": {
+     "origin": "replay",
+     "provider": "fixture:diwali_2025/nasa-firms",
+     "is_simulated": false,
+     "generated_at": "2025-10-20T16:32:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:diwali_2025"
+     ],
+     "observed_at": "2025-10-20T16:30:00Z",
+     "uncertainty": {
+      "kind": "strength",
+      "level": "high"
+     }
+    },
+    "value": 0.0,
+    "unit": "fires"
+   },
+   {
+    "id": "ev_6",
+    "kind": "traffic",
+    "summary": "Simulated traffic load on NH65 is 1.3 times the usual evening level.",
+    "supports": [
+     "traffic"
+    ],
+    "contradicts": [],
+    "provenance": {
+     "origin": "simulated",
+     "provider": "traffic-sim",
+     "is_simulated": true,
+     "generated_at": "2025-10-20T16:32:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:diwali_2025"
+     ],
+     "observed_at": "2025-10-20T16:30:00Z",
+     "uncertainty": {
+      "kind": "strength",
+      "level": "low"
+     }
+    },
+    "value": 1.3,
+    "unit": "x",
+    "lat": 17.484,
+    "lng": 78.41
+   },
+   {
+    "id": "ev_7",
+    "kind": "neighbour_station",
+    "summary": "The Sanathnagar reference station also rose 2.4 times its 72 h median, so the spike is not a sensor fault.",
+    "supports": [],
+    "contradicts": [],
+    "provenance": {
+     "origin": "replay",
+     "provider": "fixture:diwali_2025/openaq",
+     "is_simulated": false,
+     "generated_at": "2025-10-20T16:32:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:diwali_2025"
+     ],
+     "observed_at": "2025-10-20T16:30:00Z",
+     "uncertainty": {
+      "kind": "strength",
+      "level": "high"
+     }
+    },
+    "value": 2.4,
+    "unit": "x",
+    "lat": 17.456,
+    "lng": 78.443
+   },
+   {
+    "id": "ev_8",
+    "kind": "land_use",
+    "summary": "Two OSM construction sites lie within 1.5 km upwind (north-west).",
+    "supports": [
+     "construction_dust"
+    ],
+    "contradicts": [],
+    "provenance": {
+     "origin": "observed",
+     "provider": "osm",
+     "is_simulated": false,
+     "generated_at": "2025-10-20T16:32:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:diwali_2025"
+     ],
+     "observed_at": "2025-10-20T16:30:00Z",
+     "uncertainty": {
+      "kind": "strength",
+      "level": "low"
+     }
+    },
+    "value": 2.0,
+    "unit": "sites",
+    "lat": 17.492,
+    "lng": 78.406
+   },
+   {
+    "id": "ev_9",
+    "kind": "citizen_report",
+    "summary": "Three citizen reports of firecracker smoke within 2 km in the last 2 h.",
+    "supports": [
+     "other"
+    ],
+    "contradicts": [],
+    "provenance": {
+     "origin": "observed",
+     "provider": "citizen-reports",
+     "is_simulated": false,
+     "generated_at": "2025-10-20T16:32:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:diwali_2025"
+     ],
+     "observed_at": "2025-10-20T16:30:00Z",
+     "uncertainty": {
+      "kind": "strength",
+      "level": "medium"
+     }
+    },
+    "value": 3.0,
+    "unit": "reports",
+    "lat": 17.487,
+    "lng": 78.409
+   },
+   {
+    "id": "ev_10",
+    "kind": "pollutant_ratio",
+    "summary": "CO rose to 2.6 mg/m³ together with PM2.5, which points to combustion.",
+    "supports": [
+     "traffic",
+     "biomass_burning",
+     "waste_burning",
+     "other"
+    ],
+    "contradicts": [],
+    "provenance": {
+     "origin": "modelled",
+     "provider": "vayunetra-evidence@v1",
+     "is_simulated": false,
+     "generated_at": "2025-10-20T16:32:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:diwali_2025"
+     ],
+     "observed_at": "2025-10-20T16:30:00Z",
+     "uncertainty": {
+      "kind": "strength",
+      "level": "medium"
+     }
+    },
+    "value": 2.6,
+    "unit": "mg/m3"
+   }
+  ],
+  "hypotheses": [
+   {
+    "source": "other",
+    "rank": 1,
+    "contribution_low": 45,
+    "contribution_high": 65,
+    "strength": "high",
+    "evidence_for": [
+     "ev_1",
+     "ev_2",
+     "ev_9",
+     "ev_10"
+    ],
+    "evidence_against": [],
+    "missing": [
+     "Chemical speciation (potassium, metals) to confirm firecracker smoke"
+    ],
+    "explanation": "Leading hypothesis: festival firecracker smoke is the probable source. Evidence suggests combustion (ratio 0.78 [ev_1], CO 2.6 mg/m³ [ev_10]) timed with Diwali night [ev_2] and matching citizen reports [ev_9]."
+   },
+   {
+    "source": "traffic",
+    "rank": 2,
+    "contribution_low": 15,
+    "contribution_high": 30,
+    "strength": "medium",
+    "evidence_for": [
+     "ev_6",
+     "ev_10",
+     "ev_1"
+    ],
+    "evidence_against": [
+     "ev_2"
+    ],
+    "missing": [
+     "Measured traffic counts (current load is simulated)"
+    ],
+    "explanation": "Traffic is a probable contributor: simulated load is 1.3 times usual [ev_6] and CO co-rose [ev_10]."
+   },
+   {
+    "source": "waste_burning",
+    "rank": 3,
+    "contribution_low": 5,
+    "contribution_high": 15,
+    "strength": "low",
+    "evidence_for": [
+     "ev_1"
+    ],
+    "evidence_against": [
+     "ev_5"
+    ],
+    "missing": [
+     "Citizen photos of open burning"
+    ],
+    "explanation": "Waste burning is possible but weakly supported: combustion ratio [ev_1], no satellite fire [ev_5]."
+   },
+   {
+    "source": "construction_dust",
+    "rank": 4,
+    "contribution_low": 0,
+    "contribution_high": 8,
+    "strength": "low",
+    "evidence_for": [
+     "ev_8"
+    ],
+    "evidence_against": [
+     "ev_1",
+     "ev_2"
+    ],
+    "missing": [
+     "PM10 rise without PM2.5 rise"
+    ],
+    "explanation": "Construction dust is unlikely: sites are upwind [ev_8] but the fine-particle ratio argues against it [ev_1]."
+   }
+  ],
+  "forecast": {
+   "target": {
+    "kind": "ward",
+    "id": "kukatpally"
+   },
+   "pollutant": "pm25",
+   "issued_at": "2025-10-20T16:30:00Z",
+   "model_version": "vayunetra-forecast@v1-fixture",
+   "points": [
+    {
+     "valid_at": "2025-10-20T17:30:00Z",
+     "horizon_h": 1,
+     "p10": 209.3,
+     "p50": 259.0,
+     "p90": 323.7,
+     "cams": 198.6,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-20T18:30:00Z",
+     "horizon_h": 2,
+     "p10": 148.7,
+     "p50": 186.8,
+     "p90": 236.3,
+     "cams": 145.7,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-20T19:30:00Z",
+     "horizon_h": 3,
+     "p10": 86.7,
+     "p50": 110.5,
+     "p90": 141.6,
+     "cams": 89.9,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-20T20:30:00Z",
+     "horizon_h": 4,
+     "p10": 53.9,
+     "p50": 69.8,
+     "p90": 90.5,
+     "cams": 60.1,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-20T21:30:00Z",
+     "horizon_h": 5,
+     "p10": 42.2,
+     "p50": 55.5,
+     "p90": 72.9,
+     "cams": 49.6,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-20T22:30:00Z",
+     "horizon_h": 6,
+     "p10": 37.9,
+     "p50": 50.7,
+     "p90": 67.3,
+     "cams": 46.1,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-20T23:30:00Z",
+     "horizon_h": 7,
+     "p10": 35.4,
+     "p50": 48.0,
+     "p90": 64.5,
+     "cams": 44.2,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T00:30:00Z",
+     "horizon_h": 8,
+     "p10": 33.4,
+     "p50": 46.2,
+     "p90": 62.7,
+     "cams": 42.8,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T01:30:00Z",
+     "horizon_h": 9,
+     "p10": 32.1,
+     "p50": 45.0,
+     "p90": 61.9,
+     "cams": 42.0,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T02:30:00Z",
+     "horizon_h": 10,
+     "p10": 31.2,
+     "p50": 44.6,
+     "p90": 62.0,
+     "cams": 41.7,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T03:30:00Z",
+     "horizon_h": 11,
+     "p10": 31.0,
+     "p50": 45.0,
+     "p90": 63.3,
+     "cams": 42.0,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T04:30:00Z",
+     "horizon_h": 12,
+     "p10": 31.2,
+     "p50": 46.2,
+     "p90": 65.6,
+     "cams": 42.8,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T05:30:00Z",
+     "horizon_h": 13,
+     "p10": 31.9,
+     "p50": 48.0,
+     "p90": 69.0,
+     "cams": 44.2,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T06:30:00Z",
+     "horizon_h": 14,
+     "p10": 32.9,
+     "p50": 50.4,
+     "p90": 73.3,
+     "cams": 45.9,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T07:30:00Z",
+     "horizon_h": 15,
+     "p10": 34.1,
+     "p50": 53.2,
+     "p90": 78.2,
+     "cams": 48.0,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T08:30:00Z",
+     "horizon_h": 16,
+     "p10": 35.3,
+     "p50": 56.3,
+     "p90": 83.5,
+     "cams": 50.2,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T09:30:00Z",
+     "horizon_h": 17,
+     "p10": 36.5,
+     "p50": 59.3,
+     "p90": 88.9,
+     "cams": 52.4,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T10:30:00Z",
+     "horizon_h": 18,
+     "p10": 37.5,
+     "p50": 62.1,
+     "p90": 94.0,
+     "cams": 54.4,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T11:30:00Z",
+     "horizon_h": 19,
+     "p10": 38.2,
+     "p50": 64.5,
+     "p90": 98.7,
+     "cams": 56.2,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T12:30:00Z",
+     "horizon_h": 20,
+     "p10": 38.5,
+     "p50": 66.3,
+     "p90": 102.6,
+     "cams": 57.6,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T13:30:00Z",
+     "horizon_h": 21,
+     "p10": 38.3,
+     "p50": 67.5,
+     "p90": 105.4,
+     "cams": 58.4,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T14:30:00Z",
+     "horizon_h": 22,
+     "p10": 37.8,
+     "p50": 67.9,
+     "p90": 107.1,
+     "cams": 58.7,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T15:30:00Z",
+     "horizon_h": 23,
+     "p10": 36.7,
+     "p50": 67.5,
+     "p90": 107.5,
+     "cams": 58.4,
+     "persistence": 268.9
+    },
+    {
+     "valid_at": "2025-10-21T16:30:00Z",
+     "horizon_h": 24,
+     "p10": 35.3,
+     "p50": 66.3,
+     "p90": 106.7,
+     "cams": 57.6,
+     "persistence": 268.9
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "pm25_lag_1h",
+     "impact": 38.2
+    },
+    {
+     "feature": "festival_diwali",
+     "impact": 21.5
+    },
+    {
+     "feature": "blh_m",
+     "impact": -9.8
+    },
+    {
+     "feature": "wind_speed_ms",
+     "impact": -6.1
+    }
+   ],
+   "provenance": {
+    "origin": "forecast",
+    "provider": "fixture:diwali_2025/vayunetra-forecast@v1",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "averaging_period": "1h",
+    "uncertainty": {
+     "kind": "interval",
+     "note": "p10–p90"
+    }
+   }
+  },
+  "episode": {
+   "ward_id": "kukatpally",
+   "threshold": 200,
+   "probability": 0.82,
+   "start_at": "2025-10-20T15:30:00Z",
+   "peak_at": "2025-10-20T17:30:00Z",
+   "peak_value": 312,
+   "duration_h": 9,
+   "graded_stage": "II",
+   "provenance": {
+    "origin": "forecast",
+    "provider": "fixture:diwali_2025/vayunetra-forecast@v1",
+    "is_simulated": false,
+    "generated_at": "2025-10-20T16:30:00Z",
+    "resolution": "ward",
+    "lineage": [
+     "intel-stub-fixture"
+    ],
+    "averaging_period": "24h",
+    "uncertainty": {
+     "kind": "interval",
+     "low": 0.7,
+     "high": 0.9,
+     "note": "episode probability"
+    }
+   }
+  },
+  "portfolios": [
+   {
+    "id": "pf_diwali_300k",
+    "incident_id": "inc_diwali_kkp",
+    "budget_inr": 300000,
+    "objective": "reduction",
+    "actions": [
+     "act_burning_patrol",
+     "act_ban_notice",
+     "act_public_advisory"
+    ],
+    "total_cost_inr": 145000,
+    "scenario": {
+     "baseline_pm25": 196.0,
+     "immediate": {
+      "low": 6.9,
+      "high": 46.1
+     },
+     "forecast_impact": [
+      {
+       "valid_at": "2025-10-20T17:30:00Z",
+       "horizon_h": 1,
+       "p10": 160.1,
+       "p50": 224.0,
+       "p90": 312.4
+      },
+      {
+       "valid_at": "2025-10-20T18:30:00Z",
+       "horizon_h": 2,
+       "p10": 113.8,
+       "p50": 161.6,
+       "p90": 228.0
+      },
+      {
+       "valid_at": "2025-10-20T19:30:00Z",
+       "horizon_h": 3,
+       "p10": 66.3,
+       "p50": 95.6,
+       "p90": 136.6
+      },
+      {
+       "valid_at": "2025-10-20T20:30:00Z",
+       "horizon_h": 4,
+       "p10": 41.2,
+       "p50": 60.4,
+       "p90": 87.3
+      },
+      {
+       "valid_at": "2025-10-20T21:30:00Z",
+       "horizon_h": 5,
+       "p10": 32.3,
+       "p50": 48.0,
+       "p90": 70.3
+      },
+      {
+       "valid_at": "2025-10-20T22:30:00Z",
+       "horizon_h": 6,
+       "p10": 29.0,
+       "p50": 43.9,
+       "p90": 64.9
+      },
+      {
+       "valid_at": "2025-10-20T23:30:00Z",
+       "horizon_h": 7,
+       "p10": 27.1,
+       "p50": 41.5,
+       "p90": 62.2
+      },
+      {
+       "valid_at": "2025-10-21T00:30:00Z",
+       "horizon_h": 8,
+       "p10": 25.6,
+       "p50": 40.0,
+       "p90": 60.5
+      },
+      {
+       "valid_at": "2025-10-21T01:30:00Z",
+       "horizon_h": 9,
+       "p10": 24.6,
+       "p50": 38.9,
+       "p90": 59.7
+      },
+      {
+       "valid_at": "2025-10-21T02:30:00Z",
+       "horizon_h": 10,
+       "p10": 23.9,
+       "p50": 38.6,
+       "p90": 59.8
+      },
+      {
+       "valid_at": "2025-10-21T03:30:00Z",
+       "horizon_h": 11,
+       "p10": 23.7,
+       "p50": 38.9,
+       "p90": 61.1
+      },
+      {
+       "valid_at": "2025-10-21T04:30:00Z",
+       "horizon_h": 12,
+       "p10": 23.9,
+       "p50": 40.0,
+       "p90": 63.3
+      },
+      {
+       "valid_at": "2025-10-21T05:30:00Z",
+       "horizon_h": 13,
+       "p10": 24.4,
+       "p50": 41.5,
+       "p90": 66.6
+      },
+      {
+       "valid_at": "2025-10-21T06:30:00Z",
+       "horizon_h": 14,
+       "p10": 25.2,
+       "p50": 43.6,
+       "p90": 70.7
+      },
+      {
+       "valid_at": "2025-10-21T07:30:00Z",
+       "horizon_h": 15,
+       "p10": 26.1,
+       "p50": 46.0,
+       "p90": 75.5
+      },
+      {
+       "valid_at": "2025-10-21T08:30:00Z",
+       "horizon_h": 16,
+       "p10": 27.0,
+       "p50": 48.7,
+       "p90": 80.6
+      },
+      {
+       "valid_at": "2025-10-21T09:30:00Z",
+       "horizon_h": 17,
+       "p10": 27.9,
+       "p50": 51.3,
+       "p90": 85.8
+      },
+      {
+       "valid_at": "2025-10-21T10:30:00Z",
+       "horizon_h": 18,
+       "p10": 28.7,
+       "p50": 53.7,
+       "p90": 90.7
+      },
+      {
+       "valid_at": "2025-10-21T11:30:00Z",
+       "horizon_h": 19,
+       "p10": 29.2,
+       "p50": 55.8,
+       "p90": 95.2
+      },
+      {
+       "valid_at": "2025-10-21T12:30:00Z",
+       "horizon_h": 20,
+       "p10": 29.5,
+       "p50": 57.3,
+       "p90": 99.0
+      },
+      {
+       "valid_at": "2025-10-21T13:30:00Z",
+       "horizon_h": 21,
+       "p10": 29.3,
+       "p50": 58.4,
+       "p90": 101.7
+      },
+      {
+       "valid_at": "2025-10-21T14:30:00Z",
+       "horizon_h": 22,
+       "p10": 28.9,
+       "p50": 58.7,
+       "p90": 103.4
+      },
+      {
+       "valid_at": "2025-10-21T15:30:00Z",
+       "horizon_h": 23,
+       "p10": 28.1,
+       "p50": 58.4,
+       "p90": 103.7
+      },
+      {
+       "valid_at": "2025-10-21T16:30:00Z",
+       "horizon_h": 24,
+       "p10": 27.0,
+       "p50": 57.3,
+       "p90": 103.0
+      }
+     ],
+     "naqi_after": {
+      "low": 323,
+      "high": 353
+     },
+     "per_action": [
+      {
+       "action_id": "act_burning_patrol",
+       "low": 2.0,
+       "high": 14.7
+      },
+      {
+       "action_id": "act_ban_notice",
+       "low": 4.9,
+       "high": 31.4
+      },
+      {
+       "action_id": "act_public_advisory",
+       "low": 0,
+       "high": 0
+      }
+     ],
+     "assumptions": [
+      "Effects are assumptions from the action catalogue (is_assumption=true).",
+      "Contribution ranges come from the evidence-weighted attribution, not measured apportionment.",
+      "Forecast impact applies the reduction after each action's lead time."
+     ]
+    },
+    "method": "lp",
+    "greedy_comparison": {
+     "actions": [
+      "act_ban_notice",
+      "act_public_advisory",
+      "act_heavy_vehicle_restriction"
+     ],
+     "reduction_mid": 26.9
+    }
+   },
+   {
+    "id": "pf_diwali_600k",
+    "incident_id": "inc_diwali_kkp",
+    "budget_inr": 600000,
+    "objective": "reduction",
+    "actions": [
+     "act_burning_patrol",
+     "act_ban_notice",
+     "act_traffic_diversion",
+     "act_heavy_vehicle_restriction",
+     "act_public_advisory"
+    ],
+    "total_cost_inr": 395000,
+    "scenario": {
+     "baseline_pm25": 196.0,
+     "immediate": {
+      "low": 12.7,
+      "high": 75.5
+     },
+     "forecast_impact": [
+      {
+       "valid_at": "2025-10-20T17:30:00Z",
+       "horizon_h": 1,
+       "p10": 128.7,
+       "p50": 200.7,
+       "p90": 302.7
+      },
+      {
+       "valid_at": "2025-10-20T18:30:00Z",
+       "horizon_h": 2,
+       "p10": 91.5,
+       "p50": 144.8,
+       "p90": 220.9
+      },
+      {
+       "valid_at": "2025-10-20T19:30:00Z",
+       "horizon_h": 3,
+       "p10": 53.3,
+       "p50": 85.6,
+       "p90": 132.4
+      },
+      {
+       "valid_at": "2025-10-20T20:30:00Z",
+       "horizon_h": 4,
+       "p10": 33.1,
+       "p50": 54.1,
+       "p90": 84.6
+      },
+      {
+       "valid_at": "2025-10-20T21:30:00Z",
+       "horizon_h": 5,
+       "p10": 26.0,
+       "p50": 43.0,
+       "p90": 68.2
+      },
+      {
+       "valid_at": "2025-10-20T22:30:00Z",
+       "horizon_h": 6,
+       "p10": 23.3,
+       "p50": 39.3,
+       "p90": 62.9
+      },
+      {
+       "valid_at": "2025-10-20T23:30:00Z",
+       "horizon_h": 7,
+       "p10": 21.8,
+       "p50": 37.2,
+       "p90": 60.3
+      },
+      {
+       "valid_at": "2025-10-21T00:30:00Z",
+       "horizon_h": 8,
+       "p10": 20.5,
+       "p50": 35.8,
+       "p90": 58.6
+      },
+      {
+       "valid_at": "2025-10-21T01:30:00Z",
+       "horizon_h": 9,
+       "p10": 19.7,
+       "p50": 34.9,
+       "p90": 57.9
+      },
+      {
+       "valid_at": "2025-10-21T02:30:00Z",
+       "horizon_h": 10,
+       "p10": 19.2,
+       "p50": 34.6,
+       "p90": 58.0
+      },
+      {
+       "valid_at": "2025-10-21T03:30:00Z",
+       "horizon_h": 11,
+       "p10": 19.1,
+       "p50": 34.9,
+       "p90": 59.2
+      },
+      {
+       "valid_at": "2025-10-21T04:30:00Z",
+       "horizon_h": 12,
+       "p10": 19.2,
+       "p50": 35.8,
+       "p90": 61.3
+      },
+      {
+       "valid_at": "2025-10-21T05:30:00Z",
+       "horizon_h": 13,
+       "p10": 19.6,
+       "p50": 37.2,
+       "p90": 64.5
+      },
+      {
+       "valid_at": "2025-10-21T06:30:00Z",
+       "horizon_h": 14,
+       "p10": 20.2,
+       "p50": 39.1,
+       "p90": 68.5
+      },
+      {
+       "valid_at": "2025-10-21T07:30:00Z",
+       "horizon_h": 15,
+       "p10": 21.0,
+       "p50": 41.2,
+       "p90": 73.1
+      },
+      {
+       "valid_at": "2025-10-21T08:30:00Z",
+       "horizon_h": 16,
+       "p10": 21.7,
+       "p50": 43.6,
+       "p90": 78.1
+      },
+      {
+       "valid_at": "2025-10-21T09:30:00Z",
+       "horizon_h": 17,
+       "p10": 22.4,
+       "p50": 46.0,
+       "p90": 83.1
+      },
+      {
+       "valid_at": "2025-10-21T10:30:00Z",
+       "horizon_h": 18,
+       "p10": 23.1,
+       "p50": 48.1,
+       "p90": 87.9
+      },
+      {
+       "valid_at": "2025-10-21T11:30:00Z",
+       "horizon_h": 19,
+       "p10": 23.5,
+       "p50": 50.0,
+       "p90": 92.3
+      },
+      {
+       "valid_at": "2025-10-21T12:30:00Z",
+       "horizon_h": 20,
+       "p10": 23.7,
+       "p50": 51.4,
+       "p90": 95.9
+      },
+      {
+       "valid_at": "2025-10-21T13:30:00Z",
+       "horizon_h": 21,
+       "p10": 23.6,
+       "p50": 52.3,
+       "p90": 98.5
+      },
+      {
+       "valid_at": "2025-10-21T14:30:00Z",
+       "horizon_h": 22,
+       "p10": 23.2,
+       "p50": 52.6,
+       "p90": 100.1
+      },
+      {
+       "valid_at": "2025-10-21T15:30:00Z",
+       "horizon_h": 23,
+       "p10": 22.6,
+       "p50": 52.3,
+       "p90": 100.5
+      },
+      {
+       "valid_at": "2025-10-21T16:30:00Z",
+       "horizon_h": 24,
+       "p10": 21.7,
+       "p50": 51.4,
+       "p90": 99.8
+      }
+     ],
+     "naqi_after": {
+      "low": 300,
+      "high": 349
+     },
+     "per_action": [
+      {
+       "action_id": "act_burning_patrol",
+       "low": 2.0,
+       "high": 14.7
+      },
+      {
+       "action_id": "act_ban_notice",
+       "low": 4.9,
+       "high": 31.4
+      },
+      {
+       "action_id": "act_traffic_diversion",
+       "low": 2.9,
+       "high": 14.7
+      },
+      {
+       "action_id": "act_heavy_vehicle_restriction",
+       "low": 2.9,
+       "high": 14.7
+      },
+      {
+       "action_id": "act_public_advisory",
+       "low": 0,
+       "high": 0
+      }
+     ],
+     "assumptions": [
+      "Effects are assumptions from the action catalogue (is_assumption=true).",
+      "Contribution ranges come from the evidence-weighted attribution, not measured apportionment.",
+      "Forecast impact applies the reduction after each action's lead time."
+     ]
+    },
+    "method": "lp",
+    "greedy_comparison": {
+     "actions": [
+      "act_ban_notice",
+      "act_public_advisory",
+      "act_heavy_vehicle_restriction",
+      "act_burning_patrol"
+     ],
+     "reduction_mid": 35.3
+    }
+   }
+  ]
+ },
+ {
+  "id": "inv_bhogi_mkg",
+  "incident_id": "inc_bhogi_mkg",
+  "status": "finished",
+  "steps": [
+   {
+    "seq": 1,
+    "agent": "supervisor",
+    "kind": "step_started",
+    "at": "2026-01-14T01:30:05.270Z"
+   },
+   {
+    "seq": 2,
+    "agent": "data_agent",
+    "kind": "step_started",
+    "at": "2026-01-14T01:30:05.540Z"
+   },
+   {
+    "seq": 3,
+    "agent": "data_agent",
+    "kind": "tool_called",
+    "at": "2026-01-14T01:30:05.810Z",
+    "tool": "get_readings",
+    "input": {
+     "lat": 17.4534,
+     "lng": 78.5287,
+     "radius_km": 5,
+     "hours": 6
+    }
+   },
+   {
+    "seq": 4,
+    "agent": "data_agent",
+    "kind": "tool_result",
+    "at": "2026-01-14T01:30:06.007Z",
+    "tool": "get_readings",
+    "output": {
+     "readings": 72,
+     "stations": 2
+    },
+    "ms": 77,
+    "ok": true
+   },
+   {
+    "seq": 5,
+    "agent": "sensor_validation",
+    "kind": "step_started",
+    "at": "2026-01-14T01:30:06.277Z"
+   },
+   {
+    "seq": 6,
+    "agent": "sensor_validation",
+    "kind": "finding",
+    "at": "2026-01-14T01:30:06.547Z",
+    "output": {
+     "real_event": true
+    }
+   },
+   {
+    "seq": 7,
+    "agent": "source_attribution",
+    "kind": "hypothesis_ranked",
+    "at": "2026-01-14T01:30:06.817Z",
+    "output": {
+     "leading": "biomass_burning"
+    }
+   },
+   {
+    "seq": 8,
+    "agent": "verifier",
+    "kind": "verifier_decision",
+    "at": "2026-01-14T01:30:07.087Z",
+    "output": {
+     "ok": true,
+     "loops": 0
+    }
+   },
+   {
+    "seq": 9,
+    "agent": "human_approval",
+    "kind": "awaiting_approval",
+    "at": "2026-01-14T01:30:07.357Z"
+   },
+   {
+    "seq": 10,
+    "agent": "reporter",
+    "kind": "report_ready",
+    "at": "2026-01-14T01:30:07.627Z",
+    "output": {
+     "report_id": "rep_bhogi_mkg"
+    }
+   },
+   {
+    "seq": 11,
+    "agent": "supervisor",
+    "kind": "run_finished",
+    "at": "2026-01-14T01:30:07.897Z"
+   }
+  ],
+  "evidence": [
+   {
+    "id": "ev_b1",
+    "kind": "timing",
+    "summary": "Rise from 05:30 IST on Bhogi morning, matching bonfire timing.",
+    "value": 2.0,
+    "unit": "h",
+    "supports": [
+     "biomass_burning",
+     "waste_burning"
+    ],
+    "contradicts": [
+     "traffic"
+    ],
+    "provenance": {
+     "origin": "modelled",
+     "provider": "vayunetra-evidence@v1",
+     "is_simulated": false,
+     "generated_at": "2026-01-14T01:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:bhogi_2026"
+     ],
+     "uncertainty": {
+      "kind": "strength",
+      "level": "high"
+     }
+    }
+   },
+   {
+    "id": "ev_b2",
+    "kind": "pollutant_ratio",
+    "summary": "PM2.5/PM10 ratio 0.74 with CO rise: combustion.",
+    "value": 0.74,
+    "unit": "ratio",
+    "supports": [
+     "biomass_burning",
+     "waste_burning"
+    ],
+    "contradicts": [
+     "road_dust"
+    ],
+    "provenance": {
+     "origin": "modelled",
+     "provider": "vayunetra-evidence@v1",
+     "is_simulated": false,
+     "generated_at": "2026-01-14T01:30:00Z",
+     "resolution": "station",
+     "lineage": [
+      "intel-stub-fixture",
+      "fixture:bhogi_2026"
+     ],
+     "uncertainty": {
+      "kind": "strength",
+      "level": "high"
+     }
+    }
+   }
+  ],
+  "hypotheses": [
+   {
+    "source": "biomass_burning",
+    "rank": 1,
+    "contribution_low": 50,
+    "contribution_high": 70,
+    "strength": "high",
+    "evidence_for": [
+     "ev_b1",
+     "ev_b2"
+    ],
+    "evidence_against": [],
+    "missing": [],
+    "explanation": "Leading hypothesis: Bhogi bonfires (biomass burning) [ev_b1] [ev_b2]."
+   },
+   {
+    "source": "waste_burning",
+    "rank": 2,
+    "contribution_low": 10,
+    "contribution_high": 25,
+    "strength": "medium",
+    "evidence_for": [
+     "ev_b1",
+     "ev_b2"
+    ],
+    "evidence_against": [],
+    "missing": [
+     "Citizen photos"
+    ]
+   }
+  ],
+  "report": {
+   "id": "rep_bhogi_mkg",
+   "incident_id": "inc_bhogi_mkg",
+   "citations": [
+    {
+     "title": "CPCB National Ambient Air Quality Standards (2009)",
+     "url": "https://cpcb.nic.in/uploads/National_Ambient_Air_Quality_Standards.pdf"
+    },
+    {
+     "title": "CPCB National Air Quality Index",
+     "url": "https://cpcb.nic.in/National-Air-Quality-Index/"
+    }
+   ],
+   "alerts": {
+    "en": "Malkajgiri: air quality is poor this morning because of Bhogi bonfires (NAQI 248). Limit outdoor activity.",
+    "hi": "मलकाजगिरी: भोगी अलाव के कारण आज सुबह वायु गुणवत्ता खराब है (NAQI 248)। बाहर की गतिविधि सीमित करें।",
+    "te": "మల్కాజ్‌గిరి: భోగి మంటల వల్ల ఈ ఉదయం గాలి నాణ్యత పేలవంగా ఉంది (NAQI 248). బయటి కార్యకలాపాలను తగ్గించండి."
+   },
+   "markdown": "## Situation\nPM2.5 reached 171.0 µg/m³ in Malkajgiri on Bhogi morning (replay).\n\n## Probable sources\n- Leading hypothesis: biomass burning (bonfires) — 50–70 %, strength high.\n\n## Approved actions\n- act_burning_patrol — GHMC Enforcement\n- act_public_advisory — GHMC Health\n\n## Basis\n[R1] CPCB NAAQS (2009) · [R2] CPCB National Air Quality Index"
+  }
+ },
+ {
+  "id": "inv_fault_snt",
+  "incident_id": "inc_fault_snt",
+  "status": "finished",
+  "steps": [
+   {
+    "seq": 1,
+    "agent": "supervisor",
+    "kind": "step_started",
+    "at": "2025-10-19T06:30:05.270Z"
+   },
+   {
+    "seq": 2,
+    "agent": "data_agent",
+    "kind": "step_started",
+    "at": "2025-10-19T06:30:05.540Z"
+   },
+   {
+    "seq": 3,
+    "agent": "sensor_validation",
+    "kind": "step_started",
+    "at": "2025-10-19T06:30:05.810Z"
+   },
+   {
+    "seq": 4,
+    "agent": "sensor_validation",
+    "kind": "tool_called",
+    "at": "2025-10-19T06:30:06.080Z",
+    "tool": "get_station_health",
+    "input": {
+     "station_ids": [
+      "ls_sanathnagar_03"
+     ]
+    }
+   },
+   {
+    "seq": 5,
+    "agent": "sensor_validation",
+    "kind": "tool_result",
+    "at": "2025-10-19T06:30:06.233Z",
+    "tool": "get_station_health",
+    "output": {
+     "health": "flatline",
+     "hours_constant": 9
+    },
+    "ms": 33,
+    "ok": true
+   },
+   {
+    "seq": 6,
+    "agent": "sensor_validation",
+    "kind": "finding",
+    "at": "2025-10-19T06:30:06.503Z",
+    "output": {
+     "real_event": false,
+     "reason": "flatlined low-cost sensor; neighbours show no rise"
+    }
+   },
+   {
+    "seq": 7,
+    "agent": "supervisor",
+    "kind": "run_finished",
+    "at": "2025-10-19T06:30:06.773Z"
+   }
+  ],
+  "evidence": [],
+  "hypotheses": []
+ }
+]

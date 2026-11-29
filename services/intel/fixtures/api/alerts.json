@@ -1,0 +1,57 @@
+[
+ {
+  "id": "al_diwali_kkp_1",
+  "audience": "citizen",
+  "ward_id": "kukatpally",
+  "kind": "incident",
+  "severity": "severe",
+  "message": {
+   "en": "Kukatpally: air quality is very poor tonight (NAQI 359). Avoid outdoor activity and keep windows closed.",
+   "hi": "कुकटपल्ली: आज रात वायु गुणवत्ता बहुत खराब है (NAQI 359)। बाहर की गतिविधि से बचें और खिड़कियाँ बंद रखें।",
+   "te": "కూకట్‌పల్లి: ఈ రాత్రి గాలి నాణ్యత చాలా పేలవంగా ఉంది (NAQI 359). బయటి కార్యకలాపాలను నివారించండి, కిటికీలు మూసి ఉంచండి."
+  },
+  "created_at": "2025-10-20T16:55:00Z",
+  "incident_id": "inc_diwali_kkp"
+ },
+ {
+  "id": "al_festival_city_1",
+  "audience": "citizen",
+  "ward_id": "kukatpally",
+  "kind": "festival",
+  "severity": "warning",
+  "message": {
+   "en": "Diwali tonight: air quality usually worsens after 19:00. Keep children and elderly indoors.",
+   "hi": "आज दिवाली: शाम 19:00 के बाद वायु गुणवत्ता आमतौर पर बिगड़ती है। बच्चों और बुज़ुर्गों को घर के अंदर रखें।",
+   "te": "ఈ రోజు దీపావళి: సాయంత్రం 19:00 తర్వాత గాలి నాణ్యత సాధారణంగా క్షీణిస్తుంది. పిల్లలు, వృద్ధులను ఇంట్లోనే ఉంచండి."
+  },
+  "created_at": "2025-10-20T10:30:00Z"
+ },
+ {
+  "id": "al_diwali_kkp_auth",
+  "audience": "authority",
+  "ward_id": "kukatpally",
+  "kind": "episode",
+  "severity": "severe",
+  "message": {
+   "en": "Episode risk 82 % in Kukatpally for the next 24 h (graded stage II).",
+   "hi": "कुकटपल्ली में अगले 24 घंटे के लिए प्रकरण जोखिम 82 % (श्रेणी II)।",
+   "te": "కూకట్‌పల్లిలో రాబోయే 24 గంటలకు ఎపిసోడ్ ప్రమాదం 82 % (దశ II)."
+  },
+  "created_at": "2025-10-20T16:34:00Z",
+  "incident_id": "inc_diwali_kkp"
+ },
+ {
+  "id": "al_bhogi_mkg_1",
+  "audience": "citizen",
+  "ward_id": "malkajgiri",
+  "kind": "incident",
+  "severity": "warning",
+  "message": {
+   "en": "Malkajgiri: air quality is poor this morning because of Bhogi bonfires (NAQI 248). Limit outdoor activity.",
+   "hi": "मलकाजगिरी: भोगी अलाव के कारण आज सुबह वायु गुणवत्ता खराब है (NAQI 248)। बाहर की गतिविधि सीमित करें।",
+   "te": "మల్కాజ్‌గిరి: భోగి మంటల వల్ల ఈ ఉదయం గాలి నాణ్యత పేలవంగా ఉంది (NAQI 248). బయటి కార్యకలాపాలను తగ్గించండి."
+  },
+  "created_at": "2026-01-14T02:10:00Z",
+  "incident_id": "inc_bhogi_mkg"
+ }
+]

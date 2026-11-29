@@ -1,0 +1,126 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.39,
+      17.489
+     ],
+     [
+      78.41,
+      17.484
+     ],
+     [
+      78.43,
+      17.479
+     ]
+    ]
+   },
+   "properties": {
+    "name": "NH65 Mumbai Highway (KPHB stretch)",
+    "kind": "roads_major",
+    "source": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      78.392,
+      17.495
+     ],
+     [
+      78.385,
+      17.47
+     ]
+    ]
+   },
+   "properties": {
+    "name": "JNTU–Hitech City Road",
+    "kind": "roads_major",
+    "source": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.406,
+     17.492
+    ]
+   },
+   "properties": {
+    "name": "Construction site (OSM landuse=construction)",
+    "kind": "construction",
+    "source": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.418,
+     17.499
+    ]
+   },
+   "properties": {
+    "name": "Construction site (OSM landuse=construction)",
+    "kind": "construction",
+    "source": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.447,
+     17.47
+    ]
+   },
+   "properties": {
+    "name": "Balanagar industrial area (OSM landuse=industrial)",
+    "kind": "industrial",
+    "source": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.3965,
+     17.4875
+    ]
+   },
+   "properties": {
+    "name": "Government school, KPHB",
+    "kind": "school",
+    "source": "osm"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.412,
+     17.484
+    ]
+   },
+   "properties": {
+    "name": "Area hospital, Kukatpally",
+    "kind": "hospital",
+    "source": "osm"
+   }
+  }
+ ]
+}

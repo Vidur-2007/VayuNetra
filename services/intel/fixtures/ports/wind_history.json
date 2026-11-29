@@ -1,0 +1,506 @@
+[
+ {
+  "temp_c": 24.2,
+  "rh": 62.0,
+  "wind_speed_ms": 2.7,
+  "wind_dir_deg": 329.0,
+  "pressure_hpa": 1010.6,
+  "blh_m": 684.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-19T17:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-19T17:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.2,
+  "rh": 62.0,
+  "wind_speed_ms": 2.2,
+  "wind_dir_deg": 330.0,
+  "pressure_hpa": 1010.7,
+  "blh_m": 650.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-19T18:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-19T18:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.5,
+  "rh": 62.0,
+  "wind_speed_ms": 2.0,
+  "wind_dir_deg": 314.0,
+  "pressure_hpa": 1010.8,
+  "blh_m": 617.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-19T19:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-19T19:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.7,
+  "rh": 62.0,
+  "wind_speed_ms": 2.6,
+  "wind_dir_deg": 307.0,
+  "pressure_hpa": 1010.8,
+  "blh_m": 613.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-19T20:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-19T20:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.3,
+  "rh": 62.0,
+  "wind_speed_ms": 2.3,
+  "wind_dir_deg": 331.0,
+  "pressure_hpa": 1010.8,
+  "blh_m": 644.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-19T21:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-19T21:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.4,
+  "rh": 62.0,
+  "wind_speed_ms": 2.4,
+  "wind_dir_deg": 333.0,
+  "pressure_hpa": 1010.9,
+  "blh_m": 680.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-19T22:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-19T22:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.4,
+  "rh": 62.0,
+  "wind_speed_ms": 2.4,
+  "wind_dir_deg": 309.0,
+  "pressure_hpa": 1010.9,
+  "blh_m": 688.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-19T23:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-19T23:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.5,
+  "rh": 62.0,
+  "wind_speed_ms": 2.3,
+  "wind_dir_deg": 320.0,
+  "pressure_hpa": 1011.0,
+  "blh_m": 662.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T00:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T00:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.5,
+  "rh": 62.0,
+  "wind_speed_ms": 2.2,
+  "wind_dir_deg": 320.0,
+  "pressure_hpa": 1011.0,
+  "blh_m": 624.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T01:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T01:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.3,
+  "rh": 62.0,
+  "wind_speed_ms": 2.2,
+  "wind_dir_deg": 309.0,
+  "pressure_hpa": 1011.1,
+  "blh_m": 610.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T02:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T02:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.5,
+  "rh": 62.0,
+  "wind_speed_ms": 2.7,
+  "wind_dir_deg": 323.0,
+  "pressure_hpa": 1011.1,
+  "blh_m": 633.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T03:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T03:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.4,
+  "rh": 62.0,
+  "wind_speed_ms": 2.1,
+  "wind_dir_deg": 324.0,
+  "pressure_hpa": 1011.2,
+  "blh_m": 671.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T04:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T04:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.5,
+  "rh": 62.0,
+  "wind_speed_ms": 2.5,
+  "wind_dir_deg": 316.0,
+  "pressure_hpa": 1011.2,
+  "blh_m": 690.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T05:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T05:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.3,
+  "rh": 62.0,
+  "wind_speed_ms": 2.0,
+  "wind_dir_deg": 319.0,
+  "pressure_hpa": 1011.3,
+  "blh_m": 672.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T06:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T06:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.2,
+  "rh": 62.0,
+  "wind_speed_ms": 2.3,
+  "wind_dir_deg": 308.0,
+  "pressure_hpa": 1011.3,
+  "blh_m": 634.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T07:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T07:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.6,
+  "rh": 62.0,
+  "wind_speed_ms": 2.6,
+  "wind_dir_deg": 330.0,
+  "pressure_hpa": 1011.4,
+  "blh_m": 610.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T08:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T08:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.5,
+  "rh": 62.0,
+  "wind_speed_ms": 2.3,
+  "wind_dir_deg": 327.0,
+  "pressure_hpa": 1011.4,
+  "blh_m": 624.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T09:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T09:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.4,
+  "rh": 62.0,
+  "wind_speed_ms": 0.5,
+  "wind_dir_deg": 332.0,
+  "pressure_hpa": 1011.5,
+  "blh_m": 128.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T10:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T10:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.4,
+  "rh": 62.0,
+  "wind_speed_ms": 0.6,
+  "wind_dir_deg": 322.0,
+  "pressure_hpa": 1011.5,
+  "blh_m": 135.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T11:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T11:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.4,
+  "rh": 62.0,
+  "wind_speed_ms": 0.7,
+  "wind_dir_deg": 308.0,
+  "pressure_hpa": 1011.6,
+  "blh_m": 134.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T12:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T12:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 24.1,
+  "rh": 63.5,
+  "wind_speed_ms": 0.6,
+  "wind_dir_deg": 313.0,
+  "pressure_hpa": 1011.6,
+  "blh_m": 144.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T13:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T13:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 23.9,
+  "rh": 65.0,
+  "wind_speed_ms": 0.4,
+  "wind_dir_deg": 327.0,
+  "pressure_hpa": 1011.7,
+  "blh_m": 130.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T14:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T14:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 23.5,
+  "rh": 66.5,
+  "wind_speed_ms": 0.4,
+  "wind_dir_deg": 326.0,
+  "pressure_hpa": 1011.8,
+  "blh_m": 152.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T15:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T15:30:00Z",
+   "averaging_period": "1h"
+  }
+ },
+ {
+  "temp_c": 23.2,
+  "rh": 68.0,
+  "wind_speed_ms": 0.7,
+  "wind_dir_deg": 316.0,
+  "pressure_hpa": 1011.8,
+  "blh_m": 131.0,
+  "precip_mm": 0.0,
+  "provenance": {
+   "origin": "replay",
+   "provider": "fixture:diwali_2025/open-meteo-weather",
+   "is_simulated": false,
+   "generated_at": "2025-10-20T16:30:00Z",
+   "resolution": "grid-11km",
+   "lineage": [
+    "intel-stub-fixture"
+   ],
+   "observed_at": "2025-10-20T16:30:00Z",
+   "averaging_period": "1h"
+  }
+ }
+]
