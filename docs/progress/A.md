@@ -34,7 +34,7 @@ Run: `cd services/api && .venv/Scripts/python -m uvicorn vayunetra_api.main:app 
 | # | Task | R/S | Status | Notes |
 |---|---|---|---|---|
 | A11 | Training dataset (Kaggle + archive weather + CAMS) | R | Working | Kaggle needs a login, so the same CPCB data comes from the public Vonter/india-cpcb-aqi archive (15-min, 2019–2025, 14 Hyderabad stations, read by HTTP range: ~6 s/year), **timestamps corrected from IST to UTC**, + ERA5 weather + CAMS history (Aug 2022+) → `data/history/panel.parquet` (857 k station-hours) |
-| A12 | LightGBM quantile forecast PM2.5/PM10 | R | Not built | |
+| A12 | LightGBM quantile forecast PM2.5/PM10 | R | Working | `ml/train_forecast.py`: 36 models (PM2.5, PM10 × 1/6/12/24/48/72 h × p10/p50/p90), lags, rolling stats, ERA5, CAMS, IST time, 5 festival flags; chronological split (train 2019–2023 excl. 2020 lockdown, valid 2024-H1, test 2024-07..2025-12). Test MAE PM2.5 24 h 7.7 vs persistence 9.5 vs CAMS 16.8; coverage 0.79–0.84. Persistence wins only PM2.5 1 h (4.1 vs 4.3). Models in `ml/models/forecast` (7 MB) |
 | A13 | Baselines + metrics → `model_metrics` | R | Not built | Live `/api/trust/metrics` returns `[]` (no placeholder numbers); fixtures mode still serves labelled placeholders |
 | A14 | `/api/forecast` serving + CAMS fallback | R | Partial | Live endpoint serves the interim CAMS pass-through (`cams-passthrough@p1`, assumed p10–p90, labelled); the trained model replaces it |
 | A15 | Episodes + graded stage, `/api/episodes` | R | Partial | Live from the interim forecast: P(NAQI > 200 in 24 h), start/peak/duration, GRAP stage. Needs the trained forecast and the Diwali replay |

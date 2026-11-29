@@ -98,6 +98,12 @@ def build() -> pd.DataFrame:
     point = {s["id"]: nearest_point(s["lat"], s["lng"]) for s in stations}
     hist = pd.concat([pd.read_parquet(HIST / f"cpcb_hyderabad_{y}.parquet") for y in YEARS], ignore_index=True)
     hist = hist[hist["station_id"].isin(point)]
+    # the IST->UTC shift puts each year file's first and last 15-min samples in the same UTC hour (18:00 on 31 Dec):
+    # merge those duplicate station-hours (means of values, sums of counts)
+    value_cols = [c for c in hist.columns if c not in ("station_id", "station_name", "hour") and not c.startswith("n_")]
+    count_cols = [c for c in hist.columns if c.startswith("n_")]
+    hist = (hist.groupby(["station_id", "hour"], as_index=False)
+                .agg({**{c: "mean" for c in value_cols}, **{c: "sum" for c in count_cols}, "station_name": "first"}))
     hist["point"] = hist["station_id"].map(point)
     panel = hist.merge(weather(), on=["hour", "point"], how="left").merge(cams(), on=["hour", "point"], how="left")
     panel = panel.sort_values(["station_id", "hour"]).reset_index(drop=True)

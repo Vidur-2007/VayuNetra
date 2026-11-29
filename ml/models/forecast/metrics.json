@@ -1,0 +1,1952 @@
+{
+ "version": "vayunetra-forecast@v1",
+ "trained_at": "2026-11-29T04:34:25Z",
+ "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+ "horizons": [
+  1,
+  6,
+  12,
+  24,
+  48,
+  72
+ ],
+ "quantiles": [
+  0.1,
+  0.5,
+  0.9
+ ],
+ "features": [
+  "pm10_lag0",
+  "pm10_lag1",
+  "pm10_lag2",
+  "pm10_lag3",
+  "pm10_lag6",
+  "pm10_lag12",
+  "pm10_lag24",
+  "pm10_lag48",
+  "pm10_mean6",
+  "pm10_mean24",
+  "pm10_std24",
+  "pm25_lag0",
+  "pm25_mean24",
+  "no2_lag0",
+  "co_lag0",
+  "o3_lag0",
+  "w_ws_t0",
+  "w_blh_t0",
+  "station",
+  "w_temp",
+  "w_rh",
+  "w_ws",
+  "w_blh",
+  "w_precip",
+  "w_u",
+  "w_v",
+  "cams_pm10",
+  "hour_ist",
+  "weekday",
+  "month",
+  "fest_diwali",
+  "fest_bhogi",
+  "fest_holi",
+  "fest_dussehra",
+  "fest_new_year"
+ ],
+ "stations": {
+  "site_199": 0,
+  "site_251": 1,
+  "site_262": 2,
+  "site_275": 3,
+  "site_294": 4,
+  "site_298": 5,
+  "site_5595": 6,
+  "site_5596": 7,
+  "site_5597": 8,
+  "site_5598": 9,
+  "site_5599": 10,
+  "site_5600": 11,
+  "site_5602": 12,
+  "site_5604": 13
+ },
+ "festivals": {
+  "diwali": [
+   "2019-10-27",
+   "2020-11-14",
+   "2021-11-04",
+   "2022-10-24",
+   "2023-11-12",
+   "2024-10-31",
+   "2025-10-20",
+   "2026-11-08"
+  ],
+  "bhogi": [
+   "2019-01-14",
+   "2020-01-14",
+   "2021-01-13",
+   "2022-01-13",
+   "2023-01-14",
+   "2024-01-14",
+   "2025-01-13",
+   "2026-01-13"
+  ],
+  "holi": [
+   "2019-03-21",
+   "2020-03-10",
+   "2021-03-29",
+   "2022-03-18",
+   "2023-03-08",
+   "2024-03-25",
+   "2025-03-14",
+   "2026-03-04"
+  ],
+  "dussehra": [
+   "2019-10-08",
+   "2020-10-25",
+   "2021-10-15",
+   "2022-10-05",
+   "2023-10-24",
+   "2024-10-12",
+   "2025-10-02",
+   "2026-10-20"
+  ],
+  "new_year": [
+   "2018-12-31",
+   "2019-12-31",
+   "2020-12-31",
+   "2021-12-31",
+   "2022-12-31",
+   "2023-12-31",
+   "2024-12-31",
+   "2025-12-31",
+   "2026-12-31"
+  ]
+ },
+ "serve": {
+  "pm25": {
+   "1": "model",
+   "6": "model",
+   "12": "model",
+   "24": "model",
+   "48": "model",
+   "72": "model"
+  },
+  "pm10": {
+   "1": "model",
+   "6": "model",
+   "12": "model",
+   "24": "model",
+   "48": "model",
+   "72": "model"
+  }
+ },
+ "cams_ratio_quantiles": {
+  "pm25": {
+   "1": [
+    0.538,
+    1.243,
+    3.781
+   ],
+   "6": [
+    0.529,
+    1.233,
+    3.728
+   ],
+   "12": [
+    0.529,
+    1.233,
+    3.721
+   ],
+   "24": [
+    0.531,
+    1.234,
+    3.693
+   ],
+   "48": [
+    0.531,
+    1.233,
+    3.693
+   ],
+   "72": [
+    0.53,
+    1.233,
+    3.676
+   ]
+  },
+  "pm10": {
+   "1": [
+    1.131,
+    2.429,
+    6.732
+   ],
+   "6": [
+    1.117,
+    2.4,
+    6.588
+   ],
+   "12": [
+    1.116,
+    2.404,
+    6.615
+   ],
+   "24": [
+    1.117,
+    2.406,
+    6.535
+   ],
+   "48": [
+    1.111,
+    2.409,
+    6.558
+   ],
+   "72": [
+    1.117,
+    2.41,
+    6.558
+   ]
+  }
+ },
+ "importance": {
+  "pm25_h1": [
+   [
+    "pm25_lag0",
+    0.6518
+   ],
+   [
+    "pm25_lag1",
+    0.1338
+   ],
+   [
+    "pm25_mean6",
+    0.0857
+   ],
+   [
+    "pm25_mean24",
+    0.0344
+   ],
+   [
+    "station",
+    0.016
+   ],
+   [
+    "pm25_std24",
+    0.0137
+   ],
+   [
+    "pm10_lag0",
+    0.0126
+   ],
+   [
+    "hour_ist",
+    0.0125
+   ],
+   [
+    "w_blh",
+    0.0069
+   ],
+   [
+    "no2_lag0",
+    0.0059
+   ]
+  ],
+  "pm25_h6": [
+   [
+    "pm25_mean24",
+    0.5721
+   ],
+   [
+    "pm25_lag0",
+    0.194
+   ],
+   [
+    "pm25_mean6",
+    0.0501
+   ],
+   [
+    "hour_ist",
+    0.0369
+   ],
+   [
+    "station",
+    0.0271
+   ],
+   [
+    "w_blh",
+    0.0247
+   ],
+   [
+    "pm25_std24",
+    0.024
+   ],
+   [
+    "w_temp",
+    0.0094
+   ],
+   [
+    "pm25_lag12",
+    0.0093
+   ],
+   [
+    "w_blh_t0",
+    0.0087
+   ]
+  ],
+  "pm25_h12": [
+   [
+    "pm25_mean24",
+    0.6062
+   ],
+   [
+    "pm25_lag12",
+    0.2093
+   ],
+   [
+    "pm25_mean6",
+    0.0501
+   ],
+   [
+    "pm25_lag0",
+    0.0321
+   ],
+   [
+    "w_blh",
+    0.0257
+   ],
+   [
+    "station",
+    0.015
+   ],
+   [
+    "hour_ist",
+    0.0116
+   ],
+   [
+    "cams_pm25",
+    0.0084
+   ],
+   [
+    "pm25_std24",
+    0.0083
+   ],
+   [
+    "w_u",
+    0.007
+   ]
+  ],
+  "pm25_h24": [
+   [
+    "pm25_lag0",
+    0.4839
+   ],
+   [
+    "pm25_mean6",
+    0.2173
+   ],
+   [
+    "pm25_mean24",
+    0.0612
+   ],
+   [
+    "station",
+    0.0291
+   ],
+   [
+    "pm25_lag1",
+    0.0288
+   ],
+   [
+    "pm25_lag24",
+    0.0203
+   ],
+   [
+    "w_blh",
+    0.0192
+   ],
+   [
+    "cams_pm25",
+    0.0166
+   ],
+   [
+    "w_u",
+    0.0161
+   ],
+   [
+    "pm25_lag48",
+    0.0144
+   ]
+  ],
+  "pm25_h48": [
+   [
+    "pm25_lag0",
+    0.3926
+   ],
+   [
+    "pm25_mean6",
+    0.1827
+   ],
+   [
+    "pm25_mean24",
+    0.066
+   ],
+   [
+    "station",
+    0.0492
+   ],
+   [
+    "w_u",
+    0.0374
+   ],
+   [
+    "pm25_lag1",
+    0.0325
+   ],
+   [
+    "cams_pm25",
+    0.0315
+   ],
+   [
+    "w_blh",
+    0.0286
+   ],
+   [
+    "pm25_lag48",
+    0.0259
+   ],
+   [
+    "w_v",
+    0.0223
+   ]
+  ],
+  "pm25_h72": [
+   [
+    "pm25_lag0",
+    0.3488
+   ],
+   [
+    "pm25_mean6",
+    0.1958
+   ],
+   [
+    "pm25_mean24",
+    0.0988
+   ],
+   [
+    "w_u",
+    0.0721
+   ],
+   [
+    "station",
+    0.043
+   ],
+   [
+    "pm25_lag1",
+    0.0366
+   ],
+   [
+    "cams_pm25",
+    0.0314
+   ],
+   [
+    "pm25_lag48",
+    0.0297
+   ],
+   [
+    "w_blh",
+    0.0268
+   ],
+   [
+    "pm25_lag24",
+    0.0244
+   ]
+  ],
+  "pm10_h1": [
+   [
+    "pm10_lag0",
+    0.6708
+   ],
+   [
+    "pm10_lag1",
+    0.16
+   ],
+   [
+    "pm10_mean6",
+    0.0485
+   ],
+   [
+    "pm10_mean24",
+    0.0343
+   ],
+   [
+    "station",
+    0.0196
+   ],
+   [
+    "pm10_std24",
+    0.0147
+   ],
+   [
+    "hour_ist",
+    0.0133
+   ],
+   [
+    "no2_lag0",
+    0.0062
+   ],
+   [
+    "pm25_lag0",
+    0.0055
+   ],
+   [
+    "w_blh",
+    0.0054
+   ]
+  ],
+  "pm10_h6": [
+   [
+    "pm10_mean24",
+    0.5765
+   ],
+   [
+    "pm10_lag0",
+    0.2015
+   ],
+   [
+    "hour_ist",
+    0.0441
+   ],
+   [
+    "pm10_mean6",
+    0.0412
+   ],
+   [
+    "station",
+    0.0285
+   ],
+   [
+    "pm10_std24",
+    0.0252
+   ],
+   [
+    "w_blh",
+    0.0159
+   ],
+   [
+    "w_blh_t0",
+    0.0137
+   ],
+   [
+    "pm10_lag12",
+    0.0123
+   ],
+   [
+    "w_rh",
+    0.0078
+   ]
+  ],
+  "pm10_h12": [
+   [
+    "pm10_mean24",
+    0.5271
+   ],
+   [
+    "pm10_lag12",
+    0.2047
+   ],
+   [
+    "pm10_lag0",
+    0.0529
+   ],
+   [
+    "pm10_mean6",
+    0.04
+   ],
+   [
+    "station",
+    0.0293
+   ],
+   [
+    "hour_ist",
+    0.0255
+   ],
+   [
+    "w_blh",
+    0.023
+   ],
+   [
+    "pm10_std24",
+    0.0222
+   ],
+   [
+    "w_rh",
+    0.0161
+   ],
+   [
+    "w_v",
+    0.0101
+   ]
+  ],
+  "pm10_h24": [
+   [
+    "pm10_lag0",
+    0.4443
+   ],
+   [
+    "pm10_mean6",
+    0.1831
+   ],
+   [
+    "pm10_mean24",
+    0.0595
+   ],
+   [
+    "station",
+    0.0426
+   ],
+   [
+    "pm10_lag24",
+    0.0275
+   ],
+   [
+    "w_rh",
+    0.0254
+   ],
+   [
+    "pm10_lag1",
+    0.0245
+   ],
+   [
+    "w_blh",
+    0.0225
+   ],
+   [
+    "w_v",
+    0.019
+   ],
+   [
+    "pm10_std24",
+    0.0187
+   ]
+  ],
+  "pm10_h48": [
+   [
+    "pm10_lag0",
+    0.4737
+   ],
+   [
+    "pm10_mean6",
+    0.202
+   ],
+   [
+    "pm10_mean24",
+    0.0729
+   ],
+   [
+    "station",
+    0.0382
+   ],
+   [
+    "w_rh",
+    0.0351
+   ],
+   [
+    "pm10_lag48",
+    0.0261
+   ],
+   [
+    "w_blh",
+    0.0238
+   ],
+   [
+    "pm10_lag1",
+    0.0187
+   ],
+   [
+    "pm10_lag24",
+    0.0171
+   ],
+   [
+    "w_v",
+    0.0165
+   ]
+  ],
+  "pm10_h72": [
+   [
+    "pm10_lag0",
+    0.3611
+   ],
+   [
+    "pm10_mean6",
+    0.1427
+   ],
+   [
+    "station",
+    0.0704
+   ],
+   [
+    "pm10_mean24",
+    0.0651
+   ],
+   [
+    "w_rh",
+    0.0557
+   ],
+   [
+    "w_blh",
+    0.0409
+   ],
+   [
+    "pm10_lag48",
+    0.0327
+   ],
+   [
+    "w_v",
+    0.0297
+   ],
+   [
+    "month",
+    0.0246
+   ],
+   [
+    "pm10_lag24",
+    0.0214
+   ]
+  ]
+ },
+ "per_station_mae": {
+  "pm25": {
+   "1": {
+    "site_199": 5.5,
+    "site_251": 5.32,
+    "site_262": 3.62,
+    "site_275": 5.78,
+    "site_294": 15.05,
+    "site_298": 5.73,
+    "site_5595": 3.33,
+    "site_5596": 1.99,
+    "site_5597": 2.24,
+    "site_5598": 6.45,
+    "site_5599": 1.07,
+    "site_5600": 1.13,
+    "site_5602": 1.01,
+    "site_5604": 1.34
+   },
+   "6": {
+    "site_199": 8.06,
+    "site_251": 8.33,
+    "site_262": 6.26,
+    "site_275": 9.08,
+    "site_294": 17.69,
+    "site_298": 9.43,
+    "site_5595": 6.65,
+    "site_5596": 3.64,
+    "site_5597": 4.18,
+    "site_5598": 10.84,
+    "site_5599": 2.77,
+    "site_5600": 2.92,
+    "site_5602": 2.83,
+    "site_5604": 3.64
+   },
+   "12": {
+    "site_199": 8.95,
+    "site_251": 9.37,
+    "site_262": 7.37,
+    "site_275": 10.17,
+    "site_294": 18.94,
+    "site_298": 10.81,
+    "site_5595": 7.05,
+    "site_5596": 4.02,
+    "site_5597": 4.59,
+    "site_5598": 11.23,
+    "site_5599": 3.31,
+    "site_5600": 3.79,
+    "site_5602": 3.63,
+    "site_5604": 4.13
+   },
+   "24": {
+    "site_199": 8.57,
+    "site_251": 9.12,
+    "site_262": 6.69,
+    "site_275": 9.65,
+    "site_294": 17.69,
+    "site_298": 10.13,
+    "site_5595": 6.69,
+    "site_5596": 4.43,
+    "site_5597": 4.67,
+    "site_5598": 11.77,
+    "site_5599": 3.38,
+    "site_5600": 4.21,
+    "site_5602": 3.67,
+    "site_5604": 4.17
+   },
+   "48": {
+    "site_199": 9.27,
+    "site_251": 10.12,
+    "site_262": 7.18,
+    "site_275": 10.51,
+    "site_294": 18.08,
+    "site_298": 11.32,
+    "site_5595": 7.19,
+    "site_5596": 5.15,
+    "site_5597": 5.32,
+    "site_5598": 13.43,
+    "site_5599": 3.39,
+    "site_5600": 4.53,
+    "site_5602": 3.85,
+    "site_5604": 4.74
+   },
+   "72": {
+    "site_199": 10.38,
+    "site_251": 11.62,
+    "site_262": 8.99,
+    "site_275": 11.97,
+    "site_294": 18.83,
+    "site_298": 12.99,
+    "site_5595": 7.54,
+    "site_5596": 5.46,
+    "site_5597": 5.46,
+    "site_5598": 13.87,
+    "site_5599": 3.29,
+    "site_5600": 4.45,
+    "site_5602": 4.11,
+    "site_5604": 4.74
+   }
+  },
+  "pm10": {
+   "1": {
+    "site_199": 14.12,
+    "site_251": 11.14,
+    "site_262": 8.46,
+    "site_275": 13.38,
+    "site_298": 10.78,
+    "site_5595": 3.36,
+    "site_5596": 4.13,
+    "site_5597": 4.48,
+    "site_5598": 5.88,
+    "site_5599": 4.67,
+    "site_5600": 3.18,
+    "site_5602": 2.38,
+    "site_5604": 8.48
+   },
+   "6": {
+    "site_199": 21.06,
+    "site_251": 18.99,
+    "site_262": 15.46,
+    "site_275": 22.13,
+    "site_298": 19.58,
+    "site_5595": 6.58,
+    "site_5596": 7.4,
+    "site_5597": 7.54,
+    "site_5598": 10.74,
+    "site_5599": 8.82,
+    "site_5600": 9.07,
+    "site_5602": 5.76,
+    "site_5604": 13.38
+   },
+   "12": {
+    "site_199": 21.35,
+    "site_251": 18.63,
+    "site_262": 15.27,
+    "site_275": 21.57,
+    "site_298": 19.36,
+    "site_5595": 6.83,
+    "site_5596": 7.91,
+    "site_5597": 7.83,
+    "site_5598": 11.5,
+    "site_5599": 9.83,
+    "site_5600": 11.14,
+    "site_5602": 7.0,
+    "site_5604": 13.61
+   },
+   "24": {
+    "site_199": 20.21,
+    "site_251": 18.56,
+    "site_262": 15.3,
+    "site_275": 21.16,
+    "site_298": 20.16,
+    "site_5595": 6.87,
+    "site_5596": 8.79,
+    "site_5597": 7.75,
+    "site_5598": 12.61,
+    "site_5599": 10.0,
+    "site_5600": 11.63,
+    "site_5602": 7.28,
+    "site_5604": 13.63
+   },
+   "48": {
+    "site_199": 23.07,
+    "site_251": 22.93,
+    "site_262": 18.63,
+    "site_275": 25.29,
+    "site_298": 24.31,
+    "site_5595": 7.37,
+    "site_5596": 10.32,
+    "site_5597": 8.74,
+    "site_5598": 13.72,
+    "site_5599": 10.87,
+    "site_5600": 12.04,
+    "site_5602": 7.12,
+    "site_5604": 14.82
+   },
+   "72": {
+    "site_199": 22.83,
+    "site_251": 21.82,
+    "site_262": 17.77,
+    "site_275": 24.28,
+    "site_298": 24.3,
+    "site_5595": 7.99,
+    "site_5596": 10.99,
+    "site_5597": 9.71,
+    "site_5598": 15.49,
+    "site_5599": 11.46,
+    "site_5600": 12.75,
+    "site_5602": 7.62,
+    "site_5604": 15.84
+   }
+  }
+ },
+ "metrics": [
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 1,
+   "value": 4.35,
+   "baseline": {
+    "name": "persistence",
+    "value": 4.14
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 1,
+   "value": 4.35,
+   "baseline": {
+    "name": "cams",
+    "value": 16.87
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 1,
+   "value": 23.98,
+   "baseline": {
+    "name": "persistence",
+    "value": 19.26
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 1,
+   "value": 23.98,
+   "baseline": {
+    "name": "cams",
+    "value": 32.92
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 1,
+   "value": -1.15,
+   "baseline": {
+    "name": "persistence",
+    "value": -0.09
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 1,
+   "value": -1.15,
+   "baseline": {
+    "name": "cams",
+    "value": -6.27
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 1,
+   "value": 0.828,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 6,
+   "value": 7.0,
+   "baseline": {
+    "name": "persistence",
+    "value": 8.49
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 6,
+   "value": 7.0,
+   "baseline": {
+    "name": "cams",
+    "value": 16.87
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 6,
+   "value": 25.69,
+   "baseline": {
+    "name": "persistence",
+    "value": 26.61
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 6,
+   "value": 25.69,
+   "baseline": {
+    "name": "cams",
+    "value": 32.25
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 6,
+   "value": -1.59,
+   "baseline": {
+    "name": "persistence",
+    "value": -0.07
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 6,
+   "value": -1.59,
+   "baseline": {
+    "name": "cams",
+    "value": -5.95
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 6,
+   "value": 0.842,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 12,
+   "value": 7.83,
+   "baseline": {
+    "name": "persistence",
+    "value": 10.07
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 12,
+   "value": 7.83,
+   "baseline": {
+    "name": "cams",
+    "value": 16.86
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 12,
+   "value": 26.65,
+   "baseline": {
+    "name": "persistence",
+    "value": 30.5
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 12,
+   "value": 26.65,
+   "baseline": {
+    "name": "cams",
+    "value": 32.45
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 12,
+   "value": -1.58,
+   "baseline": {
+    "name": "persistence",
+    "value": 0.05
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 12,
+   "value": -1.58,
+   "baseline": {
+    "name": "cams",
+    "value": -5.94
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 12,
+   "value": 0.845,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 24,
+   "value": 7.65,
+   "baseline": {
+    "name": "persistence",
+    "value": 9.46
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 24,
+   "value": 7.65,
+   "baseline": {
+    "name": "cams",
+    "value": 16.79
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 24,
+   "value": 25.77,
+   "baseline": {
+    "name": "persistence",
+    "value": 35.58
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 24,
+   "value": 25.77,
+   "baseline": {
+    "name": "cams",
+    "value": 31.64
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 24,
+   "value": -1.25,
+   "baseline": {
+    "name": "persistence",
+    "value": 0.08
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 24,
+   "value": -1.25,
+   "baseline": {
+    "name": "cams",
+    "value": -6.01
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 24,
+   "value": 0.835,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 48,
+   "value": 8.31,
+   "baseline": {
+    "name": "persistence",
+    "value": 10.69
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 48,
+   "value": 8.31,
+   "baseline": {
+    "name": "cams",
+    "value": 16.81
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 48,
+   "value": 25.67,
+   "baseline": {
+    "name": "persistence",
+    "value": 36.56
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 48,
+   "value": 25.67,
+   "baseline": {
+    "name": "cams",
+    "value": 31.26
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 48,
+   "value": -1.06,
+   "baseline": {
+    "name": "persistence",
+    "value": 0.05
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 48,
+   "value": -1.06,
+   "baseline": {
+    "name": "cams",
+    "value": -5.98
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 48,
+   "value": 0.834,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 72,
+   "value": 9.01,
+   "baseline": {
+    "name": "persistence",
+    "value": 11.58
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 72,
+   "value": 9.01,
+   "baseline": {
+    "name": "cams",
+    "value": 16.78
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 72,
+   "value": 26.0,
+   "baseline": {
+    "name": "persistence",
+    "value": 37.4
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 72,
+   "value": 26.0,
+   "baseline": {
+    "name": "cams",
+    "value": 31.19
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 72,
+   "value": -1.36,
+   "baseline": {
+    "name": "persistence",
+    "value": 0.04
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 72,
+   "value": -1.36,
+   "baseline": {
+    "name": "cams",
+    "value": -5.96
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm25",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 72,
+   "value": 0.835,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 1,
+   "value": 7.28,
+   "baseline": {
+    "name": "persistence",
+    "value": 7.59
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 1,
+   "value": 7.28,
+   "baseline": {
+    "name": "cams",
+    "value": 47.33
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 1,
+   "value": 17.21,
+   "baseline": {
+    "name": "persistence",
+    "value": 17.35
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 1,
+   "value": 17.21,
+   "baseline": {
+    "name": "cams",
+    "value": 58.12
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 1,
+   "value": -1.49,
+   "baseline": {
+    "name": "persistence",
+    "value": -0.07
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 1,
+   "value": -1.49,
+   "baseline": {
+    "name": "cams",
+    "value": -45.56
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 1,
+   "value": 0.813,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 6,
+   "value": 12.91,
+   "baseline": {
+    "name": "persistence",
+    "value": 16.72
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 6,
+   "value": 12.91,
+   "baseline": {
+    "name": "cams",
+    "value": 47.0
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 6,
+   "value": 23.96,
+   "baseline": {
+    "name": "persistence",
+    "value": 32.04
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 6,
+   "value": 23.96,
+   "baseline": {
+    "name": "cams",
+    "value": 58.07
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 6,
+   "value": -2.45,
+   "baseline": {
+    "name": "persistence",
+    "value": 0.07
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 6,
+   "value": -2.45,
+   "baseline": {
+    "name": "cams",
+    "value": -45.16
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 6,
+   "value": 0.832,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 12,
+   "value": 13.35,
+   "baseline": {
+    "name": "persistence",
+    "value": 18.62
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 12,
+   "value": 13.35,
+   "baseline": {
+    "name": "cams",
+    "value": 47.06
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 12,
+   "value": 24.48,
+   "baseline": {
+    "name": "persistence",
+    "value": 33.95
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 12,
+   "value": 24.48,
+   "baseline": {
+    "name": "cams",
+    "value": 58.11
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 12,
+   "value": -2.76,
+   "baseline": {
+    "name": "persistence",
+    "value": 0.21
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 12,
+   "value": -2.76,
+   "baseline": {
+    "name": "cams",
+    "value": -45.21
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 12,
+   "value": 0.814,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 24,
+   "value": 13.56,
+   "baseline": {
+    "name": "persistence",
+    "value": 16.11
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 24,
+   "value": 13.56,
+   "baseline": {
+    "name": "cams",
+    "value": 47.25
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 24,
+   "value": 24.82,
+   "baseline": {
+    "name": "persistence",
+    "value": 31.48
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 24,
+   "value": 24.82,
+   "baseline": {
+    "name": "cams",
+    "value": 58.44
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 24,
+   "value": -3.05,
+   "baseline": {
+    "name": "persistence",
+    "value": 0.01
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 24,
+   "value": -3.05,
+   "baseline": {
+    "name": "cams",
+    "value": -45.4
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 24,
+   "value": 0.791,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 48,
+   "value": 15.58,
+   "baseline": {
+    "name": "persistence",
+    "value": 18.51
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 48,
+   "value": 15.58,
+   "baseline": {
+    "name": "cams",
+    "value": 47.4
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 48,
+   "value": 26.98,
+   "baseline": {
+    "name": "persistence",
+    "value": 34.58
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 48,
+   "value": 26.98,
+   "baseline": {
+    "name": "cams",
+    "value": 58.61
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 48,
+   "value": -3.74,
+   "baseline": {
+    "name": "persistence",
+    "value": -0.15
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 48,
+   "value": -3.74,
+   "baseline": {
+    "name": "cams",
+    "value": -45.51
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 48,
+   "value": 0.813,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 72,
+   "value": 15.85,
+   "baseline": {
+    "name": "persistence",
+    "value": 19.95
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "mae",
+   "horizon_h": 72,
+   "value": 15.85,
+   "baseline": {
+    "name": "cams",
+    "value": 47.52
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 72,
+   "value": 27.07,
+   "baseline": {
+    "name": "persistence",
+    "value": 36.26
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "rmse",
+   "horizon_h": 72,
+   "value": 27.07,
+   "baseline": {
+    "name": "cams",
+    "value": 58.73
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 72,
+   "value": -4.12,
+   "baseline": {
+    "name": "persistence",
+    "value": -0.36
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "bias",
+   "horizon_h": 72,
+   "value": -4.12,
+   "baseline": {
+    "name": "cams",
+    "value": -45.63
+   },
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  },
+  {
+   "model": "forecast_pm10",
+   "version": "vayunetra-forecast@v1",
+   "metric": "p10_p90_coverage",
+   "horizon_h": 72,
+   "value": 0.823,
+   "split": "test 2024-07..2025-12, chronological (train 2019-2023 excl. 2020 lockdown, valid 2024-H1); valid-time weather and CAMS are archived values",
+   "computed_at": "2026-11-29T04:34:25Z"
+  }
+ ]
+}
