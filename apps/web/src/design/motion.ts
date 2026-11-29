@@ -29,4 +29,17 @@ export const reveal = {
   variants: fadeUp,
 } as const;
 
+/** `reveal`, with an extra stagger delay — for siblings revealed in the same viewport (e.g. portal cards). */
+export function revealDelayed(delay: number) {
+  return {
+    initial: 'initial',
+    whileInView: 'animate',
+    viewport: { once: true, amount: 0.25 },
+    variants: {
+      initial: fadeUp.initial,
+      animate: { ...fadeUp.animate, transition: { duration: 0.24, ease: easeOutExpo, delay } },
+    } satisfies Variants,
+  } as const;
+}
+
 export const pressable = { whileTap: { scale: 0.96 }, transition: spring } as const;

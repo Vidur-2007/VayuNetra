@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { PageTransition } from '@/design/components/PageTransition';
 import { LanguageSwitch } from '@/design/components/LanguageSwitch';
 import { Button } from '@/design/ui/button';
@@ -11,7 +11,9 @@ import { Card, CardContent, CardDescription, CardTitle } from '@/design/ui/card'
 import { api, qk } from '@/lib/api/endpoints';
 import { LANDING_INCIDENT } from '@/mocks/data/landingIncident';
 import { WARDS } from '@/mocks/data/wards';
+import { reveal, revealDelayed } from '@/design/motion';
 import { CloudTexture } from './landing/CloudTexture';
+import { useLenisScroll } from './landing/useLenisScroll';
 import type { Naqi } from '@/contract/types';
 
 const CityCloud = lazy(() => import('./landing/CityCloud'));
@@ -30,6 +32,7 @@ export default function Landing() {
   const reducedMotion = useReducedMotion();
   const [webgl] = useState(detectWebGL);
   const [mobile, setMobile] = useState(false);
+  useLenisScroll(!!reducedMotion);
   useEffect(() => {
     const check = () => setMobile(window.innerWidth < 768);
     check();
@@ -60,7 +63,14 @@ export default function Landing() {
               <CityCloud wards={WARDS} naqiByWard={naqiByWard} windDeg={250} mobile={mobile} />
             </Suspense>
           ) : (
-            <div data-testid="hero-fallback" className="absolute inset-0" aria-hidden />
+            <img
+              src="/hero-fallback.jpg"
+              alt=""
+              aria-hidden
+              fetchPriority="high"
+              data-testid="hero-fallback"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           )}
 
           <div className="relative z-10 flex items-center justify-between px-6 py-5 sm:px-10">
@@ -79,33 +89,35 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-5xl gap-8 px-6 py-16 sm:grid-cols-2 sm:px-10 lg:grid-cols-3">
-          <LiveSection title={t('landing.sections.what_title')} value={`${cityNaqi}`} unit="NAQI" />
-          <LiveSection title={t('landing.sections.where_title')} value={`${LANDING_INCIDENT.hotspot_count}`} unit="hotspots" />
-          <LiveSection title={t('landing.sections.why_title')} value={LANDING_INCIDENT.leading_hypothesis} />
-          <LiveSection title={t('landing.sections.next_title')} value={`${Math.round(LANDING_INCIDENT.episode_probability * 100)}%`} unit="episode probability" />
-          <LiveSection title={t('landing.sections.do_title')} value={LANDING_INCIDENT.last_verified_action} />
-        </section>
+        <LiveSection index={0} title={t('landing.sections.what_title')} value={`${cityNaqi}`} unit="NAQI" />
+        <LiveSection index={1} title={t('landing.sections.where_title')} value={`${LANDING_INCIDENT.hotspot_count}`} unit="hotspots" />
+        <LiveSection index={2} title={t('landing.sections.why_title')} value={LANDING_INCIDENT.leading_hypothesis} />
+        <LiveSection index={3} title={t('landing.sections.next_title')} value={`${Math.round(LANDING_INCIDENT.episode_probability * 100)}%`} unit="episode probability" />
+        <LiveSection index={4} title={t('landing.sections.do_title')} value={LANDING_INCIDENT.last_verified_action} />
 
-        <section className="mx-auto grid max-w-3xl gap-4 px-6 py-8 sm:grid-cols-2 sm:px-10">
-          <Card>
-            <CardTitle>{t('landing.portals.citizen')}</CardTitle>
-            <CardDescription>{t('landing.portals.citizen_desc')}</CardDescription>
-            <CardContent>
-              <Button asChild>
-                <Link to="/app/welcome">{t('landing.cta_open_app')}</Link>
-              </Button>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardTitle>{t('landing.portals.authority')}</CardTitle>
-            <CardDescription>{t('landing.portals.authority_desc')}</CardDescription>
-            <CardContent>
-              <Button asChild variant="outline">
-                <Link to="/authority">{t('landing.portals.authority')}</Link>
-              </Button>
-            </CardContent>
-          </Card>
+        <section className="mx-auto grid max-w-3xl gap-4 px-6 py-16 sm:grid-cols-2 sm:px-10">
+          <motion.div {...reveal}>
+            <Card>
+              <CardTitle>{t('landing.portals.citizen')}</CardTitle>
+              <CardDescription>{t('landing.portals.citizen_desc')}</CardDescription>
+              <CardContent>
+                <Button asChild>
+                  <Link to="/app/welcome">{t('landing.cta_open_app')}</Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </motion.div>
+          <motion.div {...revealDelayed(0.1)}>
+            <Card>
+              <CardTitle>{t('landing.portals.authority')}</CardTitle>
+              <CardDescription>{t('landing.portals.authority_desc')}</CardDescription>
+              <CardContent>
+                <Button asChild variant="outline">
+                  <Link to="/authority">{t('landing.portals.authority')}</Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </motion.div>
         </section>
 
         <footer className="border-line mx-auto max-w-5xl border-t px-6 py-10 text-sm sm:px-10">
@@ -117,14 +129,26 @@ export default function Landing() {
   );
 }
 
-function LiveSection({ title, value, unit }: { title: string; value: string; unit?: string }) {
+// Stripe pacing (design notes): one claim per section, generous vertical rhythm, alternating surface tone
+// in place of a divider line (master §12.6: no borders by default). Revealed once as it scrolls into view.
+// master §12.4: Geist Mono is for numbers; a sentence (the hypothesis, the verified action) reads as a
+// statement in the display face instead, never in the monospace "number" voice.
+const isNumeric = (value: string) => /^-?[\d.,%]+$/.test(value.trim());
+
+function LiveSection({ index, title, value, unit }: { index: number; title: string; value: string; unit?: string }) {
   return (
-    <div className="flex flex-col gap-2">
-      <p className="font-display text-sm font-semibold">{title}</p>
-      <p className="font-mono tabular text-2xl leading-tight">
-        {value}
-        {unit && <span className="text-text-2 ml-1 font-sans text-sm">{unit}</span>}
-      </p>
-    </div>
+    <section className={index % 2 === 1 ? 'bg-surface-2' : undefined}>
+      <motion.div {...reveal} className="mx-auto flex max-w-2xl flex-col gap-3 px-6 py-20 sm:px-10 sm:py-28">
+        <p className="font-display text-xl font-semibold sm:text-2xl">{title}</p>
+        {isNumeric(value) ? (
+          <p className="font-mono tabular text-4xl leading-tight sm:text-5xl">
+            {value}
+            {unit && <span className="text-text-2 ml-2 font-sans text-base sm:text-lg">{unit}</span>}
+          </p>
+        ) : (
+          <p className="font-display max-w-xl text-2xl leading-snug font-medium sm:text-3xl">{value}</p>
+        )}
+      </motion.div>
+    </section>
   );
 }

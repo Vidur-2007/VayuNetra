@@ -7,7 +7,7 @@ Legend: **Working** · **Partial** · **Mocked** · **Not built**. Checked in th
 | # | Task | Status | Notes |
 |---|---|---|---|
 | D0.1 | UI toolkit install + design notes | Working | `~/.claude/skills/{design-taste-frontend,impeccable,motionsites-web-builder,reanimate}`; `docs/progress/D-design-notes.md` written (Apple/Stripe read; no Duolingo design.md exists in awesome-design-md, used master spec instead) |
-| D0.2 | `apps/web` scaffold (Vite+React19+TS strict+Tailwind4+Motion+Lenis+TanStack Query+react-router+i18next+Leaflet+Recharts+three+R3F+drei+vite-plugin-pwa+html-to-image); fonts; tokens.css | Working | `npm run build` and `npm run dev` both green. Lenis and Leaflet are installed but not yet wired into a screen (no scroll story or map built yet — that's D1/D-P1) |
+| D0.2 | `apps/web` scaffold (Vite+React19+TS strict+Tailwind4+Motion+Lenis+TanStack Query+react-router+i18next+Leaflet+Recharts+three+R3F+drei+vite-plugin-pwa+html-to-image); fonts; tokens.css | Working | `npm run build` and `npm run dev` both green. Lenis wired into the landing as of D5; Leaflet still unused (no map screen built yet) |
 | D0.3 | `contract/types.ts` verbatim; API client + endpoints.ts; `useEventStream`; NAQI band helper; demo auth | Working | Demo auth is a persisted anonymous citizen id (no login screen exists in the citizen route list); `useEventStream` polls in mock mode, opens two `EventSource`s in hybrid/live (untested against real SSE yet — A/B not running) |
 | D0.4 | Mocks: wards, AirNow, forecast, alerts, festival alert, Diwali landing summary, assistant SSE, report responses | Working | 8 Hyderabad wards; deterministic per-ward generators |
 | D0.5 | Shared components: NaqiChip, BigNaqi, OriginBadge, ProvenanceLine, StateViews, ForecastStrip, PageTransition, LanguageSwitch | Working | |
@@ -23,7 +23,7 @@ Legend: **Working** · **Partial** · **Mocked** · **Not built**. Checked in th
 | D2 | My Air | Working | Big NAQI (pollutant labels now PM2.5/NO₂/etc, not raw codes), forecast strip, cigarette-equivalent, precautions link, hotspots list (origin badge per row) and "Turn on alerts" all render from mocks; best-time-outside computed; i18n'd empty state; cards fade in staggered on mount; reviewed at 360/768/1440 — no §12.9 items. Fixed a real bug found during screenshot review (see note below). Real hybrid-mode check still pending (D11) |
 | D3 | Alerts | Working | List + WhatsApp share, now i18n'd alert-kind labels and staggered entrance; school-commute alert setup form built (ward + time, persisted to localStorage, inline saved confirmation). Reviewed at 360/768/1440 — no §12.9 items |
 | D4 | PWA | Working | Manifest validated (name/icons/start_url/display), service worker registers and activates (checked on a built preview server); install banner (global chrome, not a per-screen action) shows on `beforeinstallprompt` with an iOS "Add to Home Screen" hint fallback; "Turn on alerts" now also requests Notification permission and calls Web Push subscribe when a VAPID key is configured (`VITE_VAPID_PUBLIC_KEY`, not set until B issues one — degrades to "permission granted, no subscription sent" meanwhile); My Air falls back to the last cached AirNow (marked stale) when offline and no cache-first network response exists |
-| D5 | Landing | Partial | Five sections, R3F point cloud (colour-by-NAQI, wind-driven drift), portal cards, footer all built; LCP not yet measured on a throttled profile; texture is an SVG turbulence stand-in, not a licensed photo |
+| D5 | Landing | Working | Five sections restructured to Stripe pacing (one claim per section, full-width, alternating surface tone, viewport-triggered reveal — MotionSites `scroll.md` recipe); Lenis wired (landing only, off under reduced motion); real still-image hero fallback (`public/hero-fallback.jpg`, a generated approximation of the point cloud) replaces the empty div; LCP measured at 2.40-2.44s across 4 runs on a throttled mobile profile (`scripts/measure-lcp.mjs`) — **under the 2.5s budget but by a narrow ~70-100ms margin**, worth tightening in the Phase 3 performance pass. Fixed a real bug found during review: long-sentence values (the hypothesis, the verified action) were set in Geist Mono, which master §12.4 reserves for numbers — now only numeric values use it. Texture is an SVG turbulence stand-in, not a licensed photo |
 
 ## D-P2 / D-P3
 
@@ -43,7 +43,7 @@ Not started. D6 report flow has a working skeleton (submit → received → chec
 
 ## Known gaps / follow-ups for D-P1
 
-- Lenis smooth scroll not yet wired to the landing.
-- `MyAir` chunk bundles recharts eagerly (403 KB) — should become its own lazy chunk alongside the forecast chart.
-- No real "still image" asset for the hero's reduced-motion/no-WebGL fallback yet (an empty div today) — needs an actual rendered frame once the cloud's look is finalized.
-- Taste skill / Impeccable polish passes have not been run against any screen yet; screenshots at 360/768/1440 not taken.
+- `MyAir` chunk still bundles recharts eagerly (~400 KB) — should become its own lazy chunk alongside the forecast chart.
+- Landing's LCP has only a ~70-100 ms margin under the throttled-mobile budget (measured 2.40-2.44 s vs the 2.5 s cutoff) — fine today but worth a font-preload pass in Phase 3 before it's re-measured on less friendly hardware.
+- Impeccable hasn't been run yet (the Taste skill's own `gate.mjs`/`deal.mjs` pipeline assumes its own static-HTML component kit and doesn't apply to this contract-driven React app; its design checklist was applied manually screen-by-screen instead — each D-P1 row above records that review).
+- D1-D5 all have at least one Playwright smoke-test route covered; dedicated `apps/web/e2e` tests per flow (landing, onboarding, My Air, alerts, report, ask) are still D-P3's job, not built yet.
