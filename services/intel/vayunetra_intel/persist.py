@@ -1,8 +1,7 @@
 """Write-through persistence of incidents and investigations to B's tables (B6), and reload at startup.
 
 The in-memory store stays the serving copy (fast SSE polling); every state change is written here so a restart
-— or the integrated app — sees the same incidents, steps, evidence, hypotheses, portfolios, reports, alerts and
-assignments. Each successful save calls shared.changed(), so other serverless instances reload (shared.reload).
+— or the integrated app — sees the same incidents, steps, evidence, hypotheses, portfolios and reports.
 Failures are logged and never break an API call. Works on SQLite (dev/tests) and Postgres (1001_intel.sql).
 """
 from __future__ import annotations
@@ -12,10 +11,8 @@ from datetime import datetime, timezone
 
 from sqlalchemy import delete, insert, select
 
-from . import shared
-from .config import get_settings
-from .db import (agent_steps, alerts, assignments, evidence, hypotheses, incidents, investigations, portfolios,
-                 reports, session_scope)
+from .db import (agent_steps, assignments, evidence, hypotheses, incidents, investigations, portfolios, reports,
+                 session_scope)
 from .ports import parse_dt
 
 log = logging.getLogger("vayunetra.intel.persist")
@@ -58,8 +55,6 @@ def save_incident(inc: dict, event_ids: list[str] | None = None) -> None:
                 "event_ids": list(event_ids or []), "updated_at": datetime.now(timezone.utc)})
     except Exception:
         log.warning("could not persist incident %s", inc.get("id"), exc_info=True)
-        return
-    shared.changed()
 
 
 def _ev_row(inv_id: str, e: dict) -> dict:
@@ -128,8 +123,6 @@ def save_investigation(inv: dict, extra: dict | None = None) -> None:
                     "alerts": rep["alerts"], "kind": "plan", "investigation_id": inv["id"]})
     except Exception:
         log.warning("could not persist investigation %s", inv.get("id"), exc_info=True)
-        return
-    shared.changed()
 
 
 def save_assignments(incident_id: str, rows: list[dict], portfolio_id: str | None = None) -> None:
@@ -142,38 +135,6 @@ def save_assignments(incident_id: str, rows: list[dict], portfolio_id: str | Non
                                                       deadline=_ts(a["deadline"]), status=a["status"]))
     except Exception:
         log.warning("could not persist assignments for %s", incident_id, exc_info=True)
-        return
-    shared.changed()
-
-
-def save_alert(alert: dict) -> None:
-    try:
-        with session_scope() as db:
-            _upsert(db, alerts, {"id": alert["id"]}, {
-                "audience": alert["audience"], "ward_id": alert["ward_id"], "kind": alert["kind"],
-                "severity": alert["severity"], "message": alert["message"], "created_at": _ts(alert["created_at"]),
-                "incident_id": alert.get("incident_id")})
-    except Exception:
-        log.warning("could not persist alert %s", alert.get("id"), exc_info=True)
-        return
-    shared.changed()
-
-
-def steps_after(investigation_id: str, after: int) -> tuple[list[dict], str | None]:
-    """Serverless stream followers: the run's steps with seq > after, and its current status, from the database."""
-    with session_scope() as db:
-        rows = db.execute(select(agent_steps).where(agent_steps.c.investigation_id == investigation_id,
-                                                    agent_steps.c.seq > after).order_by(agent_steps.c.seq)).all()
-        status = db.execute(select(investigations.c.status).where(investigations.c.id == investigation_id)).scalar()
-    return [_step_doc(r) for r in rows], status
-
-
-def _step_doc(r) -> dict:
-    s = {"seq": r.seq, "agent": r.agent, "kind": r.kind, "at": _iso_ms(r.at)}
-    for k in ("tool", "input", "output", "ms", "ok"):
-        if getattr(r, k) is not None:
-            s[k] = getattr(r, k)
-    return s
 
 
 def load_all(store) -> int:
@@ -187,8 +148,6 @@ def load_all(store) -> int:
             st_rows = db.execute(select(agent_steps).order_by(agent_steps.c.investigation_id, agent_steps.c.seq)).all()
             pf_rows = db.execute(select(portfolios)).all()
             rp_rows = db.execute(select(reports)).all()
-            al_rows = db.execute(select(alerts)).all()
-            as_rows = db.execute(select(assignments)).all()
     except Exception:
         log.warning("could not load persisted state", exc_info=True)
         return 0
@@ -212,7 +171,11 @@ def load_all(store) -> int:
         for r in st_rows:
             inv = store.investigations.get(r.investigation_id)
             if inv is not None:
-                inv["steps"].append(_step_doc(r))
+                s = {"seq": r.seq, "agent": r.agent, "kind": r.kind, "at": _iso_ms(r.at)}
+                for k in ("tool", "input", "output", "ms", "ok"):
+                    if getattr(r, k) is not None:
+                        s[k] = getattr(r, k)
+                inv["steps"].append(s)
         for r in ev_rows:
             if r.investigation_id in store.investigations:
                 store.investigations[r.investigation_id]["evidence"].append(_ev_doc(r))
@@ -240,23 +203,8 @@ def load_all(store) -> int:
             if inv is not None:
                 inv["report"] = {"id": r.id, "incident_id": r.incident_id, "markdown": r.markdown,
                                  "citations": r.citations, "alerts": r.alerts}
-        known = {a["id"] for a in store.alerts}
-        for r in al_rows:
-            if r.id not in known:
-                a = {"id": r.id, "audience": r.audience, "ward_id": r.ward_id, "kind": r.kind, "severity": r.severity,
-                     "message": r.message, "created_at": _iso(r.created_at), "incident_id": r.incident_id}
-                store.alerts.append({k: v for k, v in a.items() if v is not None})
-        by_inc: dict[str, list[dict]] = {}
-        for r in as_rows:
-            by_inc.setdefault(r.incident_id, []).append(
-                {"id": r.id, "incident_id": r.incident_id, "action_id": r.action_id, "department": r.department,
-                 "deadline": _iso(r.deadline), "status": r.status})
-        if by_inc:
-            store.assignments = [a for a in store.assignments if a["incident_id"] not in by_inc] +                 [a for rows in by_inc.values() for a in rows]
-        # an investigation that was running when the process stopped cannot resume its thread. Serverless: another
-        # instance may be driving it right now, and a cut-off run resumes from its checkpoint (agents/runs.drive)
-        if not get_settings().serverless:
-            for inv in store.investigations.values():
-                if inv["status"] == "running" and inv["id"] in {r.id for r in inv_rows}:
-                    inv["status"] = "failed"
+        # an investigation that was running when the process stopped cannot resume its thread
+        for inv in store.investigations.values():
+            if inv["status"] == "running" and inv["id"] in {r.id for r in inv_rows}:
+                inv["status"] = "failed"
     return len(inc_rows)

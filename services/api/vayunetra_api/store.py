@@ -123,17 +123,6 @@ class Store:
     def is_replay(self) -> bool:
         return self.replay_episode is not None
 
-    # -- pickling (serverless.py snapshots the processed live store to share it between instances)
-    def __getstate__(self) -> dict:
-        with self.lock:
-            state = self.__dict__.copy()
-        state.pop("lock", None)
-        return state
-
-    def __setstate__(self, state: dict) -> None:
-        self.__dict__.update(state)
-        self.lock = threading.RLock()
-
     # -- stations and readings
     def upsert_station(self, st: StationMeta) -> None:
         with self.lock:
@@ -225,12 +214,6 @@ def set_replay(store: Store | None) -> None:
     global _replay
     with _lock:
         _replay = store
-
-
-def replace_live(st: Store) -> None:
-    """Serverless: serve a live store loaded from the shared snapshot (readers holding the old one keep it)."""
-    global live
-    live = st
 
 
 def reset_live() -> Store:

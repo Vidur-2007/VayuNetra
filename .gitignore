@@ -25,7 +25,3 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
-
-# Vercel
-.vercel
-.vercel-dist

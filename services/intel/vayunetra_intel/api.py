@@ -156,8 +156,6 @@ async def stream_investigation(investigation_id: str, request: Request, after: i
     start = int(last_event_id) if (last_event_id or "").isdigit() else after
     hb = get_settings().sse_heartbeat_s
     loop = asyncio.get_running_loop()
-    if get_settings().serverless:
-        return _sse(_serverless_steps(investigation_id, request, start, follow))
 
     async def gen():
         sent, last_beat = start, loop.time()
@@ -178,57 +176,6 @@ async def stream_investigation(investigation_id: str, request: Request, after: i
             await asyncio.sleep(0.1)
 
     return _sse(gen())
-
-
-async def _serverless_steps(investigation_id: str, request: Request, start: int, follow: bool) -> AsyncIterator[str]:
-    """Serverless investigation stream. If the run is recorded as running and nobody drives it, this request drives
-    it (agents/runs.drive, on a worker thread) and streams the steps from memory; otherwise it follows the steps
-    another instance writes to agent_steps. A driving request stays open until the run is saved, even if the
-    viewer leaves; a following one ends after SSE_MAX_S (EventSource reconnects with Last-Event-ID)."""
-    import threading
-
-    from starlette.concurrency import run_in_threadpool
-
-    from . import persist
-    from .agents import runs
-    s = get_settings()
-    loop = asyncio.get_running_loop()
-    t0 = last_beat = loop.time()
-    sent = start
-    driver: threading.Thread | None = None
-    inv = store.investigation(investigation_id)
-    if inv and inv["status"] == "running" and not runs.is_driving(investigation_id):
-        driver = threading.Thread(target=runs.drive, args=(investigation_id,), daemon=True,
-                                  name=f"drive-{investigation_id}")
-        driver.start()
-        await asyncio.sleep(0.2)            # let it take the lease (or find it taken)
-    yield HEARTBEAT
-    try:
-        while True:
-            alive = driver is not None and driver.is_alive()
-            if runs.is_driving(investigation_id):
-                inv = store.investigation(investigation_id) or {"steps": [], "status": "running"}
-                new, status = [x for x in inv["steps"] if x["seq"] > sent], inv["status"]
-            else:
-                new, status = await run_in_threadpool(persist.steps_after, investigation_id, sent)
-            for x in new:
-                yield format_event(S.dump(S.AgentStep.model_validate(x)), id=x["seq"])
-                sent = x["seq"]
-            if not alive:
-                if not follow and status != "running" and not new:
-                    break
-                if loop.time() - t0 >= s.sse_max_s or await request.is_disconnected():
-                    break
-            if loop.time() - last_beat >= s.sse_heartbeat_s:
-                yield HEARTBEAT
-                last_beat = loop.time()
-            await asyncio.sleep(0.15 if runs.is_driving(investigation_id) else 1.0)
-    finally:
-        if driver is not None and driver.is_alive():
-            # keep the function alive until the run is saved; shielded, because a viewer leaving cancels the stream
-            import anyio
-            with anyio.CancelScope(shield=True):
-                await run_in_threadpool(driver.join, max(5.0, s.sse_max_s + 25 - (loop.time() - t0)))
 
 
 # ---------- mitigation
@@ -326,8 +273,6 @@ def create_alert(body: S.AlertCreateRequest, role: str | None = Header(None, ali
              "severity": body.severity, "message": {"en": body.message_en, "hi": tr["hi"], "te": tr["te"]},
              "created_at": now_iso()}
     store.alerts.append(alert)
-    from .persist import save_alert
-    save_alert(alert)
     intel_bus.publish("alert_created", alert)
     from . import push
     store.last_push[alert["id"]] = push.send_alert(alert).as_dict()
@@ -464,43 +409,16 @@ async def intel_events(q: asyncio.Queue, heartbeat_s: float, limit: int | None =
 
 
 @router.get("/intel/stream")
-async def intel_stream(request: Request):
+async def intel_stream():
     """SSE named events: incident_opened, incident_updated (Incident), alert_created (Alert)."""
     q = intel_bus.subscribe()
-    s = get_settings()
 
     async def gen():
         try:
-            async for chunk in intel_events(q, s.sse_heartbeat_s):
+            async for chunk in intel_events(q, get_settings().sse_heartbeat_s):
                 yield chunk
         finally:
             intel_bus.unsubscribe(q)
-
-    async def serverless_gen():
-        """Serverless: other instances' changes arrive by re-checking shared state every few seconds
-        (shared.sync -> shared.reload publishes the differences); ends before the function time limit."""
-        from starlette.concurrency import run_in_threadpool
-        from . import shared
-        loop = asyncio.get_running_loop()
-        t0 = last_beat = loop.time()
-        try:
-            yield HEARTBEAT
-            while loop.time() - t0 < s.sse_max_s and not await request.is_disconnected():
-                try:
-                    event, data = await asyncio.wait_for(q.get(), timeout=3.0)
-                except asyncio.TimeoutError:
-                    await run_in_threadpool(shared.sync)
-                    if loop.time() - last_beat >= s.sse_heartbeat_s:
-                        yield HEARTBEAT
-                        last_beat = loop.time()
-                    continue
-                model = S.Alert if event == "alert_created" else S.Incident
-                yield format_event(S.dump(model.model_validate(data)), event=event)
-        finally:
-            intel_bus.unsubscribe(q)
-
-    if s.serverless:
-        return _sse(serverless_gen())
 
     return _sse(gen())
 
