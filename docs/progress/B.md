@@ -35,7 +35,7 @@ Last updated: 2026-11-29 (end of B-P1)
 | # | Task | R/S | Status | Notes |
 |---|---|---|---|---|
 | B9 | Optimiser `engines/optimiser.py` (PuLP) + greedy comparison | R | Working | CBC MILP: binary actions, per-source caps (no double counting), budget, lead time, department capacity, exclusivity; `reduction` or `protected_exposure` (advisories × sensitive sites). Chosen set re-scored with the exact interval engine; greedy comparison always attached. Tests: optimal vs brute force over all 2¹⁴ subsets; ₹3 lakh vs ₹6 lakh give different feasible portfolios |
-| B10 | Verifier rules (≥ 2 evidence kinds, numbers in evidence, wording check, loop) | R | Not built | Deterministic wording/number check exists in `ai/fallbacks.check_wording` |
+| B10 | Verifier rules (≥ 2 evidence kinds, numbers in evidence, wording check, loop) | R | Working | Hypotheses with < 2 independent evidence kinds are rejected (listed in the decision) and the rest re-ranked; every number in text must be in evidence or that hypothesis's engine output; wording checked deterministically + LLM `verifier_wording` when available. Loops (wider search, ≤ 2) only when insufficient: leading rejected, nothing left, or a text problem. Portfolios re-planned on verified hypotheses. On Diwali, traffic (ratio/CO/NO2 = one kind) is rejected |
 | B11 | Approval → resume → assignments → reporter; en/hi/te alerts | R | Not built | Stub approve returns fixture report + alerts |
 | B12 | RAG over CPCB/WHO/CAQM/NCAP documents | R | Not built | |
 | B13 | Alerts + Web Push (VAPID) | R | Not built | `/api/push/subscribe` stores in memory; no push sent |

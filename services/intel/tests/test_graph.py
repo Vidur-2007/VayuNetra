@@ -123,7 +123,7 @@ def test_verifier_loops_on_invented_number_then_uses_deterministic_text(client, 
     _, inv = _inject(client, id="evt_loop", detected_at="2026-03-03T10:00:00Z")
     decisions = [st["output"] for st in inv["steps"] if st["kind"] == "verifier_decision"]
     assert decisions[0]["action"] == "loop" and any(p["reason"] == "unsupported_number" for p in decisions[0]["problems"])
-    assert decisions[-1]["ok"] is True and len(decisions) == 2
+    assert decisions[-1]["sufficient"] is True and len(decisions) == 2
     assert llm.n_explain == 1                       # the loop re-ran with deterministic wording
     from sqlalchemy import select as _select
     from vayunetra_intel.db import ai_cache, session_scope as _scope

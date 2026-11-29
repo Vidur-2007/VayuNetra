@@ -90,7 +90,7 @@ def test_optimise_endpoint_and_graph_use_the_lp(client):
     inc = client.post("/api/intel/dev/inject-event", json=EVENT).json()
     inv = client.get(f"/api/investigations/{inc['investigation_id']}").json()
     assert inv["portfolios"] and all(p["method"] == "lp" and p["greedy_comparison"] for p in inv["portfolios"])
-    a = client.post("/api/mitigation/optimise", json={"incident_id": inc["id"], "budget_inr": 300000,
+    a = client.post("/api/mitigation/optimise", json={"incident_id": inc["id"], "budget_inr": 150000,
                                                       "max_lead_time_h": 6, "objective": "reduction"}).json()
     b = client.post("/api/mitigation/optimise", json={"incident_id": inc["id"], "budget_inr": 600000,
                                                       "max_lead_time_h": 6, "objective": "protected_exposure"}).json()

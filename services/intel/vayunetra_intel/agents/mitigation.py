@@ -13,7 +13,7 @@ from ..engines import mitigation as M
 from ..engines import optimiser
 from ..engines.readings import pollutant_summary
 
-DEFAULT_BUDGETS = (300000, 600000)
+DEFAULT_BUDGETS = (150000, 400000)        # ₹1.5 lakh vs ₹4 lakh: the second budget usually buys more
 DEFAULT_MAX_LEAD_H = 6.0
 
 

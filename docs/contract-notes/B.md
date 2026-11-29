@@ -47,6 +47,10 @@ Ward ids used: `kukatpally`, `sanathnagar`, `malkajgiri`, `uppal`. Station ids: 
 
 Heartbeat on every stream: an SSE comment `: heartbeat` every 15 s (and one on connect).
 
+## Verifier (B10)
+
+The `verifier_decision` step output is `{ok, sufficient, problems[], rejected[{source, rank, kinds, reason}], kept[], text_problems, loop, action}`. `action` is one of `loop`, `accept`, `accept_after_rejections`, `accept_with_fallback`, `no_hypothesis_met_the_evidence_bar`. Rejected hypotheses are removed from `Investigation.hypotheses`, which are re-ranked from 1. Show `rejected` in the Command Center as "not enough independent evidence".
+
 ## Mitigation (B7/B8)
 
 - `GET /api/mitigation/actions` serves the 14-action catalogue (`data/actions/actions.json`). Every number is an assumption, and each action has a `note` on its basis.

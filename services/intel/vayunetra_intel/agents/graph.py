@@ -232,22 +232,46 @@ def mitigation_agent(state: InvestigationState) -> dict:
 
 
 def verifier(state: InvestigationState) -> dict:
+    """B10: reject weakly supported hypotheses, check numbers and wording, loop back (≤ 2) when insufficient."""
     run = get_run(state.investigation_id)
     run.emit("verifier", "step_started", input={"loop": state.loop})
+    from .mitigation import DEFAULT_BUDGETS, DEFAULT_MAX_LEAD_H, build_portfolio
     from .verify import verify
     decision = verify(state.model_dump())
-    loop_back = not decision["ok"] and state.loop < MAX_LOOPS
-    decision.update(loop=state.loop, action="loop" if loop_back else ("accept" if decision["ok"] else "accept_with_fallback"))
+    loop_back = not decision["sufficient"] and state.loop < MAX_LOOPS
+    if loop_back:
+        action = "loop"
+    elif decision["ok"]:
+        action = "accept"
+    elif decision["hypotheses"]:
+        action = "accept_after_rejections" if not decision["text_problems"] else "accept_with_fallback"
+    else:
+        action = "no_hypothesis_met_the_evidence_bar"
+    kept = decision.pop("hypotheses")
+    decision.update(loop=state.loop, action=action)
     run.emit("verifier", "verifier_decision", output=decision)
     upd: dict = {"verifier": decision}
     if decision["text_problems"]:
         gateway.invalidate((state.attribution or {}).get("explain_cache_key"))      # never replay rejected text
     if loop_back:
         upd.update(loop=state.loop + 1, deterministic_text=state.deterministic_text or decision["text_problems"] > 0)
-    elif not decision["ok"] and decision["text_problems"]:
-        # out of loops: replace LLM wording with the deterministic explanation
-        hyps, _ = _explain((state.attribution or {}).get("hypotheses", []), state.evidence, deterministic=True)
-        upd["attribution"] = {**(state.attribution or {}), "hypotheses": hyps}
+        return upd
+    original = (state.attribution or {}).get("hypotheses", [])
+    reranked = [h["source"] for h in kept] != [h["source"] for h in original]
+    if decision["text_problems"] or reranked:
+        kept, _ = _explain(kept, state.evidence, deterministic=True)
+    upd["attribution"] = {**(state.attribution or {}), "hypotheses": kept, "rejected": decision["rejected"]}
+    if reranked:
+        # portfolios must rest on verified hypotheses only
+        inv = {"hypotheses": kept, "forecast": state.forecast}
+        pfs = []
+        for budget in DEFAULT_BUDGETS:
+            pf = build_portfolio(state.incident, inv, budget, DEFAULT_MAX_LEAD_H) if kept else None
+            if pf and all(pf["actions"] != p["actions"] for p in pfs):
+                pfs.append(pf)
+        upd["portfolios"] = pfs
+        run.emit("verifier", "finding", output={"replanned_portfolios": [p["id"] for p in pfs],
+                                                "on_hypotheses": [h["source"] for h in kept]})
     return upd
 
 
