@@ -1,0 +1,80 @@
+{
+ "generated_at": "2026-11-29T05:28:42Z",
+ "anomaly": {
+  "precision": 0.7631578947368421,
+  "recall": 0.9666666666666667,
+  "real_events_per_station_day": 0.09047619047619047,
+  "tp": 29,
+  "fn": 1,
+  "fault_events": 9,
+  "fault_false_alarms": {
+   "flatline": 2,
+   "pm25_gt_pm10": 2,
+   "co_glitch": 5
+  },
+  "windows": 30
+ },
+ "episode": {
+  "precision": 1.0,
+  "recall": 0.4,
+  "brier": 0.007262643366619115,
+  "base_rate": 0.007132667617689016,
+  "n": 1402,
+  "tp": 4,
+  "fp": 0,
+  "fn": 6
+ },
+ "metrics": [
+  {
+   "model": "anomaly",
+   "version": "vayunetra-anomaly@v1",
+   "metric": "precision",
+   "value": 0.763,
+   "split": "30 windows from 2025 CPCB history with injected spikes and sensor faults",
+   "computed_at": "2026-11-29T05:28:42Z"
+  },
+  {
+   "model": "anomaly",
+   "version": "vayunetra-anomaly@v1",
+   "metric": "recall",
+   "value": 0.967,
+   "split": "30 windows from 2025 CPCB history with injected spikes and sensor faults",
+   "computed_at": "2026-11-29T05:28:42Z"
+  },
+  {
+   "model": "anomaly",
+   "version": "vayunetra-anomaly@v1",
+   "metric": "real_events_per_station_day",
+   "value": 0.09,
+   "split": "30 windows from 2025 CPCB history with injected spikes and sensor faults",
+   "computed_at": "2026-11-29T05:28:42Z"
+  },
+  {
+   "model": "episode",
+   "version": "vayunetra-forecast@v1",
+   "metric": "precision",
+   "horizon_h": 24,
+   "value": 1.0,
+   "split": "test 2024-07..2025-12, every 4th day 06:30 UTC, 1402 station forecasts, base rate 0.007",
+   "computed_at": "2026-11-29T05:28:42Z"
+  },
+  {
+   "model": "episode",
+   "version": "vayunetra-forecast@v1",
+   "metric": "recall",
+   "horizon_h": 24,
+   "value": 0.4,
+   "split": "test 2024-07..2025-12, every 4th day 06:30 UTC, 1402 station forecasts, base rate 0.007",
+   "computed_at": "2026-11-29T05:28:42Z"
+  },
+  {
+   "model": "episode",
+   "version": "vayunetra-forecast@v1",
+   "metric": "brier",
+   "horizon_h": 24,
+   "value": 0.007,
+   "split": "test 2024-07..2025-12, every 4th day 06:30 UTC, 1402 station forecasts, base rate 0.007",
+   "computed_at": "2026-11-29T05:28:42Z"
+  }
+ ]
+}

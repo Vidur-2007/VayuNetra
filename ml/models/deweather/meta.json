@@ -1,0 +1,49 @@
+{
+ "version": "vayunetra-deweather@v1",
+ "trained_at": "2026-11-29T04:49:31Z",
+ "features": [
+  "w_temp",
+  "w_rh",
+  "w_ws",
+  "w_u",
+  "w_v",
+  "w_blh",
+  "w_precip",
+  "trend_days",
+  "hour_ist",
+  "weekday",
+  "doy",
+  "station"
+ ],
+ "weather": [
+  "w_temp",
+  "w_rh",
+  "w_ws",
+  "w_u",
+  "w_v",
+  "w_blh",
+  "w_precip"
+ ],
+ "stations": {
+  "site_199": 0,
+  "site_251": 1,
+  "site_262": 2,
+  "site_275": 3,
+  "site_294": 4,
+  "site_298": 5,
+  "site_5595": 6,
+  "site_5596": 7,
+  "site_5597": 8,
+  "site_5598": 9,
+  "site_5599": 10,
+  "site_5600": 11,
+  "site_5602": 12,
+  "site_5604": 13
+ },
+ "epoch": "2019-01-01 00:00:00+00:00",
+ "oob_r2": {
+  "pm25": 0.411,
+  "pm10": 0.631
+ },
+ "method": "random forest on weather + time; weather resampled from same month and IST hour, all years"
+}

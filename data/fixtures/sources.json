@@ -1,0 +1,50 @@
+[
+ {
+  "provider": "openaq",
+  "last_success": "2026-11-28T06:12:00Z",
+  "freshness_min": 18,
+  "is_simulated": false,
+  "licence": "CC BY 4.0 (OpenAQ); underlying CPCB/TSPCB data",
+  "ok": true
+ },
+ {
+  "provider": "open-meteo-cams",
+  "last_success": "2026-11-28T05:48:00Z",
+  "freshness_min": 42,
+  "is_simulated": false,
+  "licence": "CC BY 4.0 (Open-Meteo, CAMS / Copernicus)",
+  "ok": true
+ },
+ {
+  "provider": "open-meteo-weather",
+  "last_success": "2026-11-28T05:48:00Z",
+  "freshness_min": 42,
+  "is_simulated": false,
+  "licence": "CC BY 4.0 (Open-Meteo)",
+  "ok": true
+ },
+ {
+  "provider": "nasa-firms",
+  "last_success": "2026-11-28T04:55:00Z",
+  "freshness_min": 95,
+  "is_simulated": false,
+  "licence": "NASA open data (cite LANCE FIRMS)",
+  "ok": true
+ },
+ {
+  "provider": "osm",
+  "last_success": "2026-11-27T06:30:00Z",
+  "freshness_min": 1440,
+  "is_simulated": false,
+  "licence": "ODbL 1.0 (OpenStreetMap contributors)",
+  "ok": true
+ },
+ {
+  "provider": "sensor-sim",
+  "last_success": "2026-11-28T06:25:00Z",
+  "freshness_min": 5,
+  "is_simulated": true,
+  "licence": "VayuNetra simulated data",
+  "ok": true
+ }
+]
