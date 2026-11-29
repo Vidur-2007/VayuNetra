@@ -37,7 +37,6 @@ _The landing page with live data: the worst ward right now, its pollutants, and 
 > | 🎬 | **Demo video** | VayuNetra in 5 minutes | [**▶ Watch the video (MP4, 5:00)**](docs/VayuNetra_final.mp4) |
 > | 📊 | **Presentation (PPT)** | The problem, our approach, the models, the measured results, the impact | [**Open the slides (PDF, 15 slides)**](docs/vayunetra-presentation.pdf) |
 > | 💻 | **Source code** | This repository: both apps, the backend, the models, the tests | [**github.com/Vidur-2007/VayuNetra**](https://github.com/Vidur-2007/VayuNetra) |
-> | 📋 | Feature list | All 345 planned features, with tier and owner | [Open the feature list (PDF)](docs/vayunetra-feature-list.pdf) |
 
 ---
 
