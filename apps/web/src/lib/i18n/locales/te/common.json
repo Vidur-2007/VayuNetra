@@ -51,7 +51,13 @@
     "precautions_link": "అధికారిక సలహా",
     "cigarette_equivalent": "ఈరోజు దాదాపు {{count}} సిగరెట్లు తాగినట్లు (అంచనా)",
     "turn_on_alerts": "హెచ్చరికలు ఆన్ చేయండి",
-    "hotspots_nearby": "సమీప హాట్‌స్పాట్‌లు"
+    "hotspots_nearby": "సమీప హాట్‌స్పాట్‌లు",
+    "no_hotspots": "సమీపంలో క్రియాశీల హాట్‌స్పాట్‌లు లేవు"
+  },
+  "severity": {
+    "warning": "హెచ్చరిక",
+    "severe": "తీవ్రం",
+    "critical": "అత్యంత తీవ్రం"
   },
   "alerts": {
     "title": "హెచ్చరికలు & మార్గాలు",

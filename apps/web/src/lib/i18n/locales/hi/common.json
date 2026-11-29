@@ -51,7 +51,13 @@
     "precautions_link": "आधिकारिक सलाह",
     "cigarette_equivalent": "आज लगभग {{count}} सिगरेट पीने के बराबर (अनुमानित)",
     "turn_on_alerts": "अलर्ट चालू करें",
-    "hotspots_nearby": "आस-पास के हॉटस्पॉट"
+    "hotspots_nearby": "आस-पास के हॉटस्पॉट",
+    "no_hotspots": "आस-पास कोई सक्रिय हॉटस्पॉट नहीं"
+  },
+  "severity": {
+    "warning": "चेतावनी",
+    "severe": "गंभीर",
+    "critical": "अति गंभीर"
   },
   "alerts": {
     "title": "अलर्ट और मार्ग",

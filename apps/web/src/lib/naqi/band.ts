@@ -1,6 +1,16 @@
 // Indian NAQI band helper — master §11. Edges only; A's engine computes the actual sub-indices.
 // C and D both carry this same band-edge table so the colour never drifts between apps.
-import type { NaqiBand } from '@/contract/types';
+import type { NaqiBand, Pollutant } from '@/contract/types';
+
+export const POLLUTANT_LABEL: Record<Pollutant, string> = {
+  pm25: 'PM2.5',
+  pm10: 'PM10',
+  no2: 'NO₂',
+  so2: 'SO₂',
+  co: 'CO',
+  o3: 'O₃',
+  nh3: 'NH₃',
+};
 
 export const NAQI_BANDS: { band: NaqiBand; low: number; high: number }[] = [
   { band: 'good', low: 0, high: 50 },

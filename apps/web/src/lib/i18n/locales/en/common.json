@@ -51,7 +51,13 @@
     "precautions_link": "Official advisory",
     "cigarette_equivalent": "Roughly like smoking {{count}} cigarettes today (approximate)",
     "turn_on_alerts": "Turn on alerts",
-    "hotspots_nearby": "Hotspots nearby"
+    "hotspots_nearby": "Hotspots nearby",
+    "no_hotspots": "No active hotspots nearby"
+  },
+  "severity": {
+    "warning": "Warning",
+    "severe": "Severe",
+    "critical": "Critical"
   },
   "alerts": {
     "title": "Alerts & Routes",

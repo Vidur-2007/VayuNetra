@@ -1,7 +1,7 @@
 // My Air's bright moment (master §12.8): the big NAQI number in band colour + band name.
 import { useTranslation } from 'react-i18next';
 import type { Naqi } from '@/contract/types';
-import { BAND_COLORS } from '@/lib/naqi/band';
+import { BAND_COLORS, POLLUTANT_LABEL } from '@/lib/naqi/band';
 import { ProvenanceLine } from './ProvenanceLine';
 
 export function BigNaqi({ naqi }: { naqi: Naqi }) {
@@ -16,7 +16,7 @@ export function BigNaqi({ naqi }: { naqi: Naqi }) {
         <span className="font-display text-xl font-semibold">{t(`naqi_band.${naqi.band}`)}</span>
       </div>
       <p className="text-text-2 text-sm">
-        {t('my_air.dominant_pollutant')}: {naqi.dominant.toUpperCase()}
+        {t('my_air.dominant_pollutant')}: {POLLUTANT_LABEL[naqi.dominant]}
       </p>
       <ProvenanceLine provenance={naqi.provenance} />
     </div>
