@@ -8,7 +8,7 @@ export const ALERTS: Alert[] = [
   {
     id: 'al-festival-diwali',
     audience: 'citizen',
-    ward_id: 'w-charminar',
+    ward_id: 'W032',
     kind: 'festival',
     severity: 'warning',
     message: {
@@ -21,7 +21,7 @@ export const ALERTS: Alert[] = [
   {
     id: 'al-episode-charminar',
     audience: 'citizen',
-    ward_id: 'w-charminar',
+    ward_id: 'W032',
     kind: 'episode',
     severity: 'severe',
     message: {
@@ -35,7 +35,7 @@ export const ALERTS: Alert[] = [
   {
     id: 'al-school-kukatpally',
     audience: 'citizen',
-    ward_id: 'w-kukatpally',
+    ward_id: 'W121',
     kind: 'school',
     severity: 'info',
     message: {

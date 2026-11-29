@@ -42,7 +42,7 @@ test('Report & Ask renders', async ({ page }) => {
 });
 
 test('ward card and authority placeholder render', async ({ page }) => {
-  await page.goto('/app/ward/w-abids');
+  await page.goto('/app/ward/W078');
   await expectRendered(page);
   await page.goto('/authority');
   await expectRendered(page);

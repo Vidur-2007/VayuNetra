@@ -28,11 +28,11 @@ test('choices persist to localStorage across a reload', async ({ page }) => {
   await page.getByTestId('onboarding-continue').click();
 
   const prefs = await page.evaluate(() => JSON.parse(localStorage.getItem('vn.prefs') ?? '{}'));
-  expect(prefs.ward_id).toBe('w-madhapur');
+  expect(prefs.ward_id).toBe('W107');
   expect(prefs.alerts_opt_in).toBe(false);
   expect(prefs.onboarded).toBe(true);
 
   await page.reload();
   const prefsAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('vn.prefs') ?? '{}'));
-  expect(prefsAfterReload.ward_id).toBe('w-madhapur');
+  expect(prefsAfterReload.ward_id).toBe('W107');
 });

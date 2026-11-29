@@ -1,0 +1,27 @@
+{
+  "name": "vayunetra",
+  "private": true,
+  "version": "1.0.0",
+  "description": "VayuNetra: AI-powered air pollution monitoring, root-cause investigation and mitigation for Hyderabad",
+  "workspaces": [
+    "apps/web",
+    "apps/authority"
+  ],
+  "scripts": {
+    "setup:api": "node scripts/setup-api.mjs",
+    "dev": "concurrently -k -n api,web,authority -c blue,green,magenta \"npm:dev:api\" \"npm:dev:web\" \"npm:dev:authority\"",
+    "dev:api": "node scripts/dev-api.mjs",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:authority": "npm run dev -w apps/authority",
+    "build": "npm run build -w apps/web && npm run build -w apps/authority",
+    "test:api": "node scripts/py.mjs services/api -m pytest && node scripts/py.mjs services/intel -m pytest",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "@playwright/test": "^1.65.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

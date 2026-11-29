@@ -17,7 +17,7 @@ function provenance(): Provenance {
 
 export function forecastForWard(wardId: string): Forecast {
   const r = rng(seedFrom(wardId + 'fc'));
-  const base = wardId === 'w-charminar' || wardId === 'w-uppal' ? 200 : wardId === 'w-abids' ? 130 : 65;
+  const base = wardId === 'W032' || wardId === 'W010' ? 200 : wardId === 'W078' ? 130 : 65;
   const issued = new Date();
   const points: ForecastPoint[] = Array.from({ length: 24 }, (_, h) => {
     const valid = new Date(issued.getTime() + h * 3600_000);

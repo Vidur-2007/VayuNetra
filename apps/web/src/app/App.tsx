@@ -14,7 +14,6 @@ const MyAir = lazy(() => import('@/pages/MyAir'));
 const Alerts = lazy(() => import('@/pages/Alerts'));
 const Report = lazy(() => import('@/pages/Report'));
 const WardCard = lazy(() => import('@/pages/WardCard'));
-const AuthorityPlaceholder = lazy(() => import('@/pages/AuthorityPlaceholder'));
 
 function RouteFallback() {
   return (
@@ -40,7 +39,6 @@ function AnimatedRoutes() {
           <Route path="/app/alerts" element={<Alerts />} />
           <Route path="/app/report" element={<Report />} />
           <Route path="/app/ward/:id" element={<WardCard />} />
-          <Route path="/authority" element={<AuthorityPlaceholder />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AnimatePresence>

@@ -53,7 +53,14 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, 'src'),
     },
   },
-  server: { port: 5173 },
+  // Integration I4: one origin in dev. /api -> combined backend (A + B, :8000); /authority/ -> C's dev server (:5174).
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      '/authority': { target: 'http://127.0.0.1:5174', changeOrigin: true, ws: true },
+    },
+  },
   build: {
     chunkSizeWarningLimit: 1200,
   },

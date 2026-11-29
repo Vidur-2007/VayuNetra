@@ -22,7 +22,7 @@ function provenance(origin: Provenance['origin'], provider: string, extra: Parti
 function naqiFor(wardId: string): Naqi {
   const r = rng(seedFrom(wardId));
   // A handful of wards near traffic corridors/hotspots run worse; keeps the map/legend meaningful in mock mode.
-  const base = wardId === 'w-charminar' || wardId === 'w-uppal' ? 210 : wardId === 'w-abids' ? 140 : 70;
+  const base = wardId === 'W032' || wardId === 'W010' ? 210 : wardId === 'W078' ? 140 : 70;
   const value = Math.round(base + r() * 60);
   return {
     value,
