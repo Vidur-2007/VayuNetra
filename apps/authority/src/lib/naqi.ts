@@ -45,3 +45,26 @@ export const POLLUTANT_LABEL: Record<Pollutant, string> = {
 };
 
 export const UNIT_LABEL = { 'ug/m3': 'µg/m³', 'mg/m3': 'mg/m³', ppb: 'ppb' } as const;
+
+/**
+ * Display-only band for a concentration (CPCB 24 h breakpoints), used to colour forecast bands and strips.
+ * It never produces an NAQI number: values shown stay in µg/m³ (§2.1, engines compute).
+ */
+const CONC_EDGES: Record<'pm25' | 'pm10', number[]> = {
+  pm25: [30, 60, 90, 120, 250],
+  pm10: [50, 100, 250, 350, 430],
+};
+export function bandForConcentration(pollutant: 'pm25' | 'pm10', value: number): BandInfo {
+  const i = CONC_EDGES[pollutant].findIndex((edge) => value <= edge);
+  return BANDS[i < 0 ? BANDS.length - 1 : i];
+}
+
+/** The NAQI 200 alert line expressed in each forecast unit. */
+export const THRESHOLD: Record<'naqi' | 'pm25' | 'pm10', { value: number; label: string; unit: string }> = {
+  naqi: { value: 200, label: 'NAQI 200', unit: '' },
+  pm25: { value: 90, label: 'NAQI 200', unit: 'µg/m³' },
+  pm10: { value: 250, label: 'NAQI 200', unit: 'µg/m³' },
+};
+
+export const bandForForecast = (pollutant: 'naqi' | 'pm25' | 'pm10', v: number) =>
+  pollutant === 'naqi' ? bandFor(v) : bandForConcentration(pollutant, v);

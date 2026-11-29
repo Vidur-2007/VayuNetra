@@ -34,3 +34,15 @@ In hybrid mode C shows whatever ids the servers return. Ward names come from A's
 - In mock mode the Diwali incident (`inc_diwali_kkp`) is **not** open at cold start. The mock data stream fires `pollution_event` 7 s after the shell mounts, then `incident_opened`. The recorded run then replays its 36 steps at realistic pace up to `awaiting_approval`. Opening `/incident/inc_diwali_kkp` directly also opens it.
 - Mock `approve` replays B's recorded reporter steps, then marks the incident `action_assigned` and emits an `alert_created`.
 - Hybrid fallback covers network errors, timeouts (12 s for GET, 25 s for POST), 404 and 501, and an SSE stream that never opens. Each fallback is counted in the "Mock data" badge.
+
+## Mock-only synthesis (C4)
+
+These exist only in C's mocks so the demo ward stays consistent; A's and B's servers replace them in hybrid mode.
+
+- `GET /forecast?pollutant=naqi&id=W-KKP-01` converts B's Diwali PM2.5 forecast with the CPCB PM2.5 sub-index. In the real system A's engine computes NAQI.
+- In replay, forecast hours the replay clock has passed get an `observed` value near p50, so the chart shows the observed line growing during the demo.
+- The mock replay clock starts at `2025-10-20T16:30:00Z` (22:00 IST), the Diwali detection time.
+
+## Ages during replay
+
+When a replay is active, any timestamp within 7 days of the replay clock (or with `origin: 'replay'`) is aged against the replay clock. Everything else is aged against wall time (`src/lib/clock.ts`).

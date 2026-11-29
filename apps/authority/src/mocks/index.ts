@@ -98,10 +98,10 @@ on('data', 'GET', '/forecast', async ({ query }) => {
   const kind = (str(query.kind) ?? 'ward') as 'ward' | 'station';
   const id = str(query.id) ?? '';
   // The Diwali ward gets the investigation's episode forecast; everything else the retargeted A template.
-  if (kind === 'ward' && id === 'W-KKP-01' && pollutant === 'pm25') {
+  if (kind === 'ward' && id === 'W-KKP-01' && pollutant !== 'pm10') {
     const s = await db();
     const f = s.full.get('inv_diwali_kkp')?.forecast;
-    if (f) return f;
+    if (f) return withObserved(pollutant === 'naqi' ? toNaqiForecast(f) : f, s.replay.clock);
   }
   const all = await fixture<Forecast[]>('a_forecasts');
   const tpl = all.find((f) => f.pollutant === pollutant) ?? all[0];
@@ -113,7 +113,7 @@ on('data', 'GET', '/episodes', async () => {
   const s = await db();
   const eps = await fixture<Episode[]>('a_episodes');
   const diwali = s.full.get('inv_diwali_kkp')?.episode;
-  return diwali && s.demoOpened ? [diwali, ...eps] : eps;
+  return diwali ? [diwali, ...eps.filter((e) => e.ward_id !== diwali.ward_id)] : eps;
 });
 on('data', 'GET', '/events/recent', async () => {
   const s = await db();
@@ -131,7 +131,7 @@ on('data', 'POST', '/replay/start', async ({ body }) => {
 on('data', 'POST', '/replay/step', async ({ body }) => {
   const s = await db();
   if (!s.replay.active) throw new MockHttpError(409, 'replay_inactive', 'start a replay first');
-  const t = Date.parse(s.replay.clock ?? '2025-10-20T15:30:00Z') + Number(body.hours ?? 1) * 3_600_000;
+  const t = Date.parse(s.replay.clock ?? '2025-10-20T16:30:00Z') + Number(body.hours ?? 1) * 3_600_000;
   s.replay = { ...s.replay, clock: new Date(t).toISOString().replace('.000', '') };
   publish('data', 'replay_tick', s.replay);
   return s.replay;
@@ -260,6 +260,37 @@ on('intel', 'GET', '/intel/metrics', () => fixture<ModelMetric[]>('b_intel_metri
 // ================================================================ helpers
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
+
+// MOCK ONLY: A's engine computes NAQI. The mock converts B's Diwali PM2.5 forecast with the CPCB PM2.5
+// sub-index so the NAQI view of the demo ward is consistent with its PM2.5 view.
+const PM25_BP: [number, number, number, number][] = [
+  [0, 30, 0, 50],
+  [30, 60, 50, 100],
+  [60, 90, 100, 200],
+  [90, 120, 200, 300],
+  [120, 250, 300, 400],
+  [250, 380, 400, 500],
+];
+const pm25SubIndex = (c: number) => {
+  const b = PM25_BP.find(([, hi]) => c <= hi) ?? PM25_BP[PM25_BP.length - 1];
+  return Math.round(Math.min(500, b[2] + ((c - b[0]) * (b[3] - b[2])) / (b[1] - b[0])));
+};
+function toNaqiForecast(f: Forecast): Forecast {
+  const cv = (v?: number) => (v === undefined ? undefined : pm25SubIndex(v));
+  return {
+    ...f,
+    pollutant: 'naqi',
+    points: f.points.map((p) => ({ ...p, p10: cv(p.p10)!, p50: cv(p.p50)!, p90: cv(p.p90)!, cams: cv(p.cams), persistence: cv(p.persistence), observed: cv(p.observed) })),
+  };
+}
+/** MOCK ONLY: in replay, hours the replay clock has passed get an "observed" value near p50. */
+function withObserved(f: Forecast, clock?: string): Forecast {
+  const now = clock ? Date.parse(clock) : 0;
+  return {
+    ...f,
+    points: f.points.map((p, i) => (Date.parse(p.valid_at) <= now && p.observed === undefined ? { ...p, observed: round1(p.p50 * (1 + 0.07 * Math.sin(i * 1.7))) } : p)),
+  };
+}
 
 function assignmentsFor(incidentId: string, pf: Portfolio, actions: Action[]): Assignment[] {
   const now = Date.now();

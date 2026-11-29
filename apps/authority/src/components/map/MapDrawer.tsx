@@ -12,7 +12,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/StateViews';
 import { Button } from '@/components/ui/button';
 import { api, qk } from '@/lib/api/endpoints';
 import { useEpisodes, useWardName } from '@/lib/api/hooks';
-import { useNowFor } from '@/lib/clock';
+import { useAgeNow } from '@/lib/clock';
 import { ageLabel, fmt, fmtDateTime, humanize } from '@/lib/format';
 import { drawer } from '@/lib/motion';
 import { POLLUTANT_LABEL, UNIT_LABEL } from '@/lib/naqi';
@@ -39,7 +39,7 @@ export function StationHealth({ health }: { health: Station['health'] }) {
 
 /** Value + unit + origin + age on one line (§12.10). */
 function ValueRow({ label, value, unit, p }: { label: ReactNode; value: ReactNode; unit?: string; p?: Provenance }) {
-  const replayNow = useNowFor(p?.origin);
+  const replayNow = useAgeNow(p?.observed_at ?? p?.generated_at, p?.origin);
   return (
     <div className="border-line flex items-baseline justify-between gap-3 border-b py-2 last:border-0">
       <dt className="text-text-2 text-[13px]">{label}</dt>

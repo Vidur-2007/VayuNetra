@@ -2,13 +2,13 @@
 import { Popover } from 'radix-ui';
 import type { Provenance } from '@/contract/types';
 import { ageLabel, fmtDateTime } from '@/lib/format';
-import { useNowFor } from '@/lib/clock';
+import { useAgeNow } from '@/lib/clock';
 import { cn } from '@/lib/utils';
 import { OriginBadge } from './OriginBadge';
 
 export function ProvenanceChip({ p, now, className }: { p: Provenance; now?: number; className?: string }) {
   const at = p.observed_at ?? p.generated_at;
-  const replayNow = useNowFor(p.origin);
+  const replayNow = useAgeNow(at, p.origin);
   now = now ?? replayNow;
   const u = p.uncertainty;
   return (
@@ -16,7 +16,7 @@ export function ProvenanceChip({ p, now, className }: { p: Provenance; now?: num
       <Popover.Trigger
         data-testid="provenance-chip"
         className={cn(
-          'bg-surface-2 hover:bg-line inline-flex min-h-7 max-w-full items-center gap-1.5 rounded-[6px] px-2 text-[12px] leading-4 transition-colors',
+          'bg-surface-2 hover:bg-line inline-flex min-h-7 max-w-full flex-wrap items-center gap-x-1.5 rounded-[6px] px-2 py-1 text-left text-[12px] leading-4 transition-colors',
           className,
         )}
       >

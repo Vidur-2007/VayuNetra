@@ -28,6 +28,7 @@ export function Providers({ children }: { children: ReactNode }) {
           <Toaster
             theme="dark"
             position="top-right"
+            offset={{ top: 64, right: 16 }}
             toastOptions={{
               style: { background: 'var(--surface-2)', color: 'var(--text)', border: 'none', borderRadius: 10, fontFamily: 'var(--font-body)' },
             }}

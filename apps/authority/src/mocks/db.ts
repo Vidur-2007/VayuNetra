@@ -96,7 +96,7 @@ export function db(): Promise<State> {
       assignments,
       reports,
       reportTemplate,
-      replay: { active: true, episode_id: 'diwali_2025', clock: '2025-10-20T15:30:00Z', step_h: 1 },
+      replay: { active: true, episode_id: 'diwali_2025', clock: '2025-10-20T16:30:00Z', step_h: 1 },
       event,
       demoOpened: false,
     };

@@ -19,7 +19,7 @@ function startDataFeed() {
     ticker = setInterval(async () => {
       const s = await db();
       if (!s.replay.active) return;
-      const t = Date.parse(s.replay.clock ?? '2025-10-20T15:30:00Z') + (s.replay.step_h ?? 1) * 3_600_000;
+      const t = Date.parse(s.replay.clock ?? '2025-10-20T16:30:00Z') + (s.replay.step_h ?? 1) * 3_600_000;
       s.replay = { ...s.replay, clock: new Date(t).toISOString().replace('.000', '') };
       publish('data', 'replay_tick', s.replay);
     }, TICK_MS);
