@@ -132,3 +132,27 @@ def test_live_first_run_scans_only_latest_hour(bus):
     add_series(st, "ref-old", "pm10", [2 * v for v in BASE[:70]] + [400] + [84.0] * 9, now)
     pipeline.process(st, now)
     assert not bus  # history is a baseline, not news
+
+
+def test_gas_only_jump_without_pm_needs_a_second_source(bus):
+    st, now = _store()
+    add_station(st, "ref-co", W.lat, W.lng)
+    add_series(st, "ref-co", "pm25", BASE, now)
+    add_series(st, "ref-co", "pm10", [2 * v for v in BASE], now)
+    add_series(st, "ref-co", "co", [0.9 + 0.05 * (i % 3) for i in range(79)] + [6.0], now)
+    det = anomaly.detect(st, now)
+    assert det.candidates and not det.candidates[0].strong and not det.events  # likely a CO sensor glitch
+
+
+def test_diwali_2025_replay_emits_exactly_one_event(bus):
+    try:
+        replay.start("diwali_2025")
+        for _ in range(30):
+            replay.step(1)
+        assert len(bus) == 1
+        e = bus[0]
+        assert e.is_replay and e.pollutant in ("pm25", "pm10") and e.detected_at.startswith("2025-10-20")
+        final = store.current().events
+        assert len(final) == 1 and final[0].severity == "critical" and len(final[0].station_ids) >= 5
+    finally:
+        replay.reset()

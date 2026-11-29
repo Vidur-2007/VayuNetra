@@ -2,7 +2,8 @@
 
   offline    no reading for > 6 h
   stale      no reading for > 2 h
-  flatline   >= 6 consecutive identical hourly values (max - min < 0.05) in the last 6 h
+  flatline   >= 6 identical hourly PM values (max - min < 0.05) in the last 6 h (a flat gas channel, common for
+             CO reported to 2 decimals, is recorded as a reason only)
   drift      24 h median ratio to the neighbour truth (reference stations / CAMS) outside 0.6-1.6, or the ratio
              changed by > 40 % between the first and last 12 h; or >= 3 of the last 6 h out of physical range
   ok         otherwise
@@ -37,7 +38,9 @@ def check(st: Store, station_id: str, at: datetime) -> tuple[str, tuple[str, ...
         recent = st.series(station_id, pol, 6, at)
         vals = [r.value for r in recent]
         if len(vals) >= 6 and max(vals) - min(vals) < 0.05:
-            return "flatline", (f"{pol} unchanged for {len(vals)} h",)
+            if pol in ("pm25", "pm10"):
+                return "flatline", (f"{pol} unchanged for {len(vals)} h",)
+            reasons.append(f"{pol} unchanged for {len(vals)} h (gas channel; PM health unaffected)")
         lo, hi = RANGE.get(pol, (0, float("inf")))
         if sum(1 for v in vals if not lo <= v <= hi) >= 3:
             health, reasons = "drift", reasons + [f"{pol} out of physical range"]

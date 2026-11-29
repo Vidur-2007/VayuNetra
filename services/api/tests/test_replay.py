@@ -20,7 +20,7 @@ def live(client):
 
 def test_episode_index_and_dataset():
     ids = {e.id for e in replay.episodes()}
-    assert ids == {"diwali_2025", "bhogi_2026", "construction_synthetic"}
+    assert ids == {"diwali_2025", "bhogi_2025", "construction_synthetic"}
     assert replay.built(EP)
     doc = replay._read(EP)
     assert doc["kind"] == "synthetic" and {x["provider"] for x in doc["sources"]} >= {"open-meteo-weather", "open-meteo-cams", "sensor-sim"}
@@ -64,8 +64,16 @@ def test_start_step_reveals_hour_by_hour(live):
     assert not store.current().is_replay
 
 
-@pytest.mark.skipif(replay.built("diwali_2025"), reason="diwali_2025 has been built")
-def test_unbuilt_history_episode_is_refused(live):
+def test_unbuilt_episode_is_refused(live, monkeypatch):
+    monkeypatch.setattr(replay, "built", lambda episode_id: False)
     r = live.post("/api/replay/start", json={"episode_id": "diwali_2025"})
     assert r.status_code == 409 and r.json()["error"]["code"] == "episode_not_built"
     assert live.get("/api/replay/state").json() == {"active": False}
+
+
+def test_history_episodes_are_real_station_data():
+    for ep in ("diwali_2025", "bhogi_2025"):
+        doc = replay._read(ep)
+        assert doc["kind"] == "history" and len(doc["stations"]) >= 10
+        assert all(s["kind"] == "reference" and not s["is_simulated"] for s in doc["stations"])
+        assert any(x["provider"] == "cpcb" for x in doc["sources"])

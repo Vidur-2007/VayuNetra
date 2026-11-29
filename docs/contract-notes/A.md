@@ -81,12 +81,16 @@ replay they see the episode's hour.
 
 ## Replay
 
-| Episode | Status |
-|---|---|
-| `construction_synthetic` | **Built.** Real archived weather + CAMS, synthetic coarse-dust spike from two labelled sensors (`is_simulated: true`). Start + 4 steps → one `pollution_event` (PM10, ward W059), then a tracked hotspot. |
-| `diwali_2025`, `bhogi_2026` | **Not built yet**: need Hyderabad station history (OpenAQ key once). `/api/replay/start` answers 409 `episode_not_built`. |
+| Episode | Window (UTC) | Data |
+|---|---|---|
+| `diwali_2025` | 2025-10-20 06:30 → 10-21 12:30 | 14 CPCB/TSPCB stations (real history) + ERA5 + CAMS. One `pollution_event` at the onset (18:30 IST) that escalates to `critical` |
+| `bhogi_2025` | 2025-01-12 12:30 → 01-13 12:30 | Same sources. **Renamed from `bhogi_2026`**: January 2026 is not in the public CPCB archive yet |
+| `construction_synthetic` | 2026-11-10 00:30 → 11-11 06:30 | Real ERA5 + CAMS, synthetic coarse-dust spike from two labelled sensors (`is_simulated: true`) |
 
+Replay station ids: `cpcb-site_<n>` (reference; coordinates approximate), `cams-<cell>` (grid), `sim-NN`, `syn-con-N`.
 Every replay row has `origin: replay`, `provider: replay:<episode>`, original source in `lineage`.
+One event per episode: candidates within 40 km and 12 h of an open event extend it (station_ids, severity) instead of
+opening a new one; only the first emission goes on `/api/stream`.
 
 ## Known limitations (state them in the UI)
 

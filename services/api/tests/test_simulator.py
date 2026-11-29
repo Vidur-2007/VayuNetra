@@ -72,8 +72,13 @@ def test_health_stale_offline_flatline_range():
     add_series(st, "ref-range", "pm25", [50, 1500, 60, 1800, 55, 1900], now)
     add_station(st, "ref-ok", w.lat, w.lng)
     add_series(st, "ref-ok", "pm25", [50.0 + i for i in range(24)], now)
-    got = {sid: health.check(st, sid, now)[0] for sid in ("ref-stale", "ref-off", "ref-flat", "ref-range", "ref-ok")}
-    assert got == {"ref-stale": "stale", "ref-off": "offline", "ref-flat": "flatline", "ref-range": "drift", "ref-ok": "ok"}
+    add_station(st, "ref-flatco", w.lat, w.lng)
+    add_series(st, "ref-flatco", "pm25", [50.0 + i for i in range(24)], now)
+    add_series(st, "ref-flatco", "co", [0.4] * 24, now)
+    got = {sid: health.check(st, sid, now)[0] for sid in ("ref-stale", "ref-off", "ref-flat", "ref-range", "ref-ok", "ref-flatco")}
+    assert got == {"ref-stale": "stale", "ref-off": "offline", "ref-flat": "flatline", "ref-range": "drift", "ref-ok": "ok",
+                   "ref-flatco": "ok"}   # a flat CO channel does not take PM detection offline
+    assert "gas channel" in health.check(st, "ref-flatco", now)[1][0]
 
 
 def test_stations_endpoint_shows_health_and_simulated(client):

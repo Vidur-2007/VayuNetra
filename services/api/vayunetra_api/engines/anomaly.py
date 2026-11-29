@@ -7,8 +7,9 @@ Per station and hour (reference, low-cost and simulated; never CAMS grid cells):
      replay step stays fast); its verdict and score are recorded and raise severity when they agree.
   3. Sensor faults are separated, never events: stations whose health is not ok (flatline / drift / offline /
      stale), and physically impossible readings (PM2.5 > 1.1 x PM10 in the same hour).
-  4. Confirmation: one reference station, or >= 2 agreeing sources within 5 km in the same hour.
-  5. One event per episode: while an event within 25 km was last seen < 12 h ago, new candidates extend it
+  4. Confirmation: one reference station, or >= 2 agreeing sources within 5 km in the same hour. A gas-only jump
+     (NO2/SO2/CO) with no PM co-rise at that station is weak evidence and needs a second source.
+  5. One event per episode: while an event within 40 km was last seen < 12 h ago, new candidates extend it
      (stations, peak) instead of opening another, so a city-wide spike yields exactly one event.
 Events are stored, written through to `pollution_events` (live only) and emitted on the bus as `pollution_event`.
 """
@@ -36,7 +37,7 @@ RATIO_MIN = 1.5
 MIN_LEVEL = {"pm25": 60.0, "pm10": 100.0, "no2": 80.0, "so2": 80.0, "co": 2.0}
 SD_FLOOR = {"pm25": 3.0, "pm10": 5.0, "no2": 3.0, "so2": 2.0, "co": 0.1}
 BASELINE_H, MIN_BASELINE = 72, 24
-AGREE_KM, MERGE_KM, MERGE_H = 5.0, 25.0, 12
+AGREE_KM, MERGE_KM, MERGE_H = 5.0, 40.0, 12   # merge at city scale: Hyderabad stations span ~50 km
 HEALTHY = {"ok"}
 
 
@@ -53,6 +54,7 @@ class Candidate:
     z: float
     if_anomaly: bool | None = None
     if_score: float | None = None
+    strong: bool = True        # False: a gas-only jump with no PM co-rise at the same station
 
 
 @dataclass
@@ -125,9 +127,24 @@ def candidates_at(st: Store, hour: datetime) -> tuple[list[Candidate], list[tupl
             faults.append((m.id, "PM2.5 exceeds PM10 (physically impossible)"))
             continue
         best = max(found, key=lambda c: c.z)
+        if not any(c.pollutant in ("pm25", "pm10") for c in found):
+            best.strong = _pm_corise(st, m.id, hour)
         best.if_anomaly, best.if_score = isolation_check(st, m.id, hour)
         out.append(best)
     return out, faults
+
+
+def _pm_corise(st: Store, station_id: str, hour: datetime) -> bool:
+    """Combustion that raises a gas raises particles too: PM2.5 or PM10 z >= 1.5 at the same station and hour."""
+    for pol in ("pm25", "pm10"):
+        ts = st.readings.get((station_id, pol))
+        hit = ts.at_or_before(hour, timedelta(0)) if ts else None
+        if not hit:
+            continue
+        hist = [r.value for _, r in ts.window(hour - timedelta(hours=BASELINE_H + 1), hour - timedelta(hours=1))]
+        if len(hist) >= MIN_BASELINE and robust_z(hit[1].value, hist, pol)[0] >= 1.5:
+            return True
+    return False
 
 
 def _clusters(cands: list[Candidate]) -> list[list[Candidate]]:
@@ -143,7 +160,8 @@ def _clusters(cands: list[Candidate]) -> list[list[Candidate]]:
 
 
 def _confirmed(group: list[Candidate]) -> bool:
-    return any(c.kind == "reference" for c in group) or len(group) >= 2
+    """One reference station with a consistent (strong) signal, or >= 2 agreeing sources."""
+    return any(c.kind == "reference" and c.strong for c in group) or len(group) >= 2
 
 
 # hourly levels in the CPCB Very Poor / Severe bands (PM2.5 121 / 251, PM10 351 / 431 ug/m3)

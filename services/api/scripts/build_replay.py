@@ -174,6 +174,43 @@ def station_history(c: httpx.Client, t0: datetime, t1: datetime, tmp: Path) -> t
     return stations, readings
 
 
+# ------------------------------------------------------------------ CPCB station history (data/history, preferred)
+
+HISTORY = REPLAY_DIR.parent / "history"
+
+
+def local_history(t0: datetime, t1: datetime) -> tuple[list[dict], dict]:
+    """Stations + hourly readings from data/history (ml/fetch_cpcb.py), if the years are there."""
+    import pandas as pd
+    files = [HISTORY / f"cpcb_hyderabad_{y}.parquet" for y in range(t0.year, t1.year + 1)]
+    if not all(f.exists() for f in files):
+        return [], {}
+    meta = {s["id"]: s for s in json.loads((HISTORY / "stations.json").read_text(encoding="utf-8"))["stations"]}
+    df = pd.concat([pd.read_parquet(f) for f in files])
+    df = df[(df["hour"] >= pd.Timestamp(t0).floor("h")) & (df["hour"] <= pd.Timestamp(t1))]
+    stations, readings = [], {}
+    for site, g in df.groupby("station_id"):
+        if site not in meta:
+            continue
+        per = {}
+        for pol in sorted(POLLUTANTS):
+            if pol not in g:
+                continue
+            s_ = g[["hour", pol]].dropna()
+            if len(s_):
+                per[pol] = [[hour_iso(h.to_pydatetime()), round(float(v), 3 if pol == "co" else 1)] for h, v in s_.itertuples(index=False)]
+        if not per:
+            continue
+        m = meta[site]
+        sid = f"cpcb-{site}"
+        stations.append({"id": sid, "name": m["name"], "lat": m["lat"], "lng": m["lng"], "kind": "reference",
+                         "provider": "cpcb", "is_simulated": False,
+                         "lineage": [f"cpcb:{site}", "via Vonter/india-cpcb-aqi", "coordinates approximate"]})
+        readings[sid] = per
+        print(f"  {sid} {m['name']}: {sum(len(v) for v in per.values())} hourly values")
+    return stations, readings
+
+
 # ------------------------------------------------------------------ synthetic construction-dust spike
 
 def construction_ward() -> str:
@@ -239,13 +276,19 @@ def build(episode_id: str) -> Path | None:
                             "licence": "VayuNetra simulated data"})
             note = f"Synthetic coarse-dust spike in ward {wid} from {clock.iso(start + timedelta(hours=3))}, 8 h."
         else:
-            stations, readings = station_history(c, t0, end, tmp)
+            stations, readings = local_history(t0, end)
+            if not stations:
+                stations, readings = station_history(c, t0, end, tmp)
             if not stations:
                 print(f"  NOT BUILT: no ground-station history. Run --discover with OPENAQ_API_KEY first "
                       f"({LOCATIONS_FILE.name} missing or empty). CAMS alone has no {episode_id} signal.")
                 return None
-            sources.append({"provider": "openaq", "detail": "OpenAQ S3 archive (station owners: CPCB/TSPCB)",
-                            "licence": "CC BY 4.0"})
+            if stations[0]["provider"] == "cpcb":
+                sources.append({"provider": "cpcb", "detail": "CPCB/TSPCB CAAQMS via Vonter/india-cpcb-aqi (data/history)",
+                                "licence": "ODbL 1.0; data CPCB"})
+            else:
+                sources.append({"provider": "openaq", "detail": "OpenAQ S3 archive (station owners: CPCB/TSPCB)",
+                                "licence": "CC BY 4.0"})
     doc = {"episode_id": episode_id, "kind": ep.kind, "built_at": clock.iso(clock.now()), "note": note,
            "window": {"data_from": clock.iso(t0), "start_at": ep.start_at, "end_at": ep.end_at},
            "sources": sources, "weather_vars": openmeteo.WEATHER_VARS,
