@@ -15,7 +15,7 @@ import re
 
 from ..ai import gateway
 from ..ai.fallbacks import FALLBACKS, AssistantAnswer, ToolPlan, check_wording, numbers_in
-from ..ai.glossary import ADVICE, BAND, SOURCE, ward_label
+from ..ai.glossary import ADVICE, BAND, SOURCE, WARD_NAMES, ward_label
 from ..tools import TOOLS, call
 
 ASSISTANT_TOOLS = {
@@ -34,8 +34,6 @@ ALIASES = {
     "malkajgiri": ["malkajgiri", "మల్కాజ్‌గిరి", "మల్కాజిగిరి", "मलकाजगिरी"],
     "uppal": ["uppal", "ఉప్పల్", "उप्पल"],
 }
-WARD_NAMES = {"kukatpally": {"hi": "कुकटपल्ली", "te": "కూకట్‌పల్లి"}, "sanathnagar": {"hi": "सनतनगर", "te": "సనత్‌నగర్"},
-              "malkajgiri": {"hi": "मलकाजगिरी", "te": "మల్కాజ్‌గిరి"}, "uppal": {"hi": "उप्पल", "te": "ఉప్పల్"}}
 TITLES = {"get_naqi": "Current NAQI (VayuNetra data)", "incident_hypotheses": "VayuNetra investigation",
           "forecast": "VayuNetra forecast", "episode_risk": "VayuNetra episode risk", "get_fires": "NASA FIRMS fires",
           "get_wind": "Weather (Open-Meteo)", "find_hotspots": "VayuNetra hotspots"}

@@ -3,7 +3,7 @@
 Branch `feat/intel` · Folder `services/intel/` · Dev server `uvicorn vayunetra_intel.dev_app:app --port 8001`
 Status key (master §14): **Working** / **Partial** / **Mocked** / **Not built**, checked in the running app.
 
-Last updated: 2026-11-29 (end of B-P1)
+Last updated: 2026-11-29 (end of B-P2)
 
 ## B-P0 · Own scaffold
 
@@ -46,6 +46,8 @@ Last updated: 2026-11-29 (end of B-P1)
 | B18 | Agent evaluation (20 scenarios) → `/api/intel/metrics` | R | Working | 20 scripted synthetic scenarios (`data/agent_eval/scenarios.json`) run the real graph + assistant on `ScenarioPorts`. First run exposed real gaps (industry/regional evidence bundled into one kind, no household cooking-hours signal, assistant missed "episode coming") — fixed in the engine. Final (`split: scripted_eval`, LLMs off): tool selection 1.0, assistant tool selection 1.0, evidence citation 1.0, unnecessary calls 0.0/run, p50 0.65 s, leading top-1 1.0 on 18 attribution scenarios, dismissal 1.0 on 2 faults. **Caveat:** the scenarios were written alongside the rules, so this checks the agents follow their rules, not independent attribution accuracy (the synthetic-test XGBoost numbers in B3 and real replays are better evidence) |
 | B19 | MCP server | S | Not built | |
 | B20 | Langfuse tracing | S | Not built | |
+
+**B-P2 exit check (2026-11-29, live dev server, stub mode, LLMs off): 12/12.** Injected Diwali event → 43 streamed steps → `awaiting_approval` with two LP portfolios (₹1.5 lakh / ₹4 lakh) and greedy comparisons; approving the ₹4 lakh portfolio resumed the graph to `run_finished` in 3.3 s with a markdown plan citing NAAQS, NAQI, NCAP and GRAP (title + URL) and en/hi/te alerts; the Telugu web push was received by a local push service and decrypted (RFC 8291) to the exact Telugu alert; `/api/verification/{id}` returned effect, CI and warnings (Diwali stub: before/after only, no matching control, CI includes zero — stated in the warnings; Bhogi fixture: DiD −26.7 µg/m³ [−36.2, −18.4] vs Uppal); `/api/assistant/ask` answered in en and te with 6 citations; `/api/intel/metrics` served attribution (synthetic test top-1 0.84, top-3 0.93) and the agent evaluation. Not covered: a physical phone (needs D's service worker), live Gemini/Groq (no keys on this laptop), Supabase/pgvector (no credentials).
 
 ## B-P3 · Completion
 

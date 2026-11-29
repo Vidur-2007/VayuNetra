@@ -59,6 +59,15 @@ TEMPLATE_NO_SOURCE = {
 }
 
 
+WARD_NAMES = {"kukatpally": {"hi": "कुकटपल्ली", "te": "కూకట్‌పల్లి"}, "sanathnagar": {"hi": "सनतनगर", "te": "సనత్‌నగర్"},
+              "malkajgiri": {"hi": "मलकाजगिरी", "te": "మల్కాజ్‌గిరి"}, "uppal": {"hi": "उप्पल", "te": "ఉప్పల్"}}
+
+
+def ward_name(ward_id: str, lang: str) -> str:
+    """Ward name in the alert's script when known (demo wards), else the readable label."""
+    return WARD_NAMES.get(ward_id, {}).get(lang) or ward_label(ward_id)
+
+
 def ward_label(ward_id: str) -> str:
     """Readable ward label: slugs become title case; A's ids (W059) stay as they are."""
     return ward_id.replace("_", " ").title() if ward_id.islower() else ward_id
@@ -69,7 +78,7 @@ def compose(ward_id: str, naqi_value: float, band: str, source: str | None) -> d
     out = {}
     for lang in ("en", "hi", "te"):
         tpl = (TEMPLATE if source in SOURCE else TEMPLATE_NO_SOURCE)[lang]
-        out[lang] = tpl.format(ward=ward_label(ward_id), band=BAND[band][lang], value=f"{naqi_value:g}",
+        out[lang] = tpl.format(ward=ward_name(ward_id, lang), band=BAND[band][lang], value=f"{naqi_value:g}",
                                source=SOURCE.get(source, {}).get(lang, ""), advice=ADVICE[band][lang])
     return out
 
