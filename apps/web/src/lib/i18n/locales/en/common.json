@@ -52,7 +52,9 @@
     "cigarette_equivalent": "Roughly like smoking {{count}} cigarettes today (approximate)",
     "turn_on_alerts": "Turn on alerts",
     "hotspots_nearby": "Hotspots nearby",
-    "no_hotspots": "No active hotspots nearby"
+    "no_hotspots": "No active hotspots nearby",
+    "push_denied": "Notifications are blocked — you can turn them on in your browser settings",
+    "push_subscribed": "You're subscribed to alerts for this device"
   },
   "severity": {
     "warning": "Warning",
@@ -100,6 +102,11 @@
   "authority_placeholder": {
     "title": "Coming from the authority app",
     "body": "The authority dashboard lives in its own app and will be linked here after integration."
+  },
+  "install": {
+    "prompt": "Install VayuNetra for offline access and alerts",
+    "action": "Install",
+    "ios_hint": "Install: tap Share, then \"Add to Home Screen\""
   },
   "states": {
     "loading": "Loading…",

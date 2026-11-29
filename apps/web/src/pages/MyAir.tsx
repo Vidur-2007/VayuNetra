@@ -1,5 +1,6 @@
 // My Air (D2, master §12.8): big NAQI, forecast strip, best time outside, precautions, cigarette-equivalent,
 // nearby hotspots, "Turn on alerts". One primary action: Turn on alerts.
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'motion/react';
@@ -7,7 +8,7 @@ import { PageTransition } from '@/design/components/PageTransition';
 import { BigNaqi } from '@/design/components/BigNaqi';
 import { ForecastStrip } from '@/design/components/ForecastStrip';
 import { OriginBadge } from '@/design/components/OriginBadge';
-import { ErrorState, LoadingSkeleton } from '@/design/components/StateViews';
+import { ErrorState, LoadingSkeleton, StaleBanner } from '@/design/components/StateViews';
 import { Button } from '@/design/ui/button';
 import { Card } from '@/design/ui/card';
 import { api, qk } from '@/lib/api/endpoints';
@@ -15,6 +16,9 @@ import { usePrefs } from '@/lib/prefs/store';
 import { cigaretteEquivalent } from '@/lib/naqi/band';
 import { WARDS } from '@/mocks/data/wards';
 import { fadeUp } from '@/design/motion';
+import { readLastAirNow, writeLastAirNow } from '@/lib/pwa/lastNaqi';
+import { subscribeToPush } from '@/lib/pwa/push';
+import type { AirNow } from '@/contract/types';
 
 export default function MyAir() {
   const { t } = useTranslation();
@@ -24,6 +28,20 @@ export default function MyAir() {
   const airNow = useQuery({ queryKey: qk.airNow({ ward_id: wardId }), queryFn: () => api.airNow({ ward_id: wardId }) });
   const forecast = useQuery({ queryKey: qk.forecast({ kind: 'ward', id: wardId }), queryFn: () => api.forecast({ kind: 'ward', id: wardId }) });
   const hotspots = useQuery({ queryKey: qk.hotspots, queryFn: () => api.hotspots() });
+  const [pushNote, setPushNote] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (airNow.data) writeLastAirNow(wardId, airNow.data);
+  }, [airNow.data, wardId]);
+
+  async function turnOnAlerts() {
+    prefs.set({ alerts_opt_in: true });
+    const result = await subscribeToPush();
+    if (result === 'denied') setPushNote(t('my_air.push_denied'));
+    else if (result === 'subscribed') setPushNote(t('my_air.push_subscribed'));
+    // 'unsupported' / 'no-vapid-key': the opt-in preference is still saved; no error shown — there is
+    // nothing the citizen did wrong, the device or the backend just isn't ready for push yet.
+  }
 
   if (airNow.isPending) {
     return (
@@ -34,7 +52,18 @@ export default function MyAir() {
       </PageTransition>
     );
   }
-  if (airNow.isError || !airNow.data) {
+
+  let data: AirNow | undefined = airNow.data;
+  let stale = false;
+  if ((airNow.isError || !airNow.data) && typeof navigator !== 'undefined' && !navigator.onLine) {
+    const cached = readLastAirNow(wardId);
+    if (cached) {
+      data = cached;
+      stale = true;
+    }
+  }
+
+  if (!data) {
     return (
       <PageTransition>
         <main className="mx-auto max-w-2xl px-6 py-8">
@@ -44,13 +73,15 @@ export default function MyAir() {
     );
   }
 
-  const naqi = airNow.data.naqi;
-  const cig = airNow.data.cigarettes_equiv ?? cigaretteEquivalent(naqi.value);
+  const naqi = data.naqi;
+  const cig = data.cigarettes_equiv ?? cigaretteEquivalent(naqi.value);
 
   return (
     <PageTransition>
       <main className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-8">
         <h1 className="font-display text-lg font-semibold">{t('my_air.title')}</h1>
+
+        {stale && <StaleBanner />}
 
         <motion.div initial="initial" animate="animate" variants={fadeUp}>
           <Card>
@@ -97,9 +128,14 @@ export default function MyAir() {
           </Card>
         </motion.div>
 
-        <Button size="lg" data-testid="turn-on-alerts" onClick={() => prefs.set({ alerts_opt_in: true })}>
+        <Button size="lg" data-testid="turn-on-alerts" onClick={turnOnAlerts}>
           {t('my_air.turn_on_alerts')}
         </Button>
+        {pushNote && (
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-text-2 text-center text-sm" role="status">
+            {pushNote}
+          </motion.p>
+        )}
       </main>
     </PageTransition>
   );

@@ -22,6 +22,13 @@ No additive contract changes yet (D0.3 copied master §7.3 verbatim into `apps/w
   No mismatches logged yet since A and B are not running — this section will fill in during D11 (hybrid
   against laptop 1's dev servers).
 
+- **Web Push needs a VAPID public key from B.** `POST /api/push/subscribe` exists in `endpoints.ts`
+  and the client-side flow (`lib/pwa/push.ts`) is fully wired (permission request, service worker
+  push subscription, posting it to B), but there is no VAPID key yet. `VITE_VAPID_PUBLIC_KEY` is
+  read from the env and the flow degrades to "permission granted, nothing subscribed" when it's
+  unset, so nothing breaks today — just flagging that D11 needs B to hand over the public key (and
+  presumably its corresponding private key stays server-side only, never in `.env.example`).
+
 ## Routes D calls today (mock mode only so far)
 
 Data (A): `GET /meta/wards`, `GET /air/now`, `GET /air/wards`, `GET /forecast`, `GET /hotspots` (stub, returns `[]`), `GET /episodes` (stub, returns `[]`).

@@ -4,6 +4,7 @@ interface ImportMetaEnv {
   readonly VITE_API_MODE?: 'mock' | 'hybrid' | 'live';
   readonly VITE_DATA_API?: string;
   readonly VITE_INTEL_API?: string;
+  readonly VITE_VAPID_PUBLIC_KEY?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

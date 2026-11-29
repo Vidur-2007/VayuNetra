@@ -6,6 +6,7 @@ import { NotFound } from './NotFound';
 import { Providers } from './providers';
 import { MockFallbackBadge } from '@/lib/api/MockFallbackBadge';
 import { LoadingSkeleton } from '@/design/components/StateViews';
+import { InstallBanner } from '@/design/components/InstallBanner';
 
 const Landing = lazy(() => import('@/pages/Landing'));
 const Welcome = lazy(() => import('@/pages/Welcome'));
@@ -25,19 +26,25 @@ function RouteFallback() {
 
 function AnimatedRoutes() {
   const location = useLocation();
+  // The install banner is global chrome for the citizen app, not the full-bleed landing hero or the
+  // authority placeholder, so it's scoped to /app/* rather than wrapping every route.
+  const isCitizenApp = location.pathname.startsWith('/app');
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Landing />} />
-        <Route path="/app/welcome" element={<Welcome />} />
-        <Route path="/app" element={<MyAir />} />
-        <Route path="/app/alerts" element={<Alerts />} />
-        <Route path="/app/report" element={<Report />} />
-        <Route path="/app/ward/:id" element={<WardCard />} />
-        <Route path="/authority" element={<AuthorityPlaceholder />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </AnimatePresence>
+    <>
+      {isCitizenApp && <InstallBanner />}
+      <AnimatePresence mode="wait" initial={false}>
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Landing />} />
+          <Route path="/app/welcome" element={<Welcome />} />
+          <Route path="/app" element={<MyAir />} />
+          <Route path="/app/alerts" element={<Alerts />} />
+          <Route path="/app/report" element={<Report />} />
+          <Route path="/app/ward/:id" element={<WardCard />} />
+          <Route path="/authority" element={<AuthorityPlaceholder />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </AnimatePresence>
+    </>
   );
 }
 
