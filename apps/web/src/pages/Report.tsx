@@ -6,6 +6,7 @@ import { Camera, Mic, Square, Volume2 } from 'lucide-react';
 import { PageTransition } from '@/design/components/PageTransition';
 import { Button } from '@/design/ui/button';
 import { Card, CardTitle } from '@/design/ui/card';
+import { ErrorState } from '@/design/components/StateViews';
 import { api, askAssistant } from '@/lib/api/endpoints';
 import { usePrefs } from '@/lib/prefs/store';
 import { WARDS } from '@/mocks/data/wards';
@@ -98,7 +99,7 @@ export default function Report() {
   return (
     <PageTransition>
       <main className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-8">
-        <h1 className="font-display text-lg font-semibold">{t('report.title')}</h1>
+        <h1 className="font-display text-[28px] leading-[34px] font-semibold">{t('report.title')}</h1>
 
         <Card className="flex flex-col gap-4">
           <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="Report kind">
@@ -140,7 +141,7 @@ export default function Report() {
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={t('report.ask_placeholder')}
+              placeholder={t('report.describe_placeholder')}
               className="border-line min-h-20 w-full rounded-[10px] border bg-transparent p-3 pr-12 text-sm"
             />
             {textVoice.supported && (
@@ -170,6 +171,8 @@ export default function Report() {
             {t('report.submit')}
           </Button>
 
+          {submit.isError && <ErrorState error={submit.error} onRetry={() => submit.mutate()} compact />}
+          {status.isError && <ErrorState error={status.error} onRetry={() => status.refetch()} compact />}
           {currentReport && (
             <p className="text-text-2 text-sm" data-testid="report-status">
               {t(`report.status_${currentReport.status === 'received' ? 'received' : currentReport.status === 'checked' ? 'checked' : 'linked'}`)}
@@ -190,6 +193,7 @@ function AskAssistant({ lang, wardId }: { lang: Lang; wardId: string }) {
   const [citations, setCitations] = useState<{ title: string; url: string }[]>([]);
   const [asking, setAsking] = useState(false);
   const [reading, setReading] = useState(false);
+  const [askError, setAskError] = useState<unknown>(null);
   const abortRef = useRef<AbortController | null>(null);
   const voice = useSpeechRecognition(lang);
 
@@ -205,6 +209,7 @@ function AskAssistant({ lang, wardId }: { lang: Lang; wardId: string }) {
     if (!q.trim()) return;
     setAnswer('');
     setCitations([]);
+    setAskError(null);
     setAsking(true);
     abortRef.current = new AbortController();
     try {
@@ -212,6 +217,8 @@ function AskAssistant({ lang, wardId }: { lang: Lang; wardId: string }) {
         if (chunk.delta) setAnswer((a) => a + chunk.delta);
         if (chunk.citations) setCitations(chunk.citations);
       }
+    } catch (e) {
+      if ((e as Error)?.name !== 'AbortError') setAskError(e);
     } finally {
       setAsking(false);
     }
@@ -228,7 +235,7 @@ function AskAssistant({ lang, wardId }: { lang: Lang; wardId: string }) {
 
   return (
     <Card className="flex flex-col gap-3">
-      <CardTitle>{t('report.ask_placeholder')}</CardTitle>
+      <CardTitle as="h2">{t('report.ask_placeholder')}</CardTitle>
       <input
         value={question}
         onChange={(e) => setQuestion(e.target.value)}
@@ -266,6 +273,7 @@ function AskAssistant({ lang, wardId }: { lang: Lang; wardId: string }) {
           {t('report.ask_ask')}
         </Button>
       </div>
+      {askError != null && <ErrorState error={askError} onRetry={() => ask(question)} compact />}
       {answer && (
         <div className="text-sm" data-testid="ask-answer" lang={lang}>
           <p>{answer}</p>

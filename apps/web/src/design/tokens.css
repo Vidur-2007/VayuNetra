@@ -113,6 +113,11 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
+  /* Browser default placeholder grey fails WCAG AA (~3.4:1); --text-2 clears it at 5.87:1. */
+  ::placeholder {
+    color: var(--text-2);
+    opacity: 1;
+  }
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;

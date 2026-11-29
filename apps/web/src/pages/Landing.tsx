@@ -139,7 +139,7 @@ function LiveSection({ index, title, value, unit }: { index: number; title: stri
   return (
     <section className={index % 2 === 1 ? 'bg-surface-2' : undefined}>
       <motion.div {...reveal} className="mx-auto flex max-w-2xl flex-col gap-3 px-6 py-20 sm:px-10 sm:py-28">
-        <p className="font-display text-xl font-semibold sm:text-2xl">{title}</p>
+        <h2 className="font-display text-xl font-semibold sm:text-2xl">{title}</h2>
         {isNumeric(value) ? (
           <p className="font-mono tabular text-4xl leading-tight sm:text-5xl">
             {value}

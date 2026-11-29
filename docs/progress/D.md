@@ -52,9 +52,57 @@ button (consistent with the Report form's own inline mic button) so it can never
   added later: prefer explicit measured dimensions over `ResponsiveContainer` for anything shown
   this early in a page's life.
 
-## Known gaps / follow-ups for D-P1
+## D-P3 · Completion (H19–H21)
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| e2e | Dedicated Playwright tests per flow (`apps/web/e2e`) | Working | `landing.spec.ts`, `onboarding.spec.ts`, `my-air.spec.ts`, `alerts.spec.ts`, `report.spec.ts`, `ask.spec.ts` + the original `smoke.spec.ts` — **90/90 passing** on chromium, msedge, mobile-chrome |
+| states | Every empty/error/stale state verified live | Working | Found and fixed real gaps while verifying: My Air's forecast and hotspots cards had no error state (blank on failure) — added; Report's submit and status-poll had no error state — added; Ask had no error surface if the stream throws — added (exercises the hybrid/live path only; the mock path doesn't currently throw). Verified all three live by temporarily forcing a mock failure, confirming `ErrorState` + retry render correctly, then reverting the test hook (not shipped) |
+| impeccable | Impeccable run over the landing and citizen screens | Working | See the dedicated section below |
+| finalise | `docs/progress/D.md` finalised honestly | Working | This file, as of this pass |
+
+Fixed a real content bug found while writing the Ask e2e test: the Report form's own description
+textarea was reusing the Ask card's placeholder text ("Ask about your air quality…"), which made no
+sense for *describing what you see or smell*. Both inputs shared one i18n key by mistake since D6;
+the report textarea now has its own `report.describe_placeholder` key.
+
+## Impeccable pass (landing + citizen screens, vs master §12.9)
+
+Impeccable's `gate.mjs`/`deal.mjs` page-*generation* pipeline assumes its own static-HTML component
+kit and doesn't apply to an existing, contract-driven React app. It also ships a generic anti-pattern
+scanner, `npx impeccable detect <url>`, independent of that pipeline — ran this against the live dev
+server for `/`, `/app`, `/app/alerts`, `/app/report`, `/app/welcome`, `/app/ward/:id` and `/authority`.
+Three real, distinct findings, all fixed:
+
+- **Broken heading hierarchy (h1 → h3, skipping h2)** on Alerts, Report and the ward card: `CardTitle`
+  always rendered `<h3>` regardless of whether the card was a page's own top-level section (needs h2)
+  or nested under an existing h2 (correctly h3, e.g. Landing's portal cards under its five "What/
+  Where/.../Do" sections). Gave `CardTitle` an `as="h2" | "h3"` prop and set it per call site instead
+  of guessing; Landing's five section titles also needed promoting from a plain `<p>` to real `<h2>`
+  elements, since they were never semantic headings at all.
+- **The big NAQI number fails WCAG AA badly as text** — `BigNaqi` coloured the number with the band's
+  raw `fill` swatch (the same value used as a *chip background* elsewhere), which measured 1.1:1 for
+  `moderate` (#FFF833 on white) against a 3:1 minimum for large text, and every other band failed too
+  (good 2.96:1, satisfactory 1.92:1, poor 2.19:1 — only severe passed at 6.51:1). Added
+  `BAND_TEXT_ON_LIGHT`, each band darkened just enough to clear 4.5:1 on white while keeping its hue
+  identifiable, and used it in place of the raw fill for text only (chip backgrounds are unaffected).
+- **Placeholder text below AA contrast** (3.4:1 on the Report/Ask inputs) — browser-default placeholder
+  grey, never overridden. Fixed globally with one `::placeholder { color: var(--text-2) }` base rule
+  (5.87:1) rather than per-input, so every current and future input is covered.
+
+(A fourth, lower-severity advisory — "flat type hierarchy" on Alerts, body/h3/h1 sizes too close
+together — turned out to have the same root cause as a master-spec check I'd missed: every page's
+`<h1>` was `text-lg` (18px) instead of master §12.4's specified H1 size (28/34). Fixed that against
+the spec directly; the hierarchy advisory cleared as a side effect.)
+
+The only standing finding is `cream-palette` ("a warm cream or beige background... reached for by
+reflex") on every screen — **waived**: `--bg: #F5F3EE` is master §12.5's own paper-theme value, specified
+verbatim, not a generic default we reached for. Re-scanned every screen after fixing: clean except
+that one waived finding, everywhere.
+
+## Known gaps / follow-ups
 
 - `MyAir` chunk still bundles recharts eagerly (~400 KB) — should become its own lazy chunk alongside the forecast chart.
-- Landing's LCP has only a ~70-100 ms margin under the throttled-mobile budget (measured 2.40-2.44 s vs the 2.5 s cutoff) — fine today but worth a font-preload pass in Phase 3 before it's re-measured on less friendly hardware.
-- Impeccable hasn't been run yet (the Taste skill's own `gate.mjs`/`deal.mjs` pipeline assumes its own static-HTML component kit and doesn't apply to this contract-driven React app; its design checklist was applied manually screen-by-screen instead — each D-P1 row above records that review).
-- D1-D5 all have at least one Playwright smoke-test route covered; dedicated `apps/web/e2e` tests per flow (landing, onboarding, My Air, alerts, report, ask) are still D-P3's job, not built yet.
+- Landing's LCP has only a ~70-100 ms margin under the throttled-mobile budget (measured 2.40-2.44 s vs the 2.5 s cutoff) — fine today but worth a font-preload pass before it's re-measured on less friendly hardware.
+- D11 (hybrid mode) is configured but unverified against real data — A and B have not been started in this environment yet.
+- D8 (routes) and D9 (ward report card) are stretch and not built.

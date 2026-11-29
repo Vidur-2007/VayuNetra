@@ -91,6 +91,7 @@
     "status_received": "Received",
     "status_checked": "Checked",
     "status_linked": "Linked to incident",
+    "describe_placeholder": "Describe what you see or smell (optional)",
     "take_photo": "Take photo",
     "retake_photo": "Retake photo",
     "compressing_photo": "Compressing photo…",

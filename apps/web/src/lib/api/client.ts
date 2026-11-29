@@ -176,7 +176,7 @@ export const post = <T>(service: Service, path: string, body?: unknown, query?: 
 
 export function errorMessage(e: unknown): string {
   if (e instanceof ApiRequestError) {
-    if (e.code === 'timeout' || e.status === 0) return 'Network error — showing what we last had.';
+    if (e.code === 'timeout' || e.status === 0) return 'Network error. Check your connection and try again.';
     if (e.status === 404) return 'Not found.';
     if (e.status >= 500) return 'The server had a problem. Try again.';
   }

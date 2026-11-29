@@ -79,7 +79,7 @@ export default function MyAir() {
   return (
     <PageTransition>
       <main className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-8">
-        <h1 className="font-display text-lg font-semibold">{t('my_air.title')}</h1>
+        <h1 className="font-display text-[28px] leading-[34px] font-semibold">{t('my_air.title')}</h1>
 
         {stale && <StaleBanner />}
 
@@ -92,6 +92,7 @@ export default function MyAir() {
         <motion.div initial="initial" animate="animate" variants={fadeUp} transition={{ delay: 0.05 }}>
           <Card>
             {forecast.isPending && <LoadingSkeleton rows={2} />}
+            {forecast.isError && <ErrorState error={forecast.error} onRetry={() => forecast.refetch()} compact />}
             {forecast.data && <ForecastStrip forecast={forecast.data} />}
           </Card>
         </motion.div>
@@ -111,6 +112,8 @@ export default function MyAir() {
             <p className="font-display text-sm font-semibold">{t('my_air.hotspots_nearby')}</p>
             {hotspots.isPending ? (
               <LoadingSkeleton rows={1} className="mt-2" />
+            ) : hotspots.isError ? (
+              <ErrorState error={hotspots.error} onRetry={() => hotspots.refetch()} compact />
             ) : hotspots.data?.length ? (
               <ul className="mt-2 flex flex-col gap-2 text-sm">
                 {hotspots.data.map((h) => (

@@ -32,7 +32,7 @@ function SchoolCommuteForm() {
 
   return (
     <Card>
-      <CardTitle>{t('alerts.school_commute_title')}</CardTitle>
+      <CardTitle as="h2">{t('alerts.school_commute_title')}</CardTitle>
       <CardDescription>{t('alerts.school_commute_setup')}</CardDescription>
       <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="flex flex-1 flex-col gap-1 text-sm">
@@ -86,7 +86,7 @@ export default function Alerts() {
   return (
     <PageTransition>
       <main className="mx-auto flex max-w-2xl flex-col gap-6 px-6 py-8">
-        <h1 className="font-display text-lg font-semibold">{t('alerts.title')}</h1>
+        <h1 className="font-display text-[28px] leading-[34px] font-semibold">{t('alerts.title')}</h1>
 
         {alerts.isPending && <LoadingSkeleton rows={3} />}
         {alerts.isError && <ErrorState error={alerts.error} onRetry={() => alerts.refetch()} />}
@@ -96,7 +96,7 @@ export default function Alerts() {
             {alerts.data.map((a, i) => (
               <motion.div key={a.id} initial="initial" animate="animate" variants={fadeUp} transition={{ delay: i * 0.05 }}>
                 <Card data-testid="alert-card">
-                  <CardTitle>{t(`alert_kind.${a.kind}`)}</CardTitle>
+                  <CardTitle as="h2">{t(`alert_kind.${a.kind}`)}</CardTitle>
                   <CardDescription lang={lang}>{a.message[lang] ?? a.message.en}</CardDescription>
                   <Button variant="outline" size="sm" className="mt-2 self-start" onClick={() => shareWhatsApp(a.message[lang] ?? a.message.en)}>
                     {t('alerts.share_whatsapp')}

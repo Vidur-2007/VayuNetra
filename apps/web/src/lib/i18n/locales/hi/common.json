@@ -91,6 +91,7 @@
     "status_received": "प्राप्त",
     "status_checked": "जांचा गया",
     "status_linked": "घटना से जोड़ा गया",
+    "describe_placeholder": "आप क्या देख रहे हैं या सूंघ रहे हैं, बताएं (वैकल्पिक)",
     "take_photo": "फ़ोटो लें",
     "retake_photo": "फिर से फ़ोटो लें",
     "compressing_photo": "फ़ोटो संपीड़ित हो रही है…",

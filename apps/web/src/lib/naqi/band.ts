@@ -36,6 +36,21 @@ export const BAND_COLORS: Record<NaqiBand, { fill: string; text: string }> = {
   severe: { fill: '#AF2D24', text: '#FFFFFF' },
 };
 
+/**
+ * The band's own fill, darkened just enough to clear WCAG AA (>= 4.5:1) as *foreground text on a
+ * light surface* — the raw `fill` values are tuned to sit behind `text` (master §12.5's "text on
+ * it" column) as a filled chip background, and fail badly used as text themselves: `moderate`
+ * (#FFF833) is 1.1:1 on white. Used wherever a band colours a number directly, e.g. BigNaqi.
+ */
+export const BAND_TEXT_ON_LIGHT: Record<NaqiBand, string> = {
+  good: '#43853F',
+  satisfactory: '#607A27',
+  moderate: '#7A7600',
+  poor: '#AA620B',
+  very_poor: '#E52619',
+  severe: '#AF2D24',
+};
+
 export const BAND_LABEL: Record<NaqiBand, string> = {
   good: 'Good',
   satisfactory: 'Satisfactory',

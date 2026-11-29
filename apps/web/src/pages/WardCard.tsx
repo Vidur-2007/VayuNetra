@@ -13,9 +13,9 @@ export default function WardCard() {
   return (
     <PageTransition>
       <main className="mx-auto flex max-w-2xl flex-col gap-4 px-6 py-8">
-        <h1 className="font-display text-lg font-semibold">{t('ward_card.title')}</h1>
+        <h1 className="font-display text-[28px] leading-[34px] font-semibold">{t('ward_card.title')}</h1>
         <Card>
-          <CardTitle>{ward?.name ?? id}</CardTitle>
+          <CardTitle as="h2">{ward?.name ?? id}</CardTitle>
           <p className="text-text-2 mt-2 text-sm">{t('ward_card.weekly_grade')}: —</p>
           <p className="text-text-2 text-sm">{t('ward_card.top_source')}: —</p>
         </Card>
