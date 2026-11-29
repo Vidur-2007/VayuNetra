@@ -40,6 +40,69 @@ _The landing page with live data: the worst ward right now, its pollutants, and 
 
 ---
 
+## The challenge: objectives, requirements and real-world uses
+
+**Problem statement (AI NextGen Hackathon 2026):** *AI-Powered Smart Air Pollution Monitoring, Root Cause Identification and Mitigation System.*
+
+Today's monitoring systems mostly measure pollution and report the AQI. Finding the **cause** of pollution, and knowing **which action will actually help**, are still hard. The challenge asks for an AI system that:
+- monitors air pollution;
+- identifies its probable root causes;
+- analyses the contributing factors;
+- predicts future pollution;
+- recommends effective mitigation.
+
+The expected outcome: a solution that goes beyond conventional monitoring by identifying probable sources, forecasting risks and supporting mitigation.
+
+### The seven key objectives, and how VayuNetra meets each
+
+| # | Objective (from the problem statement) | How VayuNetra meets it | See it in |
+|---|---|---|---|
+| 1 | **Monitor and analyse air quality parameters and pollution patterns** | Every hour: readings from OpenAQ ground stations, CAMS air quality, weather and NASA FIRMS fires. 7 pollutants, scored on the Indian NAQI (CPCB rules) for all 144 GHMC wards. Station health checks, provenance on every value, and weather-normalised trends. | City Map, My Air, Trust Centre |
+| 2 | **Identify the major sources of pollution** | Evidence fusion (pollutant ratios, rush-hour timing, wind, upwind roads, industry, construction, fires, citizen reports) plus an XGBoost classifier, ranking 10 source types. Each gets a leading hypothesis, alternatives, and evidence for and against. A verifier rejects weak claims. | Command Center · [results](#source-attribution-xgboost) |
+| 3 | **Estimate the relative contribution of different sources** | An evidence-weighted contribution per source, shown as a **range** (% of the event's PM2.5) that widens when evidence is weaker. It is never presented as measured source apportionment. | Command Center, Mitigation Studio |
+| 4 | **Detect hotspots and abnormal emission patterns** | A 1 km interpolated grid with DBSCAN hotspots tracked over time. Anomaly detection (robust z-score + Isolation Forest) opens an incident on its own and separates sensor faults from real events: 96.7 % recall. | City Map, Incident Command · [results](#anomaly-detection) |
+| 5 | **Predict future pollution levels from historical and environmental data** | A LightGBM quantile forecast, 1–72 h, trained on CPCB station history 2019–2023 with weather, CAMS and festival flags. It beats CAMS at every horizon and simple persistence from 6 h, and gives the chance of a pollution episode. | Forecast, My Air, "Your street" · [results](#forecast-lightgbm-quantile-regression) |
+| 6 | **Evaluate the potential effectiveness of pollution control measures** | Before acting: scenarios with effect ranges, and a budget optimiser (PuLP) that picks the best action set and compares portfolios. After acting: difference-in-differences against a matched control ward, with weather effects removed. | Mitigation Studio, Incident Command |
+| 7 | **Generate intelligent alerts and actionable recommendations for citizens and authorities** | **Authorities:** an action plan citing regulations, assignments to departments with deadlines, and a daily brief, after human approval. **Citizens:** alerts in English, Hindi and Telugu by web push, the best time to go out, precautions, and WhatsApp sharing. | Command Center, Incident Command, Alerts, My Air |
+
+### Technologies the brief encourages, and where we use them
+
+| Technology | In VayuNetra |
+|---|---|
+| **Artificial intelligence** | A LangGraph multi-agent investigation with a verifier and human approval. Gemini and Groq only plan, explain and translate, never produce numbers. |
+| **Machine learning** | LightGBM (forecast), XGBoost (attribution), Isolation Forest (anomalies), DBSCAN (hotspots), random forest (deweathering) |
+| **Computer vision** | Citizen photos of burning, dust and smoke are labelled with Gemini vision; the photo becomes evidence for the incident. |
+| **IoT** | A network of 12 low-cost PM sensors, **simulated** and always labelled, with health checks for offline, stale, flatline and drift. |
+| **Satellite data** | NASA FIRMS satellite fire detections, and CAMS (the Copernicus atmospheric model, which assimilates satellite observations) |
+| **Geospatial analytics** | Ward polygons in PostGIS, OpenStreetMap roads, industry, construction, schools and hospitals, inverse-distance interpolation, upwind search and back-trajectories, and a wind layer |
+
+### Submission requirements
+
+| Requirement | Status |
+|---|---|
+| **PowerPoint presentation**: solution, methodology, architecture, technology stack, implementation, impact | ✅ [Slides (PDF, 15 slides)](docs/vayunetra-presentation.pdf) |
+| **5-minute video** explaining the solution and demonstrating the working prototype | ✅ [Demo video (5:00)](docs/VayuNetra_final.mp4) |
+| **Source code with relevant documentation**, pushed to the designated GitHub repository | ✅ Pushed to [qubitsemi/Maximus-Decimus-Meridius](https://github.com/qubitsemi/Maximus-Decimus-Meridius) and [Vidur-2007/VayuNetra](https://github.com/Vidur-2007/VayuNetra). The documentation is this README plus the specifications, contract notes and progress logs in [`docs/`](docs). |
+| **Scientific relevance** | Indian NAQI by CPCB rules; a chronological train/test split with persistence and CAMS baselines; difference-in-differences verification; honest wording ("probable source", ranges, labelled simulated data) |
+| **Practical feasibility** | ₹0 to run (free data and free tiers), runs on a laptop, replay mode for demos, 591 automated tests |
+| **Meaningful environmental impact** | Faster, evidence-based responses to pollution spikes, costed actions, and checked results. See [Real-world uses](#real-world-uses) below. |
+| **No patented, patent-pending, confidential or IP-protected material** | Built only from free public data (each licence is shown in the Trust Centre) and open-source packages. No confidential data is included. |
+
+### Real-world uses
+
+| Who | How they would use VayuNetra |
+|---|---|
+| **Telangana Pollution Control Board** and the **GHMC environment cell** | See every ward on one map, every hour. Get an incident with its probable source as soon as a spike starts, read the daily cited brief, and check in the Trust Centre how far to trust each number. |
+| **City departments**: GHMC Engineering, Sanitation, Health, Town Planning and Enforcement, Hyderabad Traffic Police, the Transport Department (RTA) | Receive approved actions with deadlines. Examples: water sprinkling and mechanised sweeping, construction dust control, no-idling zones and traffic diversion, night patrols against waste burning, roadside PUC checks. |
+| **Budget holders** | Compare two action portfolios for a given budget and lead time before spending, then see the measured effect against a control ward afterwards. |
+| **Festival and seasonal planning** (Diwali, Bhogi, crop-burning season) | Festival-aware forecasts and episode warnings give a lead time for firecracker time-window notices, open-burning bans and health advisories. |
+| **Schools and hospitals** | Sites inside a hotspot are flagged. The optimiser can favour protecting sensitive sites, and the catalogue includes a school advisory to move outdoor activities indoors. |
+| **Citizens**: walkers, runners, commuters, parents on the school run, people with breathing problems | See their ward's air now and over the next 24 hours, with the best time to go out. Get alerts in English, Hindi or Telugu before the air turns, and report burning or dust with a photo, which joins the investigation. |
+| **Researchers and journalists** | Every value carries its source, age and uncertainty, and every model is evaluated against baselines, so the numbers can be checked and reproduced. |
+| **Other Indian cities** | The same pipeline works with another city's wards and stations, using the same free national and global data feeds. |
+
+---
+
 ## Team
 
 **Team name:** Maximus Decimus Meridius
@@ -64,6 +127,8 @@ Each part ran on its own with mocks until the parts were merged and integrated (
 ---
 
 ## Table of contents
+
+**Start here:** [The challenge: objectives, requirements and real-world uses](#the-challenge-objectives-requirements-and-real-world-uses)
 
 1. [The problem](#1-the-problem)
 2. [Our approach](#2-our-approach)
