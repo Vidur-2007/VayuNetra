@@ -131,9 +131,6 @@ def save(rep: dict, sha: str | None = None) -> None:
                 duplicate_of=rep.get("duplicate_of"), consent=True))
     except Exception:
         log.warning("could not persist report %s", rep["id"], exc_info=True)
-        return
-    from . import shared
-    shared.changed()
 
 
 def load(store) -> int:

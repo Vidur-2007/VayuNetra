@@ -1,6 +1,5 @@
 """Write-through of live-store rows to Supabase Postgres (tables from 0001_core.sql). Best effort, off the request path:
 jobs run on one background thread, errors are logged and never break ingestion. Skipped when DATABASE_URL is empty.
-Serverless: jobs run inline (a thread would be frozen with the function once the response is sent).
 Every measurement row carries the §9.1 provenance columns. Replay stores are never persisted (they live in data/replay).
 """
 from __future__ import annotations
@@ -15,7 +14,6 @@ from sqlalchemy import text
 from . import geodata
 from . import schemas as s
 from .core import db
-from .core.config import get_settings
 
 log = logging.getLogger("vayunetra.persist")
 _pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="persist")
@@ -101,10 +99,6 @@ def submit(table: str, rows: Iterable[dict]) -> Future | None:
         except Exception as e:  # never break ingestion; never log the URL
             log.warning("persist %s failed: %s: %s", table, type(e).__name__, str(e).splitlines()[0][:200])
             return 0
-    if get_settings().serverless:
-        done: Future = Future()
-        done.set_result(job())
-        return done
     return _pool.submit(job)
 
 

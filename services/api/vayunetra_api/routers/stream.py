@@ -46,42 +46,10 @@ async def sse_messages(is_disconnected: Callable[[], Awaitable[bool]], heartbeat
             yield format_sse(ev, seq)
 
 
-async def serverless_messages(is_disconnected: Callable[[], Awaitable[bool]], heartbeat_s: float, max_s: float,
-                              event_bus: EventBus = bus) -> AsyncIterator[str]:
-    """Serverless: events from other instances (a refresh, a replay step) arrive by re-checking the shared state
-    every few seconds (serverless.sync emits what changed on this instance's bus). Ends after `max_s`, before the
-    function time limit; EventSource reconnects on its own (`retry`)."""
-    import asyncio
-
-    from starlette.concurrency import run_in_threadpool
-
-    from .. import serverless
-    loop = asyncio.get_running_loop()
-    t0 = last_beat = loop.time()
-    async with event_bus.subscribe() as sub:
-        yield "retry: 3000\n: connected\n\n"
-        seq = 0
-        while loop.time() - t0 < max_s and not await is_disconnected():
-            ev = await sub.get(timeout=3.0)
-            if ev is None:
-                await run_in_threadpool(serverless.sync)
-                if loop.time() - last_beat >= heartbeat_s:
-                    yield ": heartbeat\n\n"
-                    last_beat = loop.time()
-                continue
-            seq += 1
-            yield format_sse(ev, seq)
-
-
 @router.get("/stream", response_class=StreamingResponse,
             responses={200: {"content": {"text/event-stream": {}},
                              "description": "SSE: pollution_event, naqi_updated, replay_tick"}})
 async def stream(request: Request) -> StreamingResponse:
-    s = get_settings()
-    if s.serverless:
-        return StreamingResponse(serverless_messages(request.is_disconnected, s.sse_heartbeat_s, s.sse_max_s),
-                                 media_type="text/event-stream",
-                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no", "Connection": "keep-alive"})
     return StreamingResponse(sse_messages(request.is_disconnected, get_settings().sse_heartbeat_s),
                              media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no", "Connection": "keep-alive"})

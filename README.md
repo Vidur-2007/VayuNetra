@@ -14,7 +14,7 @@ One loop: **Monitor → Investigate → Predict → Mitigate → Verify** (maste
 
 ```bash
 npm install            # both apps (workspaces)
-npm run setup:api      # once: .venv with Python 3.11 + requirements-dev.txt (both services)
+npm run setup:api      # once: .venv with Python 3.11 + requirements.txt (both services)
 npm run dev            # backend :8000, citizen :5173, authority :5174
 ```
 Open **http://localhost:5173** (citizen) and **http://localhost:5173/authority/** (authority). Everything is on one origin; `/api` goes to the combined backend.
@@ -35,7 +35,3 @@ npm run test:e2e       # cross-app demo path (Playwright: chromium, msedge, mobi
 npm run build          # both apps
 ```
 Each app also has its own Playwright suite in mock mode (`npm run e2e -w apps/web`, `-w apps/authority`).
-
-## Deploy (Vercel)
-
-Both websites and the backend deploy as one Vercel project: `vercel.json`, `api/index.py` and the serverless mode of the backend. Steps, environment variables and limits: [docs/DEPLOY-VERCEL.md](docs/DEPLOY-VERCEL.md).
