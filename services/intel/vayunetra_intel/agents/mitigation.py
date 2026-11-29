@@ -1,7 +1,7 @@
 """mitigation_agent: scenario inputs for an incident and candidate portfolios.
 
-B8: portfolios are built greedily (best expected reduction per rupee, respecting lead time, exclusivity and
-department capacity). B9 replaces the selection with the PuLP optimiser and keeps greedy as the comparison.
+Portfolios come from the PuLP optimiser (engines/optimiser.py) with a greedy comparison, respecting budget,
+lead time, exclusivity and department capacity.
 """
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from typing import Callable
 from .. import ports
 from ..engines import actions as catalogue
 from ..engines import mitigation as M
+from ..engines import optimiser
 from ..engines.readings import pollutant_summary
 
 DEFAULT_BUDGETS = (300000, 600000)
@@ -53,60 +54,30 @@ def reduction_mid(x: dict, action_ids: list[str]) -> float:
 
 
 def feasible(action_ids: list[str], acts: dict, max_lead_h: float) -> bool:
-    plan = catalogue.planning()
-    if any(acts[a]["lead_time_h"] > max_lead_h for a in action_ids):
-        return False
-    for grp in plan.get("exclusive_groups", []):
-        if sum(a in grp for a in action_ids) > 1:
-            return False
-    cap = plan.get("department_capacity", {})
-    for dept, n in cap.items():
-        if sum(acts[a]["department"] == dept for a in action_ids) > n:
-            return False
-    return True
+    return optimiser.feasible(action_ids, max_lead_h, acts)
 
 
-def greedy(x: dict, budget: float, max_lead_h: float) -> list[str]:
-    """Repeatedly add the action with the largest marginal mid reduction per rupee that keeps the plan feasible.
-    Advisories (no emission effect) are added last if money is left, for the exposure benefit."""
-    acts = catalogue.by_id()
-    chosen: list[str] = []
-    spent = 0.0
-    while True:
-        base = reduction_mid(x, chosen)
-        best, best_ratio = None, 0.0
-        for aid, a in acts.items():
-            if aid in chosen or not a["targets"] or spent + a["cost_inr"] > budget:
-                continue
-            if not feasible(chosen + [aid], acts, max_lead_h):
-                continue
-            gain = reduction_mid(x, chosen + [aid]) - base
-            ratio = gain / a["cost_inr"]
-            if gain > 1e-9 and ratio > best_ratio:
-                best, best_ratio = aid, ratio
-        if best is None:
-            break
-        chosen.append(best)
-        spent += acts[best]["cost_inr"]
-    for aid, a in sorted(acts.items(), key=lambda kv: kv[1]["cost_inr"]):
-        if not a["targets"] and spent + a["cost_inr"] <= budget and feasible(chosen + [aid], acts, max_lead_h):
-            chosen.append(aid)
-            spent += a["cost_inr"]
-    return chosen
+def sensitive_sites(incident: dict, radius_km: float = 1.0) -> int:
+    try:
+        fc = ports.features_near(incident["lat"], incident["lng"], radius_km, ["school", "hospital"])
+        return len(fc.features)
+    except Exception:              # noqa: BLE001
+        return 0
 
 
 def build_portfolio(incident: dict, investigation: dict | None, budget: float, max_lead_h: float,
                     objective: str = "reduction") -> dict | None:
+    """PuLP portfolio (B9) with the greedy comparison; falls back to greedy only if the solver fails."""
     x = scenario_inputs(incident, investigation)
-    chosen = greedy(x, budget, max_lead_h)
-    if not chosen:
+    n_sens = sensitive_sites(incident) if objective == "protected_exposure" else 0
+    res = optimiser.optimise(x["baseline"], x["hypotheses"], x["points"], budget, max_lead_h, objective,
+                             n_sensitive=n_sens, other_subindices=x["others"])
+    if res is None:
         return None
-    acts = catalogue.by_id()
-    sc = M.scenario(x["baseline"], x["hypotheses"], x["points"], action_ids=chosen, other_subindices=x["others"])
+    res.pop("_objective_value", None)
     tag = incident["id"].removeprefix("inc_")
-    return {"id": f"pf_{tag}_{int(budget // 1000)}k", "incident_id": incident["id"], "budget_inr": float(budget),
-            "objective": objective, "actions": chosen, "total_cost_inr": float(sum(acts[a]["cost_inr"] for a in chosen)),
-            "scenario": sc, "method": "greedy"}
+    suffix = "" if objective == "reduction" else "_px"
+    return {"id": f"pf_{tag}_{int(budget // 1000)}k{suffix}", "incident_id": incident["id"], **res}
 
 
 def plan_portfolios(state, tool: Callable) -> list[dict]:

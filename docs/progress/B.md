@@ -34,7 +34,7 @@ Last updated: 2026-11-29 (end of B-P1)
 
 | # | Task | R/S | Status | Notes |
 |---|---|---|---|---|
-| B9 | Optimiser `engines/optimiser.py` (PuLP) + greedy comparison | R | Not built | Picks the largest feasible fixture portfolio |
+| B9 | Optimiser `engines/optimiser.py` (PuLP) + greedy comparison | R | Working | CBC MILP: binary actions, per-source caps (no double counting), budget, lead time, department capacity, exclusivity; `reduction` or `protected_exposure` (advisories × sensitive sites). Chosen set re-scored with the exact interval engine; greedy comparison always attached. Tests: optimal vs brute force over all 2¹⁴ subsets; ₹3 lakh vs ₹6 lakh give different feasible portfolios |
 | B10 | Verifier rules (≥ 2 evidence kinds, numbers in evidence, wording check, loop) | R | Not built | Deterministic wording/number check exists in `ai/fallbacks.check_wording` |
 | B11 | Approval → resume → assignments → reporter; en/hi/te alerts | R | Not built | Stub approve returns fixture report + alerts |
 | B12 | RAG over CPCB/WHO/CAQM/NCAP documents | R | Not built | |

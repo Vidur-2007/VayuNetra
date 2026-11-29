@@ -52,7 +52,7 @@ Heartbeat on every stream: an SSE comment `: heartbeat` every 15 s (and one on c
 - `GET /api/mitigation/actions` serves the 14-action catalogue (`data/actions/actions.json`). Every number is an assumption, and each action has a `note` on its basis.
 - `POST /api/mitigation/simulate` takes `{incident_id, reductions}`, where `reductions` maps source category → **fraction 0–1** removed. Values outside 0–1 return 422. **Additive:** `action_ids: string[]` simulates catalogue actions instead, with lead times and active hours, and fills `per_action`. With `reductions` only, `per_action` is `[]`.
 - Ranges: `immediate.low ≤ immediate.high ≤ baseline_pm25`, and `forecast_impact[]` keeps `p10 ≤ p50 ≤ p90`. `naqi_after` is the CPCB PM2.5 sub-index of the reduced concentration, max'd with the other pollutants' current sub-indices.
-- `POST /api/mitigation/optimise` builds a portfolio from the incident's investigation and stores it on that investigation, so it can be approved or assigned. Until B9 it is `method: "greedy"` with no `greedy_comparison`.
+- `POST /api/mitigation/optimise` builds a portfolio from the incident's investigation and stores it on that investigation, so it can be approved or assigned. It is a PuLP/CBC mixed-integer program (`method: "lp"`), always with `greedy_comparison`. If the solver fails it falls back to `method: "greedy"`. Constraints: budget, `max_lead_time_h`, department capacity, exclusivity. `protected_exposure` also values advisories and sensitive sites within 1 km; those portfolio ids end in `_px`.
 
 ## Additive details
 
