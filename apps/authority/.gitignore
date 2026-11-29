@@ -9,3 +9,4 @@ blob-report/
 .playwright/
 .playwright-cli/
 *.tsbuildinfo
+hybrid-shots/

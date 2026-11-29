@@ -78,3 +78,32 @@ Config: `apps/authority/.env.local` (git-ignored) with `VITE_API_MODE=hybrid`, `
 - On each `replay_tick`, C refetches `/hotspots` and `/air/*`. Snapshots of `/hotspots` per replay hour give the movement slider.
 - **Request to A:** fill `Ward.population` (optional in §7.3) in `/meta/wards` for the exposure overlay. Without it the layer says "No data".
 - **Mock-only:** wards get a stable made-up population, hotspots drift north-east with the replay clock, and the replay no longer ticks by itself. It moves only through the controls, as with A.
+
+### C9 run against A's and B's real code (2026-11-29)
+
+Laptop 1 was still unreachable, so A and B were run on laptop 2 from merged `main` (A and B PRs #1 and #2), in a scratch worktree outside this branch:
+- A: `DATA_MODE=fixtures`, port 8010 (8000 was taken locally).
+- B: `PORTS_MODE=http` against that A, then `PORTS_MODE=stub`.
+- The app ran with `VITE_API_MODE=hybrid` against both. Script: `apps/authority/scripts/hybrid-demo.mjs`.
+
+**Result: the full authority demo path passes with zero mock fallbacks.**
+- City Map loads from A.
+- `inject-event` opens an incident: toast and pulse.
+- Command Center streams 43 live steps to awaiting approval; leading hypothesis "Other sources" at 70–90 %; B's rejected hypothesis shown (Traffic).
+- Optimiser returns B's LP portfolio.
+- Approve returns the finished run with the report and a B-written Telugu alert.
+- Incident Command shows 4 assignments; close shows B's live verification ("No clear change yet", −1.6 µg/m³, CI −8.4 to 4.4, with B's four warnings).
+- Bhogi shows a verified improvement of −26.7 µg/m³.
+- Trust Centre shows B's real metrics (attribution top-1 84 % vs majority class 18 %).
+- Forecast loads from A.
+
+All 19 A endpoints and every B endpoint C uses return contract shapes with CORS for `localhost:5174`.
+
+| Finding | Owner | Note |
+|---|---|---|
+| With no LLM keys, `POST /alerts` returns the **English** text in `message.hi` and `message.te`. The app shows it under the Hindi and Telugu labels. | **B** | Suggest leaving the field empty, or flagging it (e.g. `translated: false`), when no translation was made, so C can show "translation unavailable". The report alerts from the approval did come back translated (templates). |
+| B's fixture and injected incidents use short ward ids (`kukatpally`) that A's `/meta/wards` does not know, so C shows the raw id. | **B** (fixtures) | Already known; B notes the remap can't match both A id sets. Live A events carry A's ids, so this only affects B's fixtures. |
+| In `PORTS_MODE=http` with A in `DATA_MODE=fixtures`, `POST /api/ports/weather_at` returns 404, so B's run fails at `get_weather` (`run_failed: PortError`). C shows the failed run correctly. | **A/B** (FYI) | Fine on laptop 1, where A is live. If fixtures mode should support B's http mode, A could serve the ports from fixtures, or B could fall back per port. |
+| Local setup only: lightgbm and xgboost on macOS need `libomp` (`brew install libomp`). | setup | Ran with the libomp bundled in scikit-learn's wheel via `DYLD_FALLBACK_LIBRARY_PATH`. |
+
+Still not done: the same run against **laptop 1's live data** over the network. The two laptops are on different subnets, and the tunnel URLs have not arrived.
