@@ -46,3 +46,15 @@ These exist only in C's mocks so the demo ward stays consistent; A's and B's ser
 ## Ages during replay
 
 When a replay is active, any timestamp within 7 days of the replay clock (or with `origin: 'replay'`) is aged against the replay clock. Everything else is aged against wall time (`src/lib/clock.ts`).
+
+## Phase 2 (C5–C7): what C uses, and what C asks B for
+
+Uses B as documented: `simulate` with `reductions` as fractions 0–1 per source (C's sliders), `optimise` (whose portfolio is stored on the investigation, so it can be approved), `approve {portfolio_id, note}`.
+
+**Requests to B (additive; C's mocks implement them, and hybrid falls back to mocks on 404):**
+1. `GET /api/incidents/{id}/assignments` → `Assignment[]`. Incident Command lists assignments with deadlines; today the only way to get them is `POST …/assign`, which replaces them.
+2. `GET /api/reports?incident_id=` → `CitizenReport[]` for the reports linked to an incident. `?ids=` needs ids C does not have.
+3. `POST /api/incidents/{id}/reopen` → `Incident`. The spec asks Incident Command for close/reopen; B has close only.
+4. Optional: let `optimise` accept edited action assumptions (`actions_override: {id, effect_low, effect_high, cost_inr}[]`). Until then the Studio says plainly that the optimiser uses catalogue values and edits apply to the manual scenario.
+
+**Mock-only:** C's mock `simulate`/`optimise` compute from the hypotheses' contribution ranges and the catalogue (greedy). B computes the real scenarios. Closing an incident in mock mode creates a verification from the Bhogi template, retargeted and labelled mock.

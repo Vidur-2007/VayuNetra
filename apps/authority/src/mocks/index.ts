@@ -199,7 +199,36 @@ on('intel', 'POST', '/incidents/:id/assign', async ({ params, body }) => {
 on('intel', 'POST', '/incidents/:id/close', async ({ params }) => {
   const { s, inc } = await findIncident(params[0]);
   if (!OPEN.includes(inc.status)) throw new MockHttpError(409, 'incident_not_open', 'incident is not open');
+  // MOCK ONLY: closing an acted-on incident produces a verification from the Bhogi template, retargeted.
+  if (!s.verifications.some((v) => v.incident_id === inc.id) && inc.status !== 'detected' && inc.status !== 'investigating') {
+    const tpl = s.verifications.find((v) => v.incident_id === 'inc_bhogi_mkg');
+    if (tpl) {
+      const shift = Date.parse(inc.detected_at) - Date.parse(tpl.after[0]?.valid_at ?? inc.detected_at);
+      const move = (p: Verification['before'][number]) => ({ ...p, valid_at: new Date(Date.parse(p.valid_at) + shift).toISOString().replace('.000', '') });
+      s.verifications.push({
+        ...tpl,
+        incident_id: inc.id,
+        treated_ward: inc.ward_id,
+        control_ward: 'W-KKP-03',
+        before: tpl.before.map(move),
+        after: tpl.after.map(move),
+        warnings: ['Post-action data come from the replay, not live readings.', 'Mock verification built from the Bhogi template (authority app mocks only).'],
+        provenance: { ...tpl.provenance, generated_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), provider: 'mock:vayunetra-verification' },
+      });
+    }
+  }
   return setIncident(s, inc.id, { status: 'closed' });
+});
+// Additive (requested from B in docs/contract-notes/C.md): reopen, read assignments.
+on('intel', 'POST', '/incidents/:id/reopen', async ({ params }) => {
+  const { s, inc } = await findIncident(params[0]);
+  if (inc.status !== 'closed' && inc.status !== 'dismissed') throw new MockHttpError(409, 'incident_not_closed', 'incident is open');
+  const approved = s.assignments.some((a) => a.incident_id === inc.id);
+  return setIncident(s, inc.id, { status: approved ? 'action_assigned' : 'awaiting_approval' });
+});
+on('intel', 'GET', '/incidents/:id/assignments', async ({ params }) => {
+  const { s, inc } = await findIncident(params[0]);
+  return s.assignments.filter((a) => a.incident_id === inc.id);
 });
 on('intel', 'GET', '/investigations/:id', async ({ params }) => {
   const s = await db();
@@ -210,20 +239,19 @@ on('intel', 'GET', '/investigations/:id', async ({ params }) => {
 });
 on('intel', 'GET', '/mitigation/actions', () => fixture<Action[]>('b_actions'));
 on('intel', 'POST', '/mitigation/simulate', async ({ body }) => {
-  const base = await fixture<ScenarioResult>('b_scenario');
-  // Scale the recorded scenario by the requested mean reduction so sliders visibly move the outcome.
-  const red = Object.values((body.reductions ?? {}) as Partial<Record<SourceCategory, number>>);
-  const mean = red.length ? red.reduce((a, b) => a + Number(b), 0) / red.length : 0;
-  const k = Math.max(0, Math.min(2, mean / 0.2));
-  return {
-    ...base,
-    immediate: { low: round1(base.immediate.low * k), high: round1(base.immediate.high * k) },
-    per_action: base.per_action.map((p) => ({ ...p, low: round1(p.low * k), high: round1(p.high * k) })),
-  };
+  const s = await db();
+  const incidentId = str(body.incident_id) ?? DEMO_INCIDENT_ID;
+  const actions = await fixture<Action[]>('b_actions');
+  const ids = Array.isArray(body.action_ids) ? (body.action_ids as string[]) : null;
+  if (ids) return scenarioFor(s, incidentId, actions.filter((a) => ids.includes(a.id)));
+  const red = (body.reductions ?? {}) as Record<string, number>;
+  for (const v of Object.values(red)) if (!(Number(v) >= 0 && Number(v) <= 1)) throw new MockHttpError(422, 'validation_error', 'reductions are fractions 0–1');
+  return scenarioFor(s, incidentId, [], red);
 });
 on('intel', 'POST', '/mitigation/optimise', async ({ body }) => optimise(body));
 on('intel', 'GET', '/verification/:id', async ({ params }) => {
-  const v = (await fixture<Verification[]>('b_verifications')).find((x) => x.incident_id === params[0]);
+  const s = await db();
+  const v = s.verifications.find((x) => x.incident_id === params[0]);
   if (!v) throw new MockHttpError(404, 'no_verification', 'no post-action data yet');
   return v;
 });
@@ -252,6 +280,8 @@ on('intel', 'POST', '/alerts', async ({ body }) => {
 on('intel', 'GET', '/reports', async ({ query }) => {
   const s = await db();
   const ids = str(query.ids)?.split(',').filter(Boolean);
+  const incidentId = str(query.incident_id);
+  if (incidentId) return s.reports.filter((r) => r.incident_id === incidentId);
   return ids?.length ? s.reports.filter((r) => ids.includes(r.id) || (r.incident_id && ids.includes(r.incident_id))) : s.reports;
 });
 on('intel', 'GET', '/brief/today', () => fixture('b_brief'));
@@ -307,50 +337,92 @@ function assignmentsFor(incidentId: string, pf: Portfolio, actions: Action[]): A
   });
 }
 
-/** Mock optimiser: greedy by mid-effect per rupee under budget and lead time, priced on the recorded scenario. */
+/**
+ * MOCK scenario engine (B's engine is the real one): reduction per source = 1 − Π(1 − effect) over the chosen
+ * actions targeting it (or the given fractions), weighted by the hypotheses' contribution ranges.
+ */
+function scenarioFor(s: Awaited<ReturnType<typeof db>>, incidentId: string, chosen: Action[], fractions?: Record<string, number>): ScenarioResult {
+  const inc = s.incidents.find((i) => i.id === incidentId);
+  const inv = s.full.get(inc?.investigation_id ?? 'inv_diwali_kkp');
+  const hyps = inv?.hypotheses ?? [];
+  const baseline = inc?.peak_value ? Math.round(inc.peak_value * 0.875) : 196;
+  const reduction = (src: string, which: 'effect_low' | 'effect_high') =>
+    fractions ? Number(fractions[src] ?? 0) : 1 - chosen.filter((a) => a.targets.includes(src as SourceCategory)).reduce((k, a) => k * (1 - a[which]), 1);
+  const share = (which: 'low' | 'high') =>
+    hyps.reduce((t, h) => t + ((which === 'low' ? h.contribution_low : h.contribution_high) / 100) * reduction(h.source, which === 'low' ? 'effect_low' : 'effect_high'), 0);
+  const lo = Math.min(1, share('low'));
+  const hi = Math.min(1, share('high'));
+  const per = chosen.map((a) => {
+    const part = (w: 'low' | 'high') => hyps.filter((h) => a.targets.includes(h.source)).reduce((t, h) => t + ((w === 'low' ? h.contribution_low : h.contribution_high) / 100) * (w === 'low' ? a.effect_low : a.effect_high), 0);
+    return { action_id: a.id, low: round1(baseline * part('low')), high: round1(baseline * part('high')) };
+  });
+  const maxLead = chosen.reduce((m, a) => Math.max(m, a.lead_time_h), 0);
+  return {
+    baseline_pm25: baseline,
+    immediate: { low: round1(baseline * lo), high: round1(baseline * hi) },
+    forecast_impact: (inv?.forecast?.points ?? []).map((p) => {
+      const on = p.horizon_h >= maxLead;
+      const fl = on ? lo : 0;
+      const fh = on ? hi : 0;
+      return { valid_at: p.valid_at, horizon_h: p.horizon_h, p10: round1(p.p10 * (1 - fh)), p50: round1(p.p50 * (1 - (fl + fh) / 2)), p90: round1(p.p90 * (1 - fl)) };
+    }),
+    naqi_after: { low: pm25SubIndex(baseline * (1 - hi)), high: pm25SubIndex(baseline * (1 - lo)) },
+    per_action: per,
+    assumptions: [
+      'Effects and costs are assumptions from the action catalogue (is_assumption=true).',
+      'Contribution ranges come from the evidence-weighted attribution, not measured apportionment.',
+      "Forecast impact applies the reduction after each action's lead time.",
+      'Computed by the authority app\'s mock engine; Part B computes the real scenario.',
+    ],
+  };
+}
+
+/** Mock optimiser: greedy by mid reduction per rupee (exposure objective also favours short lead times). */
 async function optimise(body: Record<string, unknown>): Promise<Portfolio> {
   const s = await db();
   const incidentId = str(body.incident_id) ?? DEMO_INCIDENT_ID;
   const budget = Number(body.budget_inr ?? 300000);
   const maxLead = Number(body.max_lead_time_h ?? 24);
   const objective = (str(body.objective) ?? 'reduction') as Portfolio['objective'];
+  if (!(budget > 0)) throw new MockHttpError(422, 'validation_error', 'budget_inr must be positive');
   const inc = s.incidents.find((i) => i.id === incidentId);
-  const recorded = s.full.get(inc?.investigation_id ?? 'inv_diwali_kkp')?.portfolios ?? [];
-  const exact = recorded.find((p) => p.budget_inr === budget && p.objective === objective);
-  if (exact) return exact;
-  const actions = (await fixture<Action[]>('b_actions')).filter((a) => a.lead_time_h <= maxLead);
-  const mid = (a: Action) => (a.effect_low + a.effect_high) / 2;
-  const ranked = [...actions].sort((a, b) => mid(b) / b.cost_inr - mid(a) / a.cost_inr);
+  const inv = s.full.get(inc?.investigation_id ?? 'inv_diwali_kkp');
+  if (!inv) throw notFound('investigation');
+  const catalogue = await fixture<Action[]>('b_actions');
+  // The recorded LP portfolios (with greedy comparison) answer their own budgets exactly.
+  const exact = inv.portfolios?.find((p) => p.budget_inr === budget && p.objective === objective && p.method === 'lp' && p.id.startsWith('pf_diwali'));
+  if (exact && maxLead >= Math.max(...exact.actions.map((id) => catalogue.find((a) => a.id === id)?.lead_time_h ?? 0))) return exact;
+  const pool = catalogue.filter((a) => a.lead_time_h <= maxLead && a.cost_inr <= budget);
   const chosen: Action[] = [];
   let cost = 0;
-  for (const a of ranked)
-    if (cost + a.cost_inr <= budget) {
-      chosen.push(a);
-      cost += a.cost_inr;
+  const mid = (sc: ScenarioResult) => (sc.immediate.low + sc.immediate.high) / 2;
+  for (;;) {
+    const base = mid(scenarioFor(s, incidentId, chosen));
+    let best: { a: Action; score: number } | null = null;
+    for (const a of pool) {
+      if (chosen.includes(a) || cost + a.cost_inr > budget) continue;
+      const gain = mid(scenarioFor(s, incidentId, [...chosen, a])) - base;
+      const score = (gain / a.cost_inr) * (objective === 'protected_exposure' ? 1 / (1 + a.lead_time_h / 4) : 1);
+      if (gain > 0 && (!best || score > best.score)) best = { a, score };
     }
-  if (!chosen.length) throw new MockHttpError(422, 'infeasible', 'no action fits this budget and lead time');
-  const tpl = recorded[0];
-  const scale = chosen.reduce((t, a) => t + mid(a), 0) / Math.max(0.01, (tpl?.actions ?? []).reduce((t, id) => t + mid(actions.find((x) => x.id === id) ?? chosen[0]), 0));
-  const baseline = tpl?.scenario.baseline_pm25 ?? 196;
-  const scenario: ScenarioResult = tpl
-    ? {
-        ...tpl.scenario,
-        immediate: { low: round1(tpl.scenario.immediate.low * scale), high: round1(tpl.scenario.immediate.high * scale) },
-        per_action: chosen.map((a) => ({ action_id: a.id, low: round1(baseline * a.effect_low * 0.4), high: round1(baseline * a.effect_high * 0.4) })),
-      }
-    : { baseline_pm25: baseline, immediate: { low: 0, high: 0 }, forecast_impact: [], naqi_after: { low: 0, high: 0 }, per_action: [], assumptions: [] };
-  const greedyMid = round1((scenario.immediate.low + scenario.immediate.high) / 2);
-  return {
-    id: `pf_mock_${budget}_${objective}`,
+    if (!best) break;
+    chosen.push(best.a);
+    cost += best.a.cost_inr;
+  }
+  if (!chosen.length) throw new MockHttpError(422, 'infeasible', 'No action fits this budget and lead time.');
+  const pf: Portfolio = {
+    id: `pf_mock_${incidentId}_${budget}_${maxLead}_${objective}`,
     incident_id: incidentId,
     budget_inr: budget,
     objective,
     actions: chosen.map((a) => a.id),
     total_cost_inr: cost,
-    scenario,
+    scenario: scenarioFor(s, incidentId, chosen),
     method: 'greedy',
-    greedy_comparison: { actions: chosen.map((a) => a.id), reduction_mid: greedyMid },
   };
+  // Like B: the portfolio is stored on the investigation so it can be approved or assigned.
+  inv.portfolios = [...(inv.portfolios ?? []).filter((p) => p.id !== pf.id), pf];
+  return pf;
 }
 
 // ================================================================ entry

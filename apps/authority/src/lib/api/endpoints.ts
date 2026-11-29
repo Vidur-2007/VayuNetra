@@ -91,9 +91,14 @@ export const api = {
   dismiss: (id: string, reason: string) => request<Incident>(B, 'POST', `/incidents/${encodeURIComponent(id)}/dismiss`, { body: { reason } }),
   assign: (id: string, portfolio_id: string) => request<Assignment[]>(B, 'POST', `/incidents/${encodeURIComponent(id)}/assign`, { body: { portfolio_id } }),
   close: (id: string) => request<Incident>(B, 'POST', `/incidents/${encodeURIComponent(id)}/close`, { body: {} }),
+  // Additive, requested from B (docs/contract-notes/C.md); hybrid falls back to mocks on 404.
+  reopen: (id: string) => request<Incident>(B, 'POST', `/incidents/${encodeURIComponent(id)}/reopen`, { body: {} }),
+  assignments: (id: string, signal?: AbortSignal) => request<Assignment[]>(B, 'GET', `/incidents/${encodeURIComponent(id)}/assignments`, { signal }),
+  reportsForIncident: (incident_id: string, signal?: AbortSignal) => request<CitizenReport[]>(B, 'GET', '/reports', { query: { incident_id }, signal }),
   investigation: (id: string, signal?: AbortSignal) => request<Investigation>(B, 'GET', `/investigations/${encodeURIComponent(id)}`, { signal }),
   actions: (signal?: AbortSignal) => request<Action[]>(B, 'GET', '/mitigation/actions', { signal }),
-  simulate: (body: { incident_id: string; reductions: Partial<Record<SourceCategory, number>> }) => request<ScenarioResult>(B, 'POST', '/mitigation/simulate', { body }),
+  /** `reductions` are fractions 0–1 per source; B's additive `action_ids` simulates catalogue actions instead. */
+  simulate: (body: { incident_id: string; reductions?: Partial<Record<SourceCategory, number>>; action_ids?: string[] }) => request<ScenarioResult>(B, 'POST', '/mitigation/simulate', { body }),
   optimise: (body: { incident_id: string; budget_inr: number; max_lead_time_h: number; objective: Objective }) => request<Portfolio>(B, 'POST', '/mitigation/optimise', { body }),
   verification: (incidentId: string, signal?: AbortSignal) => request<Verification>(B, 'GET', `/verification/${encodeURIComponent(incidentId)}`, { signal }),
   alerts: (q: { ward_id?: string; audience?: Alert['audience'] } = {}, signal?: AbortSignal) => request<Alert[]>(B, 'GET', '/alerts', { query: q, signal }),
@@ -144,6 +149,8 @@ export const qk = {
   verification: (id: string) => ['verification', id] as const,
   alerts: (q: object = {}) => ['alerts', q] as const,
   reports: (ids: string[]) => ['reports', ids] as const,
+  incidentReports: (id: string) => ['reports', 'incident', id] as const,
+  assignments: (id: string) => ['assignments', id] as const,
   brief: ['brief'] as const,
   intelMetrics: ['intel', 'metrics'] as const,
 };

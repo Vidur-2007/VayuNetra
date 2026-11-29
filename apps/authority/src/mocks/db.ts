@@ -11,6 +11,7 @@ import type {
   PollutionEvent,
   ReplayState,
   Report,
+  Verification,
 } from '@/contract/types';
 
 // ---------------------------------------------------------------- fixtures (lazy per file)
@@ -66,6 +67,7 @@ interface State {
   alerts: Alert[];
   assignments: Assignment[];
   reports: CitizenReport[];
+  verifications: Verification[];
   reportTemplate: Report;
   replay: ReplayState;
   event: PollutionEvent;
@@ -76,7 +78,7 @@ let statePromise: Promise<State> | null = null;
 
 export function db(): Promise<State> {
   return (statePromise ??= (async () => {
-    const [incidents, investigations, alerts, assignments, reports, reportTemplate, event] = await Promise.all([
+    const [incidents, investigations, alerts, assignments, reports, reportTemplate, event, verifications] = await Promise.all([
       fixture<Incident[]>('b_incidents'),
       fixture<Investigation[]>('b_investigations'),
       fixture<Alert[]>('b_alerts'),
@@ -84,6 +86,7 @@ export function db(): Promise<State> {
       fixture<CitizenReport[]>('b_citizen_reports'),
       fixture<Report>('b_report_template'),
       fixture<PollutionEvent>('b_pollution_event'),
+      fixture<Verification[]>('b_verifications'),
     ]);
     const full = new Map<string, Investigation>();
     for (const inv of investigations) full.set(inv.id, inv);
@@ -95,6 +98,7 @@ export function db(): Promise<State> {
       alerts: alerts.filter((a) => a.incident_id !== DEMO_INCIDENT_ID),
       assignments,
       reports,
+      verifications,
       reportTemplate,
       replay: { active: true, episode_id: 'diwali_2025', clock: '2025-10-20T16:30:00Z', step_h: 1 },
       event,

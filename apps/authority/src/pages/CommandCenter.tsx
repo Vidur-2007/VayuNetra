@@ -9,6 +9,7 @@ import { X } from 'lucide-react';
 import type { AgentStep, Evidence } from '@/contract/types';
 import { AgentGraph } from '@/components/command/AgentGraph';
 import { Hypotheses } from '@/components/command/Hypotheses';
+import { ReportPanel } from '@/components/command/ReportPanel';
 import { StepFeed } from '@/components/command/StepFeed';
 import { OriginBadge } from '@/components/OriginBadge';
 import { PageTransition } from '@/components/PageTransition';
@@ -227,6 +228,8 @@ export default function CommandCenter() {
               </div>
             )}
           </section>
+          {/* The report appears only once the reporter's report_ready step has arrived. */}
+          {steps.some((st) => st.kind === 'report_ready') && inv?.report && <ReportPanel report={inv.report} />}
         </>
       )}
     </PageTransition>
