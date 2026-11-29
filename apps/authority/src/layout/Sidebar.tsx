@@ -31,7 +31,7 @@ export function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
               data-testid={`nav-${item.labelKey.split('.')[1]}`}
               className={({ isActive }) =>
                 cn(
-                  'flex min-h-11 items-center gap-3 rounded-[6px] px-3 text-[14px] transition-colors duration-150 md:min-h-10',
+                  'flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[14px] transition-colors duration-150 md:min-h-10',
                   isActive || extra ? 'bg-surface-2 text-text font-medium' : 'text-text-2 hover:bg-surface-2/60 hover:text-text',
                 )
               }
@@ -49,7 +49,7 @@ export function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           signOut();
           navigate('/sign-in');
         }}
-        className="text-text-2 hover:bg-surface-2 hover:text-text flex min-h-11 items-center gap-3 rounded-[6px] px-3 text-[14px] md:min-h-10"
+        className="text-text-2 hover:bg-surface-2 hover:text-text flex min-h-11 items-center gap-3 rounded-[10px] px-3 text-[14px] md:min-h-10"
       >
         <LogOut className="size-[18px]" aria-hidden />
         {t('shell.sign_out')}

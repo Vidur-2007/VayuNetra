@@ -12,7 +12,7 @@ export default function SignIn() {
   const from = (useLocation().state as { from?: string } | null)?.from ?? '/';
   return (
     <main className="bg-contours grid min-h-dvh place-items-center p-6">
-      <div className="bg-surface w-full max-w-md rounded-[10px] p-8">
+      <div className="bg-surface w-full max-w-md rounded-[18px] p-8">
         <Logo />
         <h1 className="font-display mt-8 text-[28px] leading-[34px] font-semibold">{t('signin.title')}</h1>
         <p className="text-text-2 mt-2">{t('signin.body')}</p>

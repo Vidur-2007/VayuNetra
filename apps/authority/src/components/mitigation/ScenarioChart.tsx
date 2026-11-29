@@ -18,7 +18,7 @@ function Tip({ active, payload }: TooltipContentProps<number, string>) {
   if (!active || !payload?.length) return null;
   const r = payload[0].payload as Row;
   return (
-    <div className="bg-surface-2 rounded-[6px] px-3 py-2 text-[13px] leading-5">
+    <div className="bg-surface-2 rounded-[10px] px-3 py-2 text-[13px] leading-5">
       <p className="font-medium">{fmtDateTime(new Date(r.ts).toISOString())} IST</p>
       <p>
         Baseline <span className="tabular">{fmt(r.baseP50)}</span> µg/m³ <span className="text-text-2 tabular">({fmt(r.base[0])}–{fmt(r.base[1])})</span>

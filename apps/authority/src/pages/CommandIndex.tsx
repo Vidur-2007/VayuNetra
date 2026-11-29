@@ -25,7 +25,7 @@ export default function CommandIndex() {
               .filter((i) => i.investigation_id)
               .map((i) => (
                 <li key={i.id}>
-                  <Link to={`/incident/${i.id}`} className="bg-surface hover:bg-surface-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-[10px] px-4 py-3 transition-colors">
+                  <Link to={`/incident/${i.id}`} className="bg-surface hover:bg-surface-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-[18px] px-4 py-3 transition-colors">
                     <span className="font-medium">
                       {POLLUTANT_LABEL[i.pollutant]} {i.kind} · {wardName(i.ward_id)}
                     </span>

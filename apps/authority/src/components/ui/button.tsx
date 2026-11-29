@@ -1,15 +1,15 @@
-// Button — adapted from shadcn/ui, restyled to master §12 (no bounce, no glow, radius 6, ≥ 44 px touch target on touch).
+// Button — adapted from shadcn/ui, restyled to the main theme (neem pill, no bounce, no glow, ≥ 44 px touch target on touch).
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-[6px] text-[14px] font-medium whitespace-nowrap transition-colors duration-150 ease-out outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-[14px] font-semibold whitespace-nowrap transition-colors duration-150 ease-out outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        primary: 'bg-accent text-on-accent hover:bg-accent/90',
+        primary: 'bg-accent text-on-accent hover:bg-[var(--accent-d)]',
         secondary: 'bg-surface-2 text-text hover:bg-line',
         ghost: 'text-text-2 hover:bg-surface-2 hover:text-text',
         outline: 'border border-line text-text hover:bg-surface-2',

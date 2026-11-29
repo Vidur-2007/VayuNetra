@@ -12,6 +12,7 @@ import { bandInfo, BANDS } from '@/lib/naqi';
 import type { Pulse } from '@/lib/notifications';
 import type { LayerId, Selection, WardNaqiMap } from './layers';
 import { coneRing, type Plume } from '@/lib/geo';
+import { themePalette, type MapPalette } from '@/lib/theme';
 
 const TILE_URL = import.meta.env.VITE_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const HYDERABAD: L.LatLngTuple = [17.405, 78.47];
@@ -46,11 +47,15 @@ interface Props {
   reducedMotion: boolean;
 }
 
+// Map colours come from the theme tokens (read once; the theme does not change at runtime).
+let palette: MapPalette | undefined;
+const pal = () => (palette ??= themePalette());
+
 const HEALTH_GLYPH: Record<Station['health'], string> = { ok: '', stale: '◷', flatline: '—', drift: '↗', offline: '○' };
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 function stationIcon(s: Station) {
-  const fill = s.naqi ? bandInfo(s.naqi.band).fill : '#1D2226';
+  const fill = s.naqi ? bandInfo(s.naqi.band).fill : pal().surface2;
   const glyph = HEALTH_GLYPH[s.health];
   return L.divIcon({
     className: 'vn-st',
@@ -119,7 +124,7 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
               pane: 'wards',
               style: (f) => {
                 const n = f ? data.wardNaqi?.get(f.properties.id) : undefined;
-                return { color: '#283035', weight: 1, fillColor: n ? bandInfo(n.band).fill : '#1D2226', fillOpacity: n ? 0.42 : 0.2 };
+                return { color: pal().line, weight: 1, fillColor: n ? bandInfo(n.band).fill : pal().surface2, fillOpacity: n ? 0.42 : 0.2 };
               },
               onEachFeature: (f, layer) => {
                 const n = data.wardNaqi?.get(f.properties.id);
@@ -136,7 +141,7 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
   // Selected / focused ward outline.
   useEffect(() => {
     const key = selectedKey?.startsWith('ward:') ? selectedKey.slice(5) : focusWard;
-    wardShapes.current.forEach((shape, id) => shape.setStyle({ color: id === key ? '#E9E7E2' : '#283035', weight: id === key ? 2.5 : 1 }));
+    wardShapes.current.forEach((shape, id) => shape.setStyle({ color: id === key ? pal().text : pal().line, weight: id === key ? 2.5 : 1 }));
     if (focusWard && mapRef.current) {
       const shape = wardShapes.current.get(focusWard) as L.Polygon | undefined;
       if (shape) mapRef.current.fitBounds(shape.getBounds(), { maxZoom: 13, padding: [48, 48] });
@@ -171,7 +176,7 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
             for (const h of data.hotspots!) {
               const poly = L.geoJSON(h.polygon, {
                 pane: 'hotspots',
-                style: { color: '#E9E7E2', weight: h.severity === 'critical' ? 3 : 2, dashArray: h.severity === 'warning' ? '4 4' : undefined, fillColor: '#E9E7E2', fillOpacity: 0.06 },
+                style: { color: pal().text, weight: h.severity === 'critical' ? 3 : 2, dashArray: h.severity === 'warning' ? '4 4' : undefined, fillColor: pal().text, fillOpacity: 0.06 },
               });
               poly.bindTooltip(`Hotspot · ${h.severity} · PM2.5 peak ${Math.round(h.peak_pm25)} µg/m³ · exposure priority ${h.exposure_priority.toFixed(2)}`, { sticky: true, className: 'vn-tip' });
               poly.on('click', () => selectRef.current({ kind: 'hotspot', hotspot: h }));
@@ -194,8 +199,8 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
           ? () =>
               L.geoJSON(fc, {
                 pane: 'features',
-                style: { color: '#9AA4AA', weight: 1, fillColor: '#9AA4AA', fillOpacity: kind === 'industrial' ? 0.22 : 0.12, dashArray: kind === 'construction' ? '3 3' : undefined },
-                pointToLayer: (_f, ll) => L.circleMarker(ll, { pane: 'features', radius: 4, color: '#9AA4AA', weight: 1, fillOpacity: 0.3 }),
+                style: { color: pal().text2, weight: 1, fillColor: pal().text2, fillOpacity: kind === 'industrial' ? 0.22 : 0.12, dashArray: kind === 'construction' ? '3 3' : undefined },
+                pointToLayer: (_f, ll) => L.circleMarker(ll, { pane: 'features', radius: 4, color: pal().text2, weight: 1, fillOpacity: 0.3 }),
                 onEachFeature: (f, layer) => {
                   layer.bindTooltip(`${kind === 'industrial' ? 'Industrial area' : 'Construction site'}${f.properties.name ? ` · ${esc(f.properties.name)}` : ''}`, { sticky: true, className: 'vn-tip' });
                   layer.on('click', () => selectRef.current({ kind: 'feature', feature: f }));
@@ -329,7 +334,7 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
             // Baseline outline always visible for comparison; the active scenario is filled.
             L.polygon(coneRing(p.cone), {
               pane: 'hotspots',
-              color: '#E9E7E2',
+              color: pal().text,
               weight: 1.5,
               dashArray: withActions ? '4 4' : undefined,
               fillColor: p.baselineFill,
@@ -338,7 +343,7 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
               className: 'vn-plume',
             }).addTo(g);
             if (withActions)
-              L.polygon(coneRing(p.cone, 1 - p.reduction * 0.6), { pane: 'hotspots', color: '#6E93FF', weight: 2, fillColor: p.withFill, fillOpacity: 0.35, className: 'vn-plume' })
+              L.polygon(coneRing(p.cone, 1 - p.reduction * 0.6), { pane: 'hotspots', color: pal().accent, weight: 2, fillColor: p.withFill, fillOpacity: 0.35, className: 'vn-plume' })
                 .bindTooltip(p.withLabel, { sticky: true, className: 'vn-tip' })
                 .addTo(g);
             else g.eachLayer((l) => (l as L.Polygon).bindTooltip(p.label, { sticky: true, className: 'vn-tip' }));
@@ -361,7 +366,7 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
               pane: 'wards',
               style: (f) => {
                 const v = f ? (pop.get(f.properties.id) ?? 0) : 0;
-                return { color: '#283035', weight: 1, fillColor: '#E9E7E2', fillOpacity: 0.06 + 0.4 * (v / max) };
+                return { color: pal().line, weight: 1, fillColor: pal().text, fillOpacity: 0.06 + 0.4 * (v / max) };
               },
               onEachFeature: (f, layer) => {
                 const v = pop.get(f.properties.id);
@@ -387,7 +392,7 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
               for (const f of data.features[kind]?.features ?? [])
                 if (f.geometry?.type === 'Point') {
                   const [lng, lat] = (f.geometry as GeoJSON.Point).coordinates;
-                  L.circle([lat, lng], { radius: 500, renderer, color: '#9AA4AA', weight: 0.6, fillColor: kind === 'school' ? '#E9E7E2' : '#9AA4AA', fillOpacity: 0.06, interactive: false }).addTo(g);
+                  L.circle([lat, lng], { radius: 500, renderer, color: pal().text2, weight: 0.6, fillColor: kind === 'school' ? pal().text : pal().text2, fillOpacity: 0.06, interactive: false }).addTo(g);
                 }
             return g;
           }
@@ -405,8 +410,8 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
     if (visible.hotspots && trail)
       for (const pts of trail.values())
         if (pts.length > 1) {
-          L.polyline(pts, { pane: 'hotspots', color: '#9AA4AA', weight: 1.5, dashArray: '2 5', interactive: false }).addTo(g);
-          pts.slice(0, -1).forEach((pt) => L.circleMarker(pt, { pane: 'hotspots', radius: 2.5, color: '#9AA4AA', fillOpacity: 1, interactive: false }).addTo(g));
+          L.polyline(pts, { pane: 'hotspots', color: pal().text2, weight: 1.5, dashArray: '2 5', interactive: false }).addTo(g);
+          pts.slice(0, -1).forEach((pt) => L.circleMarker(pt, { pane: 'hotspots', radius: 2.5, color: pal().text2, fillOpacity: 1, interactive: false }).addTo(g));
         }
     g.addTo(m);
     return () => {
@@ -441,7 +446,7 @@ export default function CityMapCanvas({ data, visible, focusWard, selectedKey, p
           particleMultiplier: 1 / 700,
           lineWidth: 1.2,
           opacity: 0.4,
-          colorScale: ['#5D666B', '#9AA4AA', '#E9E7E2'],
+          colorScale: [pal().line, pal().text2, pal().text],
         }),
       );
     })();

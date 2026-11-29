@@ -51,7 +51,7 @@ export function ReplayControls() {
         <button
           type="button"
           data-testid="replay-indicator"
-          className="bg-surface-2 text-text hover:bg-line inline-flex h-11 items-center gap-1.5 rounded-[6px] px-2.5 text-[13px] whitespace-nowrap md:h-8"
+          className="bg-surface-2 text-text hover:bg-line inline-flex h-11 items-center gap-1.5 rounded-[10px] px-2.5 text-[13px] whitespace-nowrap md:h-8"
           aria-label={active ? `${t('shell.replay')} ${humanize(data?.episode_id ?? '')}, open replay controls` : 'Open replay controls'}
         >
           <span aria-hidden>⟲</span>
@@ -62,11 +62,11 @@ export function ReplayControls() {
         </button>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={6} className="bg-surface-2 text-text z-50 grid w-72 gap-3 rounded-[10px] p-4 outline-none" data-testid="replay-controls">
+        <Popover.Content align="end" sideOffset={6} className="bg-surface-2 text-text z-50 grid w-72 gap-3 rounded-[18px] p-4 outline-none" data-testid="replay-controls">
           <p className="text-[14px] font-medium">Replay</p>
           <label className="grid gap-1 text-[13px]">
             <span className="text-text-2">Episode</span>
-            <select value={episode} onChange={(e) => setEpisode(e.target.value)} className="bg-bg border-line h-10 rounded-[6px] border px-2 md:h-8" data-testid="replay-episode">
+            <select value={episode} onChange={(e) => setEpisode(e.target.value)} className="bg-bg border-line h-10 rounded-[10px] border px-2 md:h-8" data-testid="replay-episode">
               {EPISODES.map((e) => (
                 <option key={e.id} value={e.id}>
                   {e.name}

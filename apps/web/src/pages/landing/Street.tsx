@@ -1,16 +1,16 @@
 // "Your street, right now": pick a ward and an activity, slide the hour; the advice and the best two-hour
 // window come from the ward's real NAQI forecast (A's /forecast, pollutant=naqi). The map beside it plots
-// every GHMC ward at its centroid, coloured by its current NAQI band.
+// every GHMC ward (its real boundary, or its centroid in mock data), coloured by its current NAQI band.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { motion, useReducedMotion } from 'motion/react';
-import { api, qk, type WardsGeoJSON } from '@/lib/api/endpoints';
+import { api, qk, type LngLat, type WardsGeoJSON } from '@/lib/api/endpoints';
 import { BAND_COLORS, bandForValue } from '@/lib/naqi/band';
 import { reveal } from '@/design/motion';
 import type { Naqi } from '@/contract/types';
-import { PLACES, hourlySeries, useHourLabel } from './streetData';
+import { PLACES, hourlySeries, useHourLabel, wardCentre, wardRings } from './streetData';
 
 const ACTIVITIES = { walk: 150, run: 100, commute: 200, school: 120 } as const;
 type Activity = keyof typeof ACTIVITIES;
@@ -128,8 +128,8 @@ function Spark({ series, hour, limit }: { series: number[]; hour: number; limit:
 }
 
 // Rough real geography for orientation: Hussain Sagar, the Musi, and the Outer Ring Road.
-const LAKE: [number, number] = [78.4738, 17.4239];
-const MUSI: [number, number][] = [
+const LAKE: LngLat = [78.4738, 17.4239];
+const MUSI: LngLat[] = [
   [78.3, 17.36],
   [78.4, 17.375],
   [78.47, 17.37],
@@ -144,21 +144,25 @@ function WardMap({ wards, naqiByWard, selected, label, ariaLabel }: { wards?: Wa
     const cv = ref.current;
     const ctx = cv?.getContext('2d');
     if (!cv || !ctx) return;
-    const feats = wards?.features ?? [];
+    const feats = (wards?.features ?? []).map((f) => ({ id: f.properties.id, rings: wardRings(f.geometry), centre: wardCentre(f.geometry) }));
     let w = 0;
     let h = 0;
-    const lngs = feats.map((f) => f.geometry.coordinates[0]);
-    const lats = feats.map((f) => f.geometry.coordinates[1]);
-    // Frame the whole city (inside the Outer Ring Road) plus any ward outside it, so the map reads as
-    // Hyderabad even when only a few wards are loaded.
-    const b = {
-      x0: Math.min(78.28, ...lngs),
-      x1: Math.max(78.66, ...lngs),
-      y0: Math.min(17.22, ...lats),
-      y1: Math.max(17.6, ...lats),
+    // Frame the whole city (inside the Outer Ring Road) plus every ward vertex, so the map reads as
+    // Hyderabad whether A serves real boundaries or the mock serves a few centroids.
+    const b = { x0: 78.28, x1: 78.66, y0: 17.22, y1: 17.6 };
+    const grow = ([lng, lat]: LngLat) => {
+      if (!Number.isFinite(lng) || !Number.isFinite(lat)) return;
+      b.x0 = Math.min(b.x0, lng);
+      b.x1 = Math.max(b.x1, lng);
+      b.y0 = Math.min(b.y0, lat);
+      b.y1 = Math.max(b.y1, lat);
     };
-    const proj = ([lng, lat]: [number, number]): [number, number] => {
-      const pad = 0.1;
+    for (const f of feats) {
+      if (f.centre) grow(f.centre);
+      for (const r of f.rings) r.forEach(grow);
+    }
+    const proj = ([lng, lat]: LngLat): [number, number] => {
+      const pad = 0.06;
       const sx = (w * (1 - 2 * pad)) / (b.x1 - b.x0 || 1);
       const sy = (h * (1 - 2 * pad)) / (b.y1 - b.y0 || 1);
       const s = Math.min(sx, sy);
@@ -166,75 +170,103 @@ function WardMap({ wards, naqiByWard, selected, label, ariaLabel }: { wards?: Wa
       const cy = (b.y0 + b.y1) / 2;
       return [w / 2 + (lng - cx) * s, h / 2 - (lat - cy) * s];
     };
-    const draw = (dash: number) => {
-      if (!w) return;
-      ctx.fillStyle = '#ECE9E2';
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(22,25,27,.06)';
-      ctx.lineWidth = 1;
+    // The city layer is static: draw it once per size/data change into an offscreen canvas, then each
+    // animation frame only blits it and redraws the marching selection box.
+    const base = document.createElement('canvas');
+    const bctx = base.getContext('2d');
+    let sel: [number, number] | null = null;
+    const drawBase = (dpr: number) => {
+      if (!bctx || !w) return;
+      base.width = w * dpr;
+      base.height = h * dpr;
+      const c = bctx;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.fillStyle = '#ECE6DA';
+      c.fillRect(0, 0, w, h);
+      c.strokeStyle = 'rgba(30,29,26,.05)';
+      c.lineWidth = 1;
       for (let x = 0; x < w; x += 24) {
-        ctx.beginPath();
-        ctx.moveTo(x + 0.5, 0);
-        ctx.lineTo(x + 0.5, h);
-        ctx.stroke();
+        c.beginPath();
+        c.moveTo(x + 0.5, 0);
+        c.lineTo(x + 0.5, h);
+        c.stroke();
       }
       for (let y = 0; y < h; y += 24) {
-        ctx.beginPath();
-        ctx.moveTo(0, y + 0.5);
-        ctx.lineTo(w, y + 0.5);
-        ctx.stroke();
+        c.beginPath();
+        c.moveTo(0, y + 0.5);
+        c.lineTo(w, y + 0.5);
+        c.stroke();
       }
       const [ox, oy] = proj([78.47, 17.4]);
       const [rx] = proj([78.47 + 0.21, 17.4]);
       const [, ry] = proj([78.47, 17.4 + 0.19]);
-      ctx.strokeStyle = 'rgba(22,25,27,.28)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(ox, oy, Math.abs(rx - ox), Math.abs(oy - ry), -0.1, 0, 7);
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(47,91,217,.45)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      MUSI.map(proj).forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-      ctx.stroke();
-      const [lx, ly] = proj(LAKE);
-      ctx.fillStyle = 'rgba(47,91,217,.18)';
-      ctx.beginPath();
-      ctx.ellipse(lx, ly, 14, 10, 0.4, 0, 7);
-      ctx.fill();
-      let sel: [number, number] | null = null;
+      c.strokeStyle = 'rgba(30,29,26,.28)';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.ellipse(ox, oy, Math.abs(rx - ox), Math.abs(oy - ry), -0.1, 0, 7);
+      c.stroke();
+      sel = null;
+      // Ward boundaries, filled by band (real data); centroid dots (mock data / Point wards).
       for (const f of feats) {
-        const [x, y] = proj(f.geometry.coordinates);
-        const n = naqiByWard.get(f.properties.id);
-        ctx.beginPath();
-        ctx.arc(x, y, 5.5, 0, 7);
-        if (n) {
-          ctx.fillStyle = BAND_COLORS[n.band ?? bandForValue(n.value)].fill;
-          ctx.fill();
-          ctx.strokeStyle = '#F5F3EE';
-          ctx.lineWidth = 1.5;
-        } else {
-          ctx.strokeStyle = 'rgba(22,25,27,.35)';
-          ctx.lineWidth = 1.2;
+        const n = naqiByWard.get(f.id);
+        const fill = n ? BAND_COLORS[n.band ?? bandForValue(n.value)].fill : null;
+        if (f.rings.length) {
+          c.beginPath();
+          for (const r of f.rings) r.forEach((pt, i) => (i ? c.lineTo(...proj(pt)) : c.moveTo(...proj(pt))));
+          c.closePath();
+          c.globalAlpha = fill ? 0.62 : 0.18;
+          c.fillStyle = fill ?? '#6B655B';
+          c.fill();
+          c.globalAlpha = 1;
+          c.strokeStyle = 'rgba(243,239,231,.9)';
+          c.lineWidth = 0.8;
+          c.stroke();
+        } else if (f.centre) {
+          const [x, y] = proj(f.centre);
+          c.beginPath();
+          c.arc(x, y, 5.5, 0, 7);
+          if (fill) {
+            c.fillStyle = fill;
+            c.fill();
+            c.strokeStyle = '#F3EFE7';
+            c.lineWidth = 1.5;
+          } else {
+            c.strokeStyle = 'rgba(30,29,26,.35)';
+            c.lineWidth = 1.2;
+          }
+          c.stroke();
         }
-        ctx.stroke();
-        if (f.properties.id === selected) sel = [x, y];
+        if (f.id === selected && f.centre) sel = proj(f.centre);
       }
+      c.strokeStyle = 'rgba(47,107,79,.55)';
+      c.lineWidth = 3;
+      c.beginPath();
+      MUSI.map(proj).forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+      c.stroke();
+      const [lx, ly] = proj(LAKE);
+      c.fillStyle = 'rgba(47,107,79,.25)';
+      c.beginPath();
+      c.ellipse(lx, ly, 14, 10, 0.4, 0, 7);
+      c.fill();
+    };
+    const draw = (dash: number) => {
+      if (!w) return;
+      ctx.drawImage(base, 0, 0, w, h);
       if (sel) {
         const bw = Math.min(150, w * 0.24);
         const bh = Math.min(120, h * 0.26);
         const [x, y] = sel;
         ctx.setLineDash([5, 5]);
         ctx.lineDashOffset = -dash;
-        ctx.strokeStyle = '#16191B';
+        ctx.strokeStyle = '#1E1D1A';
         ctx.lineWidth = 1.4;
         ctx.strokeRect(x - bw / 2, y - bh / 2, bw, bh);
         ctx.setLineDash([]);
-        ctx.font = '500 12px "Geist Variable", system-ui, sans-serif';
+        ctx.font = '600 12px "Manrope Variable", system-ui, sans-serif';
         const tw = ctx.measureText(label).width + 16;
-        ctx.fillStyle = '#F5F3EE';
+        ctx.fillStyle = '#F3EFE7';
         ctx.fillRect(x - bw / 2, y - bh / 2 - 26, tw, 22);
-        ctx.fillStyle = '#16191B';
+        ctx.fillStyle = '#1E1D1A';
         ctx.fillText(label, x - bw / 2 + 8, y - bh / 2 - 11);
       }
     };
@@ -246,6 +278,7 @@ function WardMap({ wards, naqiByWard, selected, label, ariaLabel }: { wards?: Wa
       w = r.width;
       h = r.height;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawBase(dpr);
       draw(0);
     };
     const ro = new ResizeObserver(resize);

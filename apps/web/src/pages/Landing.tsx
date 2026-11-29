@@ -169,12 +169,13 @@ export default function Landing() {
         </nav>
         <div className="nm-right">
           <LanguageSwitch className="nm-lang" />
-          <a className="nm-ghost" href="/authority/" data-testid="cta-open-map">
-            {t('landing.portals.authority')} <span aria-hidden>↗</span>
-          </a>
-          <Link className="nm-cta" to="/app/welcome">
+          {/* The authority app carries the full feature set, so it is the primary (green) action. */}
+          <Link className="nm-ghost nm-app" to="/app/welcome">
             {t('landing.open_app')}
           </Link>
+          <a className="nm-cta" href="/authority/" data-testid="cta-open-map">
+            {t('landing.portals.authority')} <span aria-hidden>↗</span>
+          </a>
         </div>
       </header>
       <PageTransition>

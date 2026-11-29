@@ -35,7 +35,7 @@ export function AppShell() {
 
   return (
     <div className="flex h-dvh overflow-hidden">
-      <a href="#main" className="bg-accent text-on-accent sr-only z-50 rounded-[6px] px-3 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+      <a href="#main" className="bg-accent text-on-accent sr-only z-50 rounded-[10px] px-3 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         {t('shell.skip')}
       </a>
       <aside className="bg-surface hidden w-56 shrink-0 md:block" data-testid="sidebar">

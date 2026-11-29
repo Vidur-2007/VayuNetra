@@ -3,6 +3,30 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Forecast } from '@/contract/types';
+import type { LngLat, WardGeometry } from '@/lib/api/endpoints';
+
+/** Outer rings of a ward (empty for a Point). Holes are ignored: at city scale they are invisible. */
+export function wardRings(g: WardGeometry | null | undefined): LngLat[][] {
+  if (!g) return [];
+  if (g.type === 'Polygon') return g.coordinates.slice(0, 1);
+  if (g.type === 'MultiPolygon') return g.coordinates.map((p) => p[0]).filter(Boolean);
+  return [];
+}
+
+/** A representative point: the Point itself, or the vertex average of the largest outer ring. */
+export function wardCentre(g: WardGeometry | null | undefined): LngLat | null {
+  if (!g) return null;
+  if (g.type === 'Point') return Number.isFinite(g.coordinates[0]) && Number.isFinite(g.coordinates[1]) ? g.coordinates : null;
+  const ring = wardRings(g).reduce<LngLat[]>((a, r) => (r.length > a.length ? r : a), []);
+  if (!ring.length) return null;
+  let x = 0;
+  let y = 0;
+  for (const [lng, lat] of ring) {
+    x += lng;
+    y += lat;
+  }
+  return [x / ring.length, y / ring.length];
+}
 
 export const PLACES: { id: string; name: string }[] = [
   { id: 'W121', name: 'Kukatpally' },

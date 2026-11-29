@@ -55,7 +55,7 @@ export function AdvisoryDialog({ open, onOpenChange, wardId, wardName, draft, de
           <div className="grid gap-3" role="status" data-testid="advisory-sent">
             <p className="font-medium">Sent to {wardName}.</p>
             {(['en', 'hi', 'te'] as const).map((l) => (
-              <div key={l} className="bg-surface-2 rounded-[6px] p-3">
+              <div key={l} className="bg-surface-2 rounded-[10px] p-3">
                 <p className="text-text-2 text-[12px]">{l === 'en' ? 'English' : l === 'hi' ? 'Hindi' : 'Telugu'}</p>
                 <p lang={l} className="text-[14px] leading-6">
                   {send.data.message[l]}
@@ -78,7 +78,7 @@ export function AdvisoryDialog({ open, onOpenChange, wardId, wardName, draft, de
               <label htmlFor={sevId} className="text-[13px]">
                 Severity
               </label>
-              <select id={sevId} value={severity} onChange={(e) => setSeverity(e.target.value as Alert['severity'])} className="bg-surface-2 border-line h-11 rounded-[6px] border px-3 text-[15px] md:h-9">
+              <select id={sevId} value={severity} onChange={(e) => setSeverity(e.target.value as Alert['severity'])} className="bg-surface-2 border-line h-11 rounded-[10px] border px-3 text-[15px] md:h-9">
                 <option value="info">Information</option>
                 <option value="warning">Warning</option>
                 <option value="severe">Severe</option>
@@ -93,7 +93,7 @@ export function AdvisoryDialog({ open, onOpenChange, wardId, wardName, draft, de
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows={5}
-                className="bg-surface-2 border-line rounded-[6px] border p-3 text-[15px] leading-6"
+                className="bg-surface-2 border-line rounded-[10px] border p-3 text-[15px] leading-6"
                 aria-invalid={tooShort}
                 aria-describedby={`${msgId}-hint`}
                 data-testid="advisory-message"
@@ -103,7 +103,7 @@ export function AdvisoryDialog({ open, onOpenChange, wardId, wardName, draft, de
               </p>
             </div>
             {send.isError && (
-              <p role="alert" className="bg-surface-2 rounded-[6px] px-3 py-2 text-[13px]">
+              <p role="alert" className="bg-surface-2 rounded-[10px] px-3 py-2 text-[13px]">
                 Not sent. {errorMessage(send.error)}
               </p>
             )}

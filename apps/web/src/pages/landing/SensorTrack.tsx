@@ -257,7 +257,13 @@ export function SensorTrack({ featured, webgl, reduced, onDark }: { featured?: F
     const wipe = { on: false, t0: 0, done: reduced };
     let smooth = 0;
     let clearMix = 0;
-    let lastDark = false;
+    let lastDark = false; // the track's own night styling
+    let navDark = false; // what the nav was last told
+    const setNav = (d: boolean) => {
+      if (d === navDark) return;
+      navDark = d;
+      darkCb.current?.(d);
+    };
     let lastStep = -1;
     const index = $$('.st-index a');
     const badges = $$('.st-badge');
@@ -275,6 +281,9 @@ export function SensorTrack({ featured, webgl, reduced, onDark }: { featured?: F
       const off = rect.bottom < -50 || rect.top > window.innerHeight + 50;
       // off screen: idle, and drop the canvas from compositing so it costs nothing
       if (canvas.current) canvas.current.style.visibility = off ? 'hidden' : '';
+      // Once the track has scrolled out from under the nav, the nav sits on the next (light) section:
+      // hand dark mode back before idling, or a dark nav sticks over the rest of the page.
+      if (off || rect.bottom < 90) setNav(false);
       if (off) return;
       smooth = reduced ? p : smooth + (p - smooth) * 0.075;
       const T = 2.6 + smooth * 10; // story clock: 2.6 hero → 12.6 end
@@ -426,9 +435,9 @@ export function SensorTrack({ featured, webgl, reduced, onDark }: { featured?: F
       const dark = kNight > 0.55;
       if (dark !== lastDark) {
         lastDark = dark;
-        darkCb.current(dark);
         el.classList.toggle('dark', dark);
       }
+      setNav(dark && rect.bottom >= 90);
       const step = T < 3.3 ? 0 : T < 5.9 ? 1 : T < 8.9 ? 2 : 3;
       if (step !== lastStep) {
         lastStep = step;
@@ -446,7 +455,7 @@ export function SensorTrack({ featured, webgl, reduced, onDark }: { featured?: F
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
-      if (darkCb.current && lastDark) darkCb.current(false);
+      if (navDark) darkCb.current?.(false);
       scene?.traverse((o) => {
         const m = o as THREE.Mesh;
         m.geometry?.dispose();
@@ -573,7 +582,7 @@ export function SensorTrack({ featured, webgl, reduced, onDark }: { featured?: F
             </div>
           </div>
           {/* phones: the nav has no room for "Open the app", so the hero carries it */}
-          <Link to="/app/welcome" className="nm-cta st-mobile-cta a">
+          <Link to="/app/welcome" className="nm-ghost st-mobile-cta a">
             {t('landing.open_app')}
           </Link>
         </div>

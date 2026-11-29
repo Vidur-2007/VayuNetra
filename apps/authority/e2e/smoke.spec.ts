@@ -59,3 +59,12 @@ test('recorded investigation streams agent steps', async ({ page }) => {
   await expect(feed.locator('li').first()).toBeVisible({ timeout: 15_000 });
   await expect.poll(async () => feed.locator('li').count(), { timeout: 15_000 }).toBeGreaterThan(3);
 });
+
+test('the VayuNetra logo links back to the main page', async ({ page }) => {
+  await page.goto('./sign-in');
+  await expect(page.getByTestId('logo-home')).toHaveAttribute('href', '/');
+  await page.getByTestId('enter-authority').click();
+  // Sidebar logo on desktop; on phones the sidebar is inside the menu sheet.
+  const logo = page.getByTestId('logo-home').locator('visible=true');
+  if (await logo.count()) await expect(logo.first()).toHaveAttribute('href', '/');
+});

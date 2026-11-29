@@ -60,7 +60,7 @@ function TooltipBody({ active, payload, unit }: TooltipContentProps<number, stri
   const r = payload[0].payload as Row;
   const u = unit ? ` ${unit}` : '';
   return (
-    <div className="bg-surface-2 text-text rounded-[6px] px-3 py-2 text-[13px] leading-5">
+    <div className="bg-surface-2 text-text rounded-[10px] px-3 py-2 text-[13px] leading-5">
       <p className="font-medium">{fmtDateTime(new Date(r.ts).toISOString())} IST</p>
       <p>
         Forecast <span className="tabular">{fmt(r.p50)}</span>

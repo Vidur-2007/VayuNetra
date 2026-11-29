@@ -34,7 +34,7 @@ function find(rows: ModelMetric[], model: string | RegExp, metric: string) {
 
 function Stat({ label, m, unit = '', percent = false, testId }: { label: string; m?: ModelMetric; unit?: string; percent?: boolean; testId?: string }) {
   return (
-    <div className="bg-surface-2 rounded-[6px] p-3" data-testid={testId}>
+    <div className="bg-surface-2 rounded-[10px] p-3" data-testid={testId}>
       <dt className="text-text-2 text-[13px]">{label}</dt>
       <dd className="mt-1">
         {m ? (
@@ -93,14 +93,14 @@ export default function Trust() {
       <PageHeader title={t('page.trust')} description={t('page.trust_desc')} />
       <nav aria-label="On this page" className="mb-4 flex flex-wrap gap-2 text-[14px]">
         {SECTIONS.map(([id, label]) => (
-          <a key={id} href={`#${id}`} className="bg-surface hover:bg-surface-2 inline-flex min-h-11 items-center rounded-[6px] px-3 md:min-h-8">
+          <a key={id} href={`#${id}`} className="bg-surface hover:bg-surface-2 inline-flex min-h-11 items-center rounded-[10px] px-3 md:min-h-8">
             {label}
           </a>
         ))}
       </nav>
 
       <div className="grid gap-4">
-        <section id="sources" aria-labelledby="h-sources" className="bg-surface scroll-mt-4 overflow-x-auto rounded-[10px] p-4">
+        <section id="sources" aria-labelledby="h-sources" className="bg-surface scroll-mt-4 overflow-x-auto rounded-[18px] p-4">
           <h2 id="h-sources" className="text-[20px] leading-7 font-semibold">
             Data sources
           </h2>
@@ -136,7 +136,7 @@ export default function Trust() {
           </QueryView>
         </section>
 
-        <section id="models" aria-labelledby="h-models" className="bg-surface scroll-mt-4 overflow-x-auto rounded-[10px] p-4">
+        <section id="models" aria-labelledby="h-models" className="bg-surface scroll-mt-4 overflow-x-auto rounded-[18px] p-4">
           <h2 id="h-models" className="text-[20px] leading-7 font-semibold">
             Models
           </h2>
@@ -190,7 +190,7 @@ export default function Trust() {
           )}
         </section>
 
-        <section id="evaluation" aria-labelledby="h-eval" className="bg-surface scroll-mt-4 rounded-[10px] p-4">
+        <section id="evaluation" aria-labelledby="h-eval" className="bg-surface scroll-mt-4 rounded-[18px] p-4">
           <h2 id="h-eval" className="text-[20px] leading-7 font-semibold">
             Evaluation
           </h2>
@@ -240,7 +240,7 @@ export default function Trust() {
           </dl>
         </section>
 
-        <section id="limitations" aria-labelledby="h-lim" className="bg-surface scroll-mt-4 rounded-[10px] p-4" data-testid="limitations">
+        <section id="limitations" aria-labelledby="h-lim" className="bg-surface scroll-mt-4 rounded-[18px] p-4" data-testid="limitations">
           <h2 id="h-lim" className="text-[20px] leading-7 font-semibold">
             Limitations
           </h2>

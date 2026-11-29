@@ -15,7 +15,7 @@ interface Props {
 
 export function KpiTile({ label, value, unit, meta, loading, className }: Props) {
   return (
-    <div data-testid="kpi-tile" className={cn('bg-surface flex min-w-0 flex-col gap-1 rounded-[10px] px-4 py-3', className)}>
+    <div data-testid="kpi-tile" className={cn('bg-surface flex min-w-0 flex-col gap-1 rounded-[18px] px-4 py-3', className)}>
       <span className="text-text-2 text-[13px] leading-5">{label}</span>
       {loading ? (
         <Skeleton className="h-7 w-24" />

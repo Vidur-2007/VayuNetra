@@ -446,7 +446,8 @@
     padding: 12px 14px;
     gap: 8px;
   }
-  .nm-right .nm-cta {
+  /* phones: no room for both; the citizen-app link moves into the hero */
+  .nm-right .nm-app {
     display: none;
   }
   .nm-logo {
@@ -455,7 +456,8 @@
   .nm-logo-text {
     display: none;
   }
-  .nm-ghost {
+  .nm-ghost,
+  .nm-right .nm-cta {
     height: 40px;
     padding: 0 12px;
     font-size: 13px;

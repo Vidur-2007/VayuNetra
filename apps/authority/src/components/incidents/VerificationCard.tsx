@@ -18,7 +18,7 @@ function Tip({ active, payload }: TooltipContentProps<number, string>) {
   if (!active || !payload?.length) return null;
   const r = payload[0].payload as Row;
   return (
-    <div className="bg-surface-2 rounded-[6px] px-3 py-2 text-[13px] leading-5">
+    <div className="bg-surface-2 rounded-[10px] px-3 py-2 text-[13px] leading-5">
       <p className="font-medium">{fmtDateTime(new Date(r.ts).toISOString())} IST</p>
       {r.observed !== undefined && (
         <p>
@@ -43,7 +43,7 @@ export function VerificationCard({ v, wardName }: { v: Verification; wardName: (
   );
   const actionAt = v.after[0] ? Date.parse(v.after[0].valid_at) : undefined;
   return (
-    <section aria-labelledby="ver-title" className="bg-surface-2 rounded-[10px] p-4" data-testid="verification-card" data-verified={verified}>
+    <section aria-labelledby="ver-title" className="bg-surface-2 rounded-[18px] p-4" data-testid="verification-card" data-verified={verified}>
       <h3 id="ver-title" className="font-display text-[20px] leading-7 font-semibold">
         {verified ? 'Verified improvement' : worse ? 'Air got worse after the action' : 'No clear change yet'}
       </h3>

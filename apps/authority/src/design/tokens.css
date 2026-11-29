@@ -1,5 +1,5 @@
-/* VayuNetra design tokens — master spec §12.4–12.6. Authority app = ink theme.
- * Values are identical to the citizen app's (paper is listed for parity, unused here).
+/* VayuNetra design tokens — the main theme ("The air, made visible", same as the citizen landing).
+ * Authority app defaults to paper (index.html data-theme); ink is the same theme's warm night palette.
  * Tailwind names: bg-bg, bg-surface, bg-surface-2, border-line, text-text, text-text-2, text-accent, text-ai,
  *                 bg-aqi-good … bg-aqi-severe (+ text-on-aqi-*). AQI colours are for data only.
  */
@@ -10,31 +10,33 @@
 @custom-variant paper (&:where([data-theme='paper'], [data-theme='paper'] *));
 
 :root,
-[data-theme='ink'] {
-  color-scheme: dark;
-  --bg: #0f1214;
-  --surface: #161a1d;
-  --surface-2: #1d2226;
-  --line: #283035;
-  --text: #e9e7e2;
-  --text-2: #9aa4aa;
-  --accent: #6e93ff;
-  --ai: #b9c6ff;
-  --focus: var(--accent);
-  --on-accent: #0f1214;
-}
-
 [data-theme='paper'] {
   color-scheme: light;
-  --bg: #f5f3ee;
-  --surface: #ffffff;
-  --surface-2: #ece9e2;
-  --line: #ddd8ce;
-  --text: #16191b;
-  --text-2: #5d666b;
-  --accent: #2f5bd9;
-  --ai: #3f4fa8;
+  --bg: #f3efe7; /* paper */
+  --surface: #fbf9f4;
+  --surface-2: #ebe5d9;
+  --line: #dcd4c5;
+  --text: #1e1d1a; /* ink */
+  --text-2: #6b655b;
+  --accent: #2f6b4f; /* neem */
+  --accent-d: #245740;
+  --ai: #2c5d73;
+  --focus: var(--accent);
   --on-accent: #ffffff;
+}
+
+[data-theme='ink'] {
+  color-scheme: dark;
+  --bg: #0e0d0b; /* night */
+  --surface: #171612;
+  --surface-2: #211f1a;
+  --line: #2f2c25;
+  --text: #f4efe6;
+  --text-2: #a8a092;
+  --accent: #7fbf98;
+  --accent-d: #9ed1b1;
+  --ai: #a9cbd8;
+  --on-accent: #0e0d0b;
 }
 
 :root {
@@ -91,10 +93,10 @@
   --color-input: var(--line);
   --color-ring: var(--focus);
 
-  /* Shape (§12.6): 6 for inputs/chips, 10 for cards/drawers. No pills except the NAQI chip. */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 10px;
+  /* Shape (main theme): soft cards, pill buttons. */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
 
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
@@ -137,6 +139,13 @@
   h3 {
     font-weight: 600;
   }
+  /* Main theme: page and section headings in Fraunces. */
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-variation-settings: 'SOFT' 50;
+  }
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
@@ -150,6 +159,7 @@
   .tabular {
     font-family: var(--font-numbers);
     font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
   }
   .touch-target {
     min-height: 44px;
@@ -157,13 +167,13 @@
   }
   /* §12.6 textured backgrounds — never gradients. */
   .bg-contours {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64' viewBox='0 0 240 64'%3E%3Cg fill='none' stroke='%23E9E7E2' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0 40c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3Cpath d='M0 28c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3Cpath d='M0 16c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3Cpath d='M0 52c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64' viewBox='0 0 240 64'%3E%3Cg fill='none' stroke='%231E1D1A' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M0 40c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3Cpath d='M0 28c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3Cpath d='M0 16c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3Cpath d='M0 52c30-14 60-14 90 0s60 14 90 0 45-10 60-6'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 240px 64px;
   }
   .bg-blueprint {
     background-image:
-      linear-gradient(to right, rgb(233 231 226 / 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(233 231 226 / 0.04) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in oklab, var(--text) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--text) 5%, transparent) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 }
@@ -186,7 +196,12 @@
 
 /* Map chrome on ink: darken the OSM basemap so AQI colour stays the loudest thing (§12.3 60-30-10). */
 [data-theme='ink'] .vn-tiles {
-  filter: grayscale(1) invert(1) brightness(0.62) contrast(1.15);
+  filter: grayscale(1) invert(1) brightness(0.62) contrast(1.15) sepia(0.12);
+}
+/* Paper: a quiet, warm basemap so AQI colour stays the loudest thing. */
+[data-theme='paper'] .vn-tiles,
+:root:not([data-theme]) .vn-tiles {
+  filter: grayscale(1) sepia(0.18) brightness(1.03) contrast(0.88);
 }
 .leaflet-tooltip.vn-tip {
   background: var(--surface-2);

@@ -35,7 +35,7 @@ const STALE_AFTER_MIN = 6 * 60;
 
 function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="bg-surface inline-flex rounded-[6px] p-0.5">
+    <div role="radiogroup" aria-label={label} className="bg-surface inline-flex rounded-[10px] p-0.5">
       {options.map((o) => (
         <button
           key={o.id}
@@ -55,14 +55,14 @@ function Segmented<T extends string>({ value, options, onChange, label }: { valu
 function EpisodeCard({ ep, wardName, affected }: { ep: Episode | undefined; wardName: string; affected: string[] }) {
   if (!ep)
     return (
-      <section className="bg-surface rounded-[10px] p-4" aria-label="Episode">
+      <section className="bg-surface rounded-[18px] p-4" aria-label="Episode">
         <h2 className="text-[20px] leading-7 font-semibold">Episode risk</h2>
         <EmptyState title={`No episode expected in ${wardName}`} body="The forecast does not cross NAQI 200 here in the next 72 hours." className="py-4" />
       </section>
     );
   const u = ep.provenance.uncertainty;
   return (
-    <section className="bg-surface rounded-[10px] p-4" aria-label="Episode" data-testid="episode-card">
+    <section className="bg-surface rounded-[18px] p-4" aria-label="Episode" data-testid="episode-card">
       <h2 className="text-[20px] leading-7 font-semibold">Episode risk</h2>
       <p className="mt-2 flex items-baseline gap-2">
         <span className="tabular text-[40px] leading-none font-medium" data-testid="episode-probability">
@@ -115,7 +115,7 @@ function EpisodeCard({ ep, wardName, affected }: { ep: Episode | undefined; ward
 function ModelVsBaselines({ pollutant }: { pollutant: Unit }) {
   const metrics = useTrustMetrics();
   return (
-    <section className="bg-surface rounded-[10px] p-4" aria-label="Forecast error vs baselines">
+    <section className="bg-surface rounded-[18px] p-4" aria-label="Forecast error vs baselines">
       <h2 className="text-[20px] leading-7 font-semibold">Model error vs CAMS</h2>
       <QueryView query={metrics} isEmpty={(d) => !d.some((m) => m.metric === 'mae')} empty={<EmptyState title="No evaluation yet" className="py-4" />}>
         {(rows) => {
@@ -234,7 +234,7 @@ export default function Forecast() {
         />
         <label className="flex min-w-[14rem] flex-col gap-1 text-[13px]">
           <span className="text-text-2">{kind === 'ward' ? 'Ward' : 'Station'}</span>
-          <select value={id} onChange={(e) => set({ id: e.target.value })} className="bg-surface border-line h-11 rounded-[6px] border px-3 text-[15px] md:h-9" data-testid="target-picker">
+          <select value={id} onChange={(e) => set({ id: e.target.value })} className="bg-surface border-line h-11 rounded-[10px] border px-3 text-[15px] md:h-9" data-testid="target-picker">
             {kind === 'ward'
               ? (wards.data?.features ?? []).map((w) => (
                   <option key={w.properties.id} value={w.properties.id}>
@@ -255,7 +255,7 @@ export default function Forecast() {
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
         <div className="grid min-w-0 content-start gap-4">
-          <section className="bg-surface rounded-[10px] p-4" aria-labelledby="fc-title">
+          <section className="bg-surface rounded-[18px] p-4" aria-labelledby="fc-title">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 id="fc-title" className="text-[20px] leading-7 font-semibold">
                 {UNITS.find((u) => u.id === unit)!.label} · {placeName}
@@ -292,7 +292,7 @@ export default function Forecast() {
 
         <div className="grid min-w-0 content-start gap-4">
           <EpisodeCard ep={ep} wardName={wardName(wardId)} affected={affected} />
-          <section className="bg-surface rounded-[10px] p-4" aria-label="Wards at risk">
+          <section className="bg-surface rounded-[18px] p-4" aria-label="Wards at risk">
             <h2 className="text-[20px] leading-7 font-semibold">Wards at risk</h2>
             <QueryView query={episodes} isEmpty={(d) => !d.length} empty={<EmptyState title="No ward is expected to cross NAQI 200" className="py-4" />}>
               {() => (
@@ -303,7 +303,7 @@ export default function Forecast() {
                         type="button"
                         onClick={() => set({ kind: 'ward', id: e.ward_id })}
                         aria-current={kind === 'ward' && id === e.ward_id}
-                        className={cn('hover:bg-surface-2 flex min-h-11 w-full items-center justify-between gap-3 rounded-[6px] px-2 text-left text-[14px] transition-colors', kind === 'ward' && id === e.ward_id && 'bg-surface-2')}
+                        className={cn('hover:bg-surface-2 flex min-h-11 w-full items-center justify-between gap-3 rounded-[10px] px-2 text-left text-[14px] transition-colors', kind === 'ward' && id === e.ward_id && 'bg-surface-2')}
                       >
                         <span className="truncate">{wardName(e.ward_id)}</span>
                         <span className="tabular text-text-2 shrink-0 text-[13px]">

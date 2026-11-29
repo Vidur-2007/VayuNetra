@@ -272,7 +272,7 @@ export default function CityMap() {
         {wards.isPending && <Skeleton className="absolute inset-0 z-[450] rounded-none opacity-60" />}
         <LayerPanel visible={visible} status={status} onToggle={(id, on) => setVisible((v) => ({ ...v, [id]: on }))} />
         {visible.scenario && plume && (
-          <div className="bg-surface absolute top-3 left-1/2 z-[500] -translate-x-1/2 rounded-[6px] p-0.5 text-[13px]" role="radiogroup" aria-label="Plume scenario" data-testid="scenario-toggle">
+          <div className="bg-surface absolute top-3 left-1/2 z-[500] -translate-x-1/2 rounded-[10px] p-0.5 text-[13px]" role="radiogroup" aria-label="Plume scenario" data-testid="scenario-toggle">
             {(['baseline', 'actions'] as const).map((m) => (
               <button
                 key={m}
@@ -290,7 +290,7 @@ export default function CityMap() {
           </div>
         )}
         {visible.hotspots && history.length > 1 && (
-          <div className="bg-surface absolute right-3 bottom-10 z-[500] w-[min(16rem,calc(100%-1.5rem))] rounded-[10px] p-3 text-[12px]" data-testid="hotspot-slider">
+          <div className="bg-surface absolute right-3 bottom-10 z-[500] w-[min(16rem,calc(100%-1.5rem))] rounded-[18px] p-3 text-[12px]" data-testid="hotspot-slider">
             <label className="flex items-baseline justify-between gap-2">
               <span>Hotspots over time</span>
               <span className="tabular text-text-2">{idx === history.length - 1 ? 'now' : `${fmtTime(history[idx].clock)} IST`}</span>
@@ -319,7 +319,7 @@ function Legend() {
   // Open on desktop; collapsed on phones so the map stays visible.
   const [open] = useState(() => typeof window === 'undefined' || window.matchMedia('(min-width: 768px)').matches);
   return (
-    <details className="bg-surface absolute bottom-3 left-3 z-[500] rounded-[10px] text-[12px] leading-4" open={open} data-testid="legend">
+    <details className="bg-surface absolute bottom-3 left-3 z-[500] rounded-[18px] text-[12px] leading-4" open={open} data-testid="legend">
       <summary className="flex min-h-11 cursor-pointer items-center px-3 md:min-h-9">Ward NAQI</summary>
       <ol className="grid grid-cols-3 gap-x-3 gap-y-2 px-3 pb-3 sm:grid-cols-6 sm:gap-x-1" aria-label="NAQI bands">
         {[25, 75, 150, 250, 350, 450].map((v) => {

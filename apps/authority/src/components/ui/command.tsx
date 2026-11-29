@@ -35,7 +35,7 @@ export function CommandItem({ className, ...props }: React.ComponentProps<typeof
   return (
     <C.Item
       className={cn(
-        'data-[selected=true]:bg-surface-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-[6px] px-2 text-[14px] outline-none select-none md:min-h-9 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-text-2',
+        'data-[selected=true]:bg-surface-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-[10px] px-2 text-[14px] outline-none select-none md:min-h-9 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-text-2',
         className,
       )}
       {...props}
