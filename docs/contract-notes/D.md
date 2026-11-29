@@ -28,9 +28,27 @@ No additive contract changes yet (D0.3 copied master §7.3 verbatim into `apps/w
   unset, so nothing breaks today — just flagging that D11 needs B to hand over the public key (and
   presumably its corresponding private key stays server-side only, never in `.env.example`).
 
-## Routes D calls today (mock mode only so far)
+## D11 — hybrid mode (2026-11-29)
+
+`apps/web/.env.local` set to `VITE_API_MODE=hybrid`, `VITE_DATA_API=http://127.0.0.1:8000/api`,
+`VITE_INTEL_API=http://127.0.0.1:8001/api` (A and B run on this same machine in this environment,
+not a separate laptop 1 — confirmed with the user). **Neither port 8000 nor 8001 is actually
+listening yet** — A and B haven't been built/started in this environment this session, so there is
+no real data to run the citizen path against yet.
+
+What *was* verified: the hybrid-mode machinery itself, end to end. With both ports unreachable,
+every live call (`/air/now`, `/forecast`, `/hotspots`) fails with a connection error, `shouldFallback`
+in `lib/api/client.ts` correctly classifies that as a fallback case, each one transparently retries
+through the mock router, the "mock data" badge appears, and My Air renders exactly as it does in
+pure mock mode — no broken UI, no unhandled rejection. So the contract-mismatch logging this section
+exists for has nothing to log yet; once A and B are actually running on this machine, re-run the
+citizen path (onboarding → My Air → Alerts → Report → Ask) and log every mismatch here before
+fixing it in the same commit.
+
+## Routes D calls today
 
 Data (A): `GET /meta/wards`, `GET /air/now`, `GET /air/wards`, `GET /forecast`, `GET /hotspots` (stub, returns `[]`), `GET /episodes` (stub, returns `[]`).
-Intel (B): `GET /alerts`, `POST /push/subscribe`, `POST /reports`, `GET /reports`, `POST /assistant/ask` (SSE).
+Intel (B): `GET /alerts`, `POST /push/subscribe`, `POST /reports` (multipart), `GET /reports`, `POST /assistant/ask` (SSE).
 
-None of these have been checked against a real server yet — first real check happens at D11.
+All verified in mock mode; hybrid-mode fallback verified as above. No contract mismatch has been
+observed yet because no real server has been reachable to compare against.
