@@ -21,6 +21,7 @@ dependencies = [
   "pulp>=2.8",
   "pywebpush>=2.0",
   "Pillow>=10.3",
+  "mcp>=2.0",
   "langgraph>=1.0",
   "langgraph-checkpoint-postgres>=2.0",
 ]
