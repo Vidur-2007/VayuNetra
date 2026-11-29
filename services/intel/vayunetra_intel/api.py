@@ -311,7 +311,9 @@ async def ask(body: S.AskRequest):
 
 @router.get("/brief/today")
 def brief_today():
-    return out(S.Report, store.brief)
+    """B15: cited one-page brief from live incidents, hotspots, episodes, actions and verification."""
+    from .agents.brief import build_brief
+    return out(S.Report, build_brief(store))
 
 
 @router.get("/intel/metrics")
