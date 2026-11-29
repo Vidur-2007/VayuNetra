@@ -63,8 +63,20 @@
     "title": "హెచ్చరికలు & మార్గాలు",
     "school_commute_title": "స్కూల్-ప్రయాణ హెచ్చరిక",
     "school_commute_setup": "సేవ్ చేసిన స్థలం మరియు సమయాన్ని సెట్ చేయండి",
+    "school_commute_place": "స్థలం",
+    "school_commute_time": "సమయం",
+    "school_commute_save": "హెచ్చరికను సేవ్ చేయండి",
+    "school_commute_saved": "సేవ్ చేయబడింది — ఈ సమయానికి ముందు మేము మిమ్మల్ని హెచ్చరిస్తాం",
     "festival_title": "పండుగ హెచ్చరిక",
     "share_whatsapp": "వాట్సాప్‌లో షేర్ చేయండి"
+  },
+  "alert_kind": {
+    "naqi": "వాయు నాణ్యత",
+    "episode": "ఎపిసోడ్",
+    "hotspot": "హాట్‌స్పాట్",
+    "festival": "పండుగ",
+    "school": "స్కూల్ ప్రయాణం",
+    "incident": "సంఘటన"
   },
   "report": {
     "title": "నివేదించండి & అడగండి",

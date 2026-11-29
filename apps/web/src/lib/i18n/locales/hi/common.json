@@ -63,8 +63,20 @@
     "title": "अलर्ट और मार्ग",
     "school_commute_title": "स्कूल-यात्रा अलर्ट",
     "school_commute_setup": "एक सहेजी हुई जगह और समय सेट करें",
+    "school_commute_place": "जगह",
+    "school_commute_time": "समय",
+    "school_commute_save": "अलर्ट सहेजें",
+    "school_commute_saved": "सहेजा गया — हम इस समय से पहले आपको सूचित करेंगे",
     "festival_title": "त्योहार अलर्ट",
     "share_whatsapp": "व्हाट्सएप पर शेयर करें"
+  },
+  "alert_kind": {
+    "naqi": "वायु गुणवत्ता",
+    "episode": "एपिसोड",
+    "hotspot": "हॉटस्पॉट",
+    "festival": "त्योहार",
+    "school": "स्कूल यात्रा",
+    "incident": "घटना"
   },
   "report": {
     "title": "रिपोर्ट और पूछें",

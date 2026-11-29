@@ -21,7 +21,7 @@ Legend: **Working** · **Partial** · **Mocked** · **Not built**. Checked in th
 |---|---|---|---|
 | D1 | Onboarding (location/ward, language, alerts opt-in) | Working | One-question-per-step flow, persists to localStorage; choice tiles get a press/entrance micro-animation (Taste skill rule 5) and a per-step fade/rise transition; reviewed at 360/768/1440 — no §12.9 items, equal centring, 44px targets held |
 | D2 | My Air | Working | Big NAQI (pollutant labels now PM2.5/NO₂/etc, not raw codes), forecast strip, cigarette-equivalent, precautions link, hotspots list (origin badge per row) and "Turn on alerts" all render from mocks; best-time-outside computed; i18n'd empty state; cards fade in staggered on mount; reviewed at 360/768/1440 — no §12.9 items. Fixed a real bug found during screenshot review (see note below). Real hybrid-mode check still pending (D11) |
-| D3 | Alerts | Partial | List + WhatsApp share working; school-commute alert **setup form** not built (card is a placeholder today) |
+| D3 | Alerts | Working | List + WhatsApp share, now i18n'd alert-kind labels and staggered entrance; school-commute alert setup form built (ward + time, persisted to localStorage, inline saved confirmation). Reviewed at 360/768/1440 — no §12.9 items |
 | D4 | PWA | Partial | Manifest + service worker + icons in place and installable; Web Push subscribe endpoint is wired in `endpoints.ts` but no subscribe UI yet |
 | D5 | Landing | Partial | Five sections, R3F point cloud (colour-by-NAQI, wind-driven drift), portal cards, footer all built; LCP not yet measured on a throttled profile; texture is an SVG turbulence stand-in, not a licensed photo |
 

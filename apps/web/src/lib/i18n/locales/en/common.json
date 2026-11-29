@@ -63,8 +63,20 @@
     "title": "Alerts & Routes",
     "school_commute_title": "School-commute alert",
     "school_commute_setup": "Set up a saved place and time",
+    "school_commute_place": "Place",
+    "school_commute_time": "Time",
+    "school_commute_save": "Save alert",
+    "school_commute_saved": "Saved — we'll alert you before this time",
     "festival_title": "Festival alert",
     "share_whatsapp": "Share on WhatsApp"
+  },
+  "alert_kind": {
+    "naqi": "Air quality",
+    "episode": "Episode",
+    "hotspot": "Hotspot",
+    "festival": "Festival",
+    "school": "School commute",
+    "incident": "Incident"
   },
   "report": {
     "title": "Report & Ask",
