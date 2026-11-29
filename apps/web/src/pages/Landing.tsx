@@ -84,7 +84,7 @@ export default function Landing() {
             </h1>
             <p className="max-w-md text-base opacity-80 sm:text-lg">{t('landing.subhead')}</p>
             <Button asChild size="lg" data-testid="cta-open-map">
-              <Link to="/authority">{t('landing.cta_open_map')}</Link>
+              <a href="/authority/">{t('landing.cta_open_map')}</a>
             </Button>
           </div>
         </section>
@@ -113,7 +113,7 @@ export default function Landing() {
               <CardDescription>{t('landing.portals.authority_desc')}</CardDescription>
               <CardContent>
                 <Button asChild variant="outline">
-                  <Link to="/authority">{t('landing.portals.authority')}</Link>
+                  <a href="/authority/">{t('landing.portals.authority')}</a>
                 </Button>
               </CardContent>
             </Card>

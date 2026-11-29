@@ -35,6 +35,8 @@ class Settings(BaseSettings):
         "http://localhost:5174,http://127.0.0.1:5174"
     )
     rate_limit: str = "300/minute"
+    enable_dev_routes: bool = True           # POST /api/dev/demo-reset (off in production)
+    mount_intel: bool = True                 # integration I2: serve Part B in-process (MOUNT_INTEL=false to skip)
     enable_scheduler: bool = True           # live mode: ingest on start, then hourly
     sse_heartbeat_s: float = 15.0
     snapshot_cache_dir: str = str(API_DIR / ".cache" / "snapshots")  # last good provider responses (A3)

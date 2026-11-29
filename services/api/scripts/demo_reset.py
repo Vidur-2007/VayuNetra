@@ -4,7 +4,8 @@
                       to the committed golden set data/snapshots/, so even a fresh clone with no network answers
                       (rows marked stale)
   2. replay data      make sure data/replay/diwali_2025.json.gz exists (built from data/history if missing)
-  3. replay state     if the API is running: stop any replay, start diwali_2025 (clock 2025-10-20 06:30 UTC);
+  3. replay state     if the API is running: POST /api/dev/demo-reset (stops the replay; in the integrated app
+                      also restores Part B's demo seed and removes earlier replay incidents), then start diwali_2025;
                       the replay_state row is reset too when a database is configured
 
 Usage (from services/api):  .venv/Scripts/python scripts/demo_reset.py [--api http://127.0.0.1:8000] [--no-warm]
@@ -57,7 +58,11 @@ def ensure_replay() -> None:
 
 def reset_api(api: str) -> None:
     try:
-        httpx.post(f"{api}/api/replay/stop", timeout=30)
+        r = httpx.post(f"{api}/api/dev/demo-reset", timeout=60)   # stops the replay; integrated: resets Part B too
+        if r.status_code == 404:
+            httpx.post(f"{api}/api/replay/stop", timeout=30)        # older server without the dev route
+        else:
+            print(f"  {api}: reset {r.json()}")
         r = httpx.post(f"{api}/api/replay/start", json={"episode_id": EPISODE}, timeout=180)
         print(f"  {api}: {r.status_code} {r.json()}")
     except httpx.HTTPError:

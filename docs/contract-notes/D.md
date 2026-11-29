@@ -52,3 +52,27 @@ Intel (B): `GET /alerts`, `POST /push/subscribe`, `POST /reports` (multipart), `
 
 All verified in mock mode; hybrid-mode fallback verified as above. No contract mismatch has been
 observed yet because no real server has been reachable to compare against.
+
+## Integration v1 (branch `integrate/v1`, 2026-11-29) — laptop 3 spec §I
+
+Done on laptop 1 at the team's request; every decision below is logged here as I7 requires.
+
+**I1 · Root workspace.** `package.json` with workspaces `apps/web`, `apps/authority`. Scripts: `setup:api` (root Python 3.11 venv + `requirements.txt`), `dev` (backend + both apps via `concurrently`), `build`, `test:api`, `test:e2e`. `scripts/dev-api.mjs` and `scripts/py.mjs` pick `.venv/Scripts` or `.venv/bin`, so Windows and macOS both work.
+
+**I2 · One backend.** `services/api/vayunetra_api/integration.py` mounts `vayunetra_intel.router` in A's app, forces `PORTS_MODE=inproc` (http mode would call the same server), registers `on_pollution_event` on A's event bus at startup, and loads B's persisted incidents and reports (what B's `dev_app` did). B's `ApiException` keeps B's error envelope; A's generic HTTP handler would otherwise flatten B's codes. Switch off with `MOUNT_INTEL=false`. Root `requirements.txt` = both services, **Python 3.11** (B needs it), `scikit-learn==1.7.2` pinned for A's saved models. One root `.env.example`. Shared env names (`DATABASE_URL`, `SUPABASE_*`, `ALLOWED_ORIGINS`, `SSE_HEARTBEAT_S`) reach both parts, which is intended: one Supabase project.
+
+**I4 · Same origin.** `apps/*/.env.development` and `.env.production` (committed, no secrets): `VITE_API_MODE=hybrid`, `VITE_DATA_API=/api`, `VITE_INTEL_API=/api`. A developer's `.env.local` still overrides them. Dev: the citizen app (`:5173`) proxies `/api` → `:8000` and `/authority` → `:5174`. The authority app proxies `/api` → `:8000` too. Landing's authority links are now real `<a href="/authority/">`; the placeholder page is removed.
+
+**I6 · Cross-app e2e.** `e2e/demo.spec.ts` (`npm run test:e2e`): the master §13 path from a cold start on the integrated stack. Every page asserts that no `/api` call failed, because a failure is what makes a hybrid app fall back to mocks. Green on chromium and msedge. On mobile-chrome the citizen check runs, and the full path is skipped by design.
+
+**I7 · Mismatches found and fixed.**
+| Where | Problem | Fix |
+|---|---|---|
+| C `pages/Forecast.tsx` | default target `W-KKP-01` / `st-sanathnagar` (A's P0 fixture ids) → 404 live, mock fallback | default = first of [live id, mock id] that the API actually lists (`W121` Kukatpally, `cpcb-site_294` in replay), else the first listed |
+| D `mocks/data/wards.ts` (+ airnow, alerts, forecast mocks, e2e) | citizen wards `w-secunderabad` … unknown to A → 404 live | ids replaced by the GHMC ward containing each locality (`W150` Secunderabad area, `W149` Begumpet, `W078` Abids area, `W121` Kukatpally, `W107` Madhapur, `W032` Charminar area, `W012` L.B. Nagar area, `W010` Uppal); labels unchanged |
+| B verification | `GET /api/verification/{id}` answers 404 until actions are assigned | not a mismatch: C's client already shows it as "not verified yet" without falling back; the e2e test allows exactly this answer |
+| Demo cold start | B dedupes by event id, so a second Diwali replay found the already-approved incident | additive `POST /api/dev/demo-reset` (A, off with `ENABLE_DEV_ROUTES=false`): stops the replay, restores B's demo seed with B's own `store.reset()` / `reset_seen()`, deletes only B's persisted **replay** incidents (citizen reports are unlinked, not deleted). `services/api/scripts/demo_reset.py` calls it. **Part B:** you may want to own this as `POST /api/intel/dev/reset` |
+
+**For Part B (not an integration fix):** in the integrated Diwali run, B's leading hypothesis is "industry" (medium), ahead of "other". Diwali fireworks are biomass/other combustion, so it's worth a look in B's attribution.
+
+**Not done here (needs accounts or credentials):** I3 migrations on Supabase (no `DATABASE_URL`); I5 `vercel.json` / Render deployment (the combined Python bundle, with lightgbm, sklearn, xgboost and langgraph, is far above Vercel's function limit, so per I5 the API goes to Render); I8 deploy and `v1-integrated` tag after the PR is merged.

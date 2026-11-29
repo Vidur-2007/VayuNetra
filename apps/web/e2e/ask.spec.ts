@@ -27,7 +27,7 @@ test('read aloud appears once an answer streams in and can be toggled', async ({
 });
 
 test('a Telugu question gets a streamed Telugu answer with citations', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('vn.prefs', JSON.stringify({ ward_id: 'w-abids', lang: 'te', alerts_opt_in: false, onboarded: true })));
+  await page.addInitScript(() => localStorage.setItem('vn.prefs', JSON.stringify({ ward_id: 'W078', lang: 'te', alerts_opt_in: false, onboarded: true })));
   await page.goto('/app/report');
   await page.locator('input[placeholder*="వాయు"]').fill('ఈ రోజు గాలి ఎందుకు ఇలా ఉంది?');
   await page.getByTestId('ask-submit').click();

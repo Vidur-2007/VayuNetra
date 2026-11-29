@@ -17,18 +17,18 @@ test('sharing an alert opens WhatsApp with the alert text', async ({ page, conte
 
 test('school-commute alert setup saves a ward and time', async ({ page }) => {
   await page.goto('/app/alerts');
-  await page.locator('select').selectOption('w-uppal');
+  await page.locator('select').selectOption('W010');
   await page.locator('input[type=time]').fill('08:15');
   await page.getByTestId('save-school-commute').click();
   await expect(page.getByText(/Saved/)).toBeVisible();
 
   const cfg = await page.evaluate(() => JSON.parse(localStorage.getItem('vn.schoolCommuteAlert') ?? '{}'));
-  expect(cfg.ward_id).toBe('w-uppal');
+  expect(cfg.ward_id).toBe('W010');
   expect(cfg.time).toBe('08:15');
 });
 
 test('filters to an empty state for a ward with no alerts', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('vn.prefs', JSON.stringify({ ward_id: 'w-secunderabad', lang: 'en', alerts_opt_in: false, onboarded: true })));
+  await page.addInitScript(() => localStorage.setItem('vn.prefs', JSON.stringify({ ward_id: 'W150', lang: 'en', alerts_opt_in: false, onboarded: true })));
   await page.goto('/app/alerts');
   await expect(page.getByText('Nothing here yet')).toBeVisible();
 });

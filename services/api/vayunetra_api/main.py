@@ -8,6 +8,7 @@ from slowapi.middleware import SlowAPIASGIMiddleware
 
 from . import __version__
 from . import fixtures as fx
+from . import integration
 from .core import errors
 from .core.config import get_settings
 from .core.ratelimit import limiter
@@ -33,7 +34,9 @@ async def lifespan(app: FastAPI):
         persist.submit("model_metrics", model_metrics.db_rows())
         if settings.enable_scheduler:
             runner.start(store.live)
+    integration.start()
     yield
+    integration.stop()
     if settings.data_mode == "live" and settings.enable_scheduler:
         from .ingest import runner
         runner.stop()
@@ -49,6 +52,8 @@ app.add_middleware(CORSMiddleware, allow_origins=get_settings().origins, allow_c
 
 for r in (meta.router, air.router, analysis.router, replay.router, stream.router, ports.router):
     app.include_router(r)
+integration.mount(app)  # I2: Part B's /api routes in the same app (PORTS_MODE=inproc)
+integration.install_dev_routes(app)
 
 
 @app.get("/", include_in_schema=False)

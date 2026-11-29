@@ -166,16 +166,28 @@ function ModelVsBaselines({ pollutant }: { pollutant: Unit }) {
   );
 }
 
+const PREFERRED_TARGET = {
+  ward: ['W121', 'W-KKP-01'],
+  station: ['cpcb-site_294', 'st-sanathnagar'],
+} as const satisfies Record<'ward' | 'station', readonly string[]>;
+
 export default function Forecast() {
   const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
   const kind = (params.get('kind') === 'station' ? 'station' : 'ward') as 'ward' | 'station';
   const unit = (UNITS.some((u) => u.id === params.get('pollutant')) ? params.get('pollutant') : 'pm25') as Unit;
-  const id = params.get('id') ?? (kind === 'ward' ? 'W-KKP-01' : 'st-sanathnagar');
-  const set = (patch: Record<string, string>) => setParams({ kind, pollutant: unit, id, ...patch }, { replace: true });
-
   const wards = useWards();
   const stations = useStations();
+  // Integration I7: the default target must exist in the data actually served. Live ids first (Kukatpally W121,
+  // Sanathnagar in the replay), then the mock ids, then whatever the API lists first.
+  const defaultId = (k: 'ward' | 'station') => {
+    const ids = k === 'ward' ? (wards.data?.features ?? []).map((w) => w.properties.id) : (stations.data ?? []).map((s) => s.id);
+    const preferred = PREFERRED_TARGET[k];
+    return preferred.find((p) => ids.includes(p)) ?? ids[0] ?? preferred[0];
+  };
+  const id = params.get('id') ?? defaultId(kind);
+  const set = (patch: Record<string, string>) => setParams({ kind, pollutant: unit, id, ...patch }, { replace: true });
+
   const episodes = useEpisodes();
   const wardName = useWardName();
   const forecast = useForecast({ kind, id, pollutant: unit as Pollutant | 'naqi', explain: true });
@@ -218,7 +230,7 @@ export default function Forecast() {
             { id: 'ward', label: 'Ward' },
             { id: 'station', label: 'Station' },
           ]}
-          onChange={(k) => set({ kind: k, id: k === 'ward' ? 'W-KKP-01' : 'st-sanathnagar' })}
+          onChange={(k) => set({ kind: k, id: defaultId(k as 'ward' | 'station') })}
         />
         <label className="flex min-w-[14rem] flex-col gap-1 text-[13px]">
           <span className="text-text-2">{kind === 'ward' ? 'Ward' : 'Station'}</span>

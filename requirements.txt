@@ -1,0 +1,6 @@
+# VayuNetra combined backend (integration I2): Part A + Part B in one Python 3.11 process.
+# Install: py -3.11 -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt
+-r services/api/requirements.txt
+-r services/intel/requirements.txt
+# ml/models/deweather/*.joblib were pickled with this version; retrain (ml/train_deweather.py) before changing it
+scikit-learn==1.7.2
