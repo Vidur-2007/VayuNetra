@@ -63,7 +63,7 @@ Heartbeat on every stream: an SSE comment `: heartbeat` every 15 s (and one on c
 
 ## Ports: what B needs from A (master §9.2)
 
-B's `http` adapter maps the ports onto §8.1 as follows:
+B's `http` adapter calls A's additive `POST /api/ports/{name}` for every function `GET /api/ports` lists as live. That has been verified against A's dev server. For anything else it falls back to composing §8.1 endpoints, as follows:
 
 | Port | A endpoint used |
 |---|---|

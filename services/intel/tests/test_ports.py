@@ -180,3 +180,43 @@ def test_set_ports_overrides_and_resets(http_ports):
 
 def test_haversine():
     assert ports.haversine_km(17.4849, 78.4138, 17.4560, 78.4430) == pytest.approx(4.4, abs=0.2)
+
+
+# ---------- A's additive /api/ports/{name} (preferred in http mode)
+def _fake_a_ports(request: httpx.Request) -> httpx.Response:
+    path = request.url.path.removeprefix("/api")
+    if path == "/ports" and request.method == "GET":
+        return httpx.Response(200, json=[{"name": n, "params": [], "live": n != "weather_normalised"}
+                                         for n in ports.PORT_FUNCTIONS])
+    if path.startswith("/ports/"):
+        name = path.split("/")[-1]
+        body = json.loads(request.content or b"{}")
+        stub = ports.StubPorts()
+        if name == "replay_clock":
+            return httpx.Response(200, json={"now": "2025-10-20T16:30:00Z"})
+        if name == "weather_at":
+            body["at"] = ports.parse_dt(body["at"])
+        out = getattr(stub, name)(**body)
+        dump = [o.model_dump(mode="json") for o in out] if isinstance(out, list) else \
+            (out.model_dump(mode="json") if out is not None else None)
+        return httpx.Response(200, json=dump)
+    return httpx.Response(404, json={"error": {"code": "not_found", "message": path}})
+
+
+def test_http_adapter_prefers_a_ports_endpoint():
+    seen = []
+
+    def handler(request):
+        seen.append((request.method, request.url.path))
+        return _fake_a_ports(request)
+
+    p = ports.HttpPorts("http://a.test/api", client=httpx.Client(transport=httpx.MockTransport(handler)))
+    assert "naqi_now" in p.live_ports() and "weather_normalised" not in p.live_ports()
+    assert p.naqi_now("kukatpally").dominant == "pm25"
+    assert len(p.wind_history(*KKP, 6)) == 6                   # full history, not the §8.1 fallback
+    assert isinstance(p.weather_at(*KKP, datetime(2025, 10, 20, 16, tzinfo=timezone.utc)), S.Weather)
+    assert p.episode("nowhere") is None and p.replay_clock().year == 2025
+    assert len(p.features_near(*KKP, 2, ["construction"]).features) == 2
+    assert ("POST", "/api/ports/naqi_now") in seen
+    with pytest.raises(ports.PortError):
+        p.weather_normalised("kukatpally", "pm25", 24)          # not live → §8.1 fallback → A has no endpoint

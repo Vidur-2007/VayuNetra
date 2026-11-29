@@ -187,9 +187,8 @@ class StubPorts:
 
 
 # ---------- http adapter
-class HttpPorts:
-    """Maps each port onto A's §8.1 endpoints. Where §8.1 has no direct endpoint, it composes several calls
-    (documented per method and in docs/contract-notes/B.md)."""
+class Http81Ports:
+    """Fallback: maps each port onto A's §8.1 endpoints, composing several calls where §8.1 has no direct one."""
     mode = "http"
 
     def __init__(self, base_url: str | None = None, client: httpx.Client | None = None, timeout: float | None = None):
@@ -287,6 +286,96 @@ class HttpPorts:
     def replay_clock(self) -> datetime:
         st = self._get("/replay/state")
         return parse_dt(st["clock"]) if st.get("active") and st.get("clock") else datetime.now(timezone.utc)
+
+
+_RESULT_MODELS: dict[str, tuple[Any, bool]] = {
+    "naqi_now": (Naqi, False), "readings_near": (Reading, True), "series": (Reading, True),
+    "weather_at": (Weather, False), "wind_history": (Weather, True), "fires_near": (Fire, True),
+    "features_near": (FeatureCollection, False), "forecast": (Forecast, False), "episode": (Episode, False),
+    "hotspots": (Hotspot, True), "ward_series": (Reading, True), "weather_normalised": (ForecastPoint, True),
+}
+_MISSING = object()
+
+
+class HttpPorts(Http81Ports):
+    """A's dev API. Prefers A's additive `POST /api/ports/{name}` (runs exactly A's ports_impl function);
+    falls back to the §8.1 composition for functions A does not list as live."""
+
+    def __init__(self, base_url: str | None = None, client: httpx.Client | None = None, timeout: float | None = None):
+        super().__init__(base_url, client, timeout)
+        self._live: set[str] | None = None
+
+    def live_ports(self) -> set[str]:
+        if self._live is None:
+            try:
+                r = self.client.get(f"{self.base}/ports")
+                self._live = {p["name"] for p in r.json() if p.get("live")} if r.status_code == 200 else set()
+            except (httpx.HTTPError, ValueError, TypeError, KeyError):
+                self._live = set()
+        return self._live
+
+    def _port(self, name: str, **kwargs) -> Any:
+        if name not in self.live_ports():
+            return _MISSING
+        url = f"{self.base}/ports/{name}"
+        body = {k: (v.isoformat() if isinstance(v, datetime) else v) for k, v in kwargs.items()}
+        try:
+            r = self.client.post(url, json=body)
+        except httpx.HTTPError as e:
+            raise PortError(f"A unreachable at {url}: {type(e).__name__}") from e
+        if r.status_code >= 400:
+            raise PortError(f"A returned {r.status_code} for ports/{name}")
+        data = r.json() if r.content.strip() else None
+        if name == "replay_clock":
+            return parse_dt(data["now"])
+        model, many = _RESULT_MODELS[name]
+        if data is None:
+            return None
+        return [model.model_validate(x) for x in data] if many else model.model_validate(data)
+
+    def _via(self, name: str, fallback, **kwargs):
+        out = self._port(name, **kwargs)
+        return fallback(**kwargs) if out is _MISSING else out
+
+    def naqi_now(self, ward_id):
+        return self._via("naqi_now", super().naqi_now, ward_id=ward_id)
+
+    def readings_near(self, lat, lng, radius_km, hours):
+        return self._via("readings_near", super().readings_near, lat=lat, lng=lng, radius_km=radius_km, hours=hours)
+
+    def series(self, station_id, pollutant, hours):
+        return self._via("series", super().series, station_id=station_id, pollutant=pollutant, hours=hours)
+
+    def weather_at(self, lat, lng, at):
+        return self._via("weather_at", super().weather_at, lat=lat, lng=lng, at=at)
+
+    def wind_history(self, lat, lng, hours):
+        return self._via("wind_history", super().wind_history, lat=lat, lng=lng, hours=hours)
+
+    def fires_near(self, lat, lng, radius_km, hours):
+        return self._via("fires_near", super().fires_near, lat=lat, lng=lng, radius_km=radius_km, hours=hours)
+
+    def features_near(self, lat, lng, radius_km, kinds):
+        return self._via("features_near", super().features_near, lat=lat, lng=lng, radius_km=radius_km, kinds=kinds)
+
+    def forecast(self, kind, id, pollutant):
+        return self._via("forecast", super().forecast, kind=kind, id=id, pollutant=pollutant)
+
+    def episode(self, ward_id):
+        return self._via("episode", super().episode, ward_id=ward_id)
+
+    def hotspots(self):
+        return self._via("hotspots", super().hotspots)
+
+    def ward_series(self, ward_id, pollutant, hours):
+        return self._via("ward_series", super().ward_series, ward_id=ward_id, pollutant=pollutant, hours=hours)
+
+    def weather_normalised(self, ward_id, pollutant, hours):
+        return self._via("weather_normalised", super().weather_normalised, ward_id=ward_id, pollutant=pollutant,
+                         hours=hours)
+
+    def replay_clock(self):
+        return self._via("replay_clock", super().replay_clock)
 
 
 # ---------- inproc adapter (integration only)

@@ -10,15 +10,33 @@ from .base import ToolOutput, data_origin, evidence, tool
 @tool("get_readings", "Readings of all pollutants from stations within radius_km of a point over the last hours, "
                       "with per-pollutant latest, baseline and rise.")
 def get_readings(lat: float, lng: float, radius_km: float = 5.0, hours: int = 24) -> ToolOutput:
+    """Event signature first: per pollutant, stats come from the stations that rose (PM2.5 or PM10 ≥ 1.5×) when they
+    report it, else from all measuring stations, else from modelled grid cells (CAMS, ~45 km) as a last resort."""
     rows = ports.readings_near(lat, lng, radius_km, hours)
-    summary = R.pollutant_summary(rows)
+    measured = [r for r in rows if r.provenance.origin != "modelled"] or rows
+    by = R.series_by_station(measured)
+
+    def rise(st, p):
+        return R.station_stats(st[p])["rise"] if p in st else None
+
+    station_rise = {sid: rise(st, "pm25") for sid, st in by.items() if "pm25" in st}
+    rose = sorted(sid for sid, st in by.items() if max(rise(st, "pm25") or 0, rise(st, "pm10") or 0) >= R.RISE)
+    layers = [[r for r in measured if r.station_id in rose], measured, rows]
+    summary: dict = {}
+    for p in sorted({r.pollutant for r in rows}):
+        for layer in layers:
+            sub = [r for r in layer if r.pollutant == p]
+            if sub:
+                summary[p] = R.pollutant_summary(sub)[p]
+                break
+    ratio = R.pm_ratio(layers[0]) if rose else None
+    ratio = ratio if ratio is not None else R.pm_ratio(measured)
     stations = sorted({r.station_id for r in rows})
-    by = R.series_by_station(rows)
-    station_rise = {sid: R.station_stats(st["pm25"])["rise"] for sid, st in by.items() if "pm25" in st}
     simulated = sorted({r.station_id for r in rows if r.provenance.is_simulated})
     return ToolOutput({"lat": lat, "lng": lng, "radius_km": radius_km, "hours": hours, "stations": stations,
-                       "count": len(rows), "pollutants": summary, "pm25_pm10_ratio": R.pm_ratio(rows),
-                       "station_rise": station_rise, "simulated_stations": simulated,
+                       "count": len(rows), "pollutants": summary, "pm25_pm10_ratio": ratio,
+                       "station_rise": station_rise, "stations_rose": rose, "simulated_stations": simulated,
+                       "modelled_cells_excluded": len({r.station_id for r in rows}) - len(by) if measured is not rows else 0,
                        "providers": sorted({r.provenance.provider for r in rows}),
                        "origins": sorted({r.provenance.origin for r in rows}), "_readings": rows})
 
