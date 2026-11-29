@@ -144,6 +144,7 @@ Each part ran on its own with mocks until the parts were merged and integrated (
 12. [AI tools used](#12-ai-tools-used)
 13. [Limitations and future work](#13-limitations-and-future-work)
 14. [Repository structure](#14-repository-structure)
+15. [Future scope](#15-future-scope)
 
 ---
 
@@ -825,13 +826,7 @@ Hindi and Telugu text was drafted with AI help. All AI-generated code was review
 - **Demo sign-in only.** The authority app has no real accounts yet.
 - **Translations.** Hindi and Telugu were drafted with AI help and still need a full native-speaker review.
 
-**Next steps**
-
-- Field validation of attribution with the pollution control board, using real labelled events.
-- More ground and low-cost sensors, placed with the coverage planner that is already built (`/api/air/placement`).
-- Real authentication, and roles for departments.
-- More cities, and more Indian languages.
-- Hosting the backend so that the public site runs continuously.
+**What comes next** is in [section 15, Future scope](#15-future-scope).
 
 ---
 
@@ -891,6 +886,50 @@ VayuNetra/
 - **Regulations:** GRAP, NAAQS 2009, the Indian NAQI, NCAP and the WHO Air Quality Guidelines 2021.
 
 The full list of open-source packages is in the `package.json` files and `requirements.txt`.
+
+---
+
+## 15. Future scope
+
+**None of the features in this section is built yet.** They are the next steps, and the items marked **Roadmap** in our [feature catalogue](docs/vayunetra-feature-list.pdf).
+
+### Next steps
+
+| What | Why it matters |
+|---|---|
+| **Field-validate source attribution** with the Telangana Pollution Control Board, using real labelled events | Today the classifier is trained and tested on synthetic events. Real labels would show its field accuracy and let it be retrained. |
+| **Real sensors** to replace the simulated low-cost network, placed with the coverage planner that is already built (`/api/air/placement`) | More measured wards and fewer "Modelled" values. |
+| **Real logins and roles** for each department | Replaces the demo sign-in, so each department sees and acts on its own assignments. |
+| **More Indian languages**, with native-speaker review | Alerts reach more people in the language they read. |
+| **SMS and WhatsApp Business alerts** | Reach phones without the app. These need paid gateways, so today alerts are web push and WhatsApp share links. |
+| **Continuous hosting** of the backend | A public site that ingests and investigates around the clock. |
+
+### Better models
+
+- **Longer and wider forecasts:**
+  - 7-day and seasonal forecasts, once more history is collected;
+  - NO₂ and ozone forecasts alongside PM2.5 and PM10.
+- **Spatio-temporal deep learning:** graph neural networks across stations and wards, and the Temporal Fusion Transformer.
+- **Physics-aware models:** physics-informed ML, and hybrids with dispersion models such as HYSPLIT and WRF-Chem, to trace plumes more precisely.
+- **Adaptive control planning:** reinforcement learning to suggest when to start, scale up or stop actions as conditions change.
+
+### More data and sensing
+
+- **Satellite imagery:**
+  - Sentinel-5P NO₂ and SO₂ columns, processed with Google Earth Engine;
+  - vegetation cover (NDVI), urban expansion and construction-change detection.
+- **Computer vision on traffic cameras:** vehicle counting and classification with YOLO and SAM2, and idling detection, where camera access is granted.
+- **New signals:**
+  - power-cut data, to spot diesel-generator emissions;
+  - mobile sensors on buses, for street-level maps;
+  - quarry and mining sites.
+
+### Scale
+
+- **More cities:** the ward model and the free data feeds work for any Indian city. Cross-city learning and transfer learning would help new cities that have little history.
+- **Streaming at city scale:** an event stream such as Kafka for thousands of sensors.
+- **Federated learning:** cities could improve shared models without sharing raw data.
+- **Open data:** a public, read-only API for ward NAQI and forecasts.
 
 ---
 
