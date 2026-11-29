@@ -51,10 +51,21 @@ When a replay is active, any timestamp within 7 days of the replay clock (or wit
 
 Uses B as documented: `simulate` with `reductions` as fractions 0–1 per source (C's sliders), `optimise` (whose portfolio is stored on the investigation, so it can be approved), `approve {portfolio_id, note}`.
 
-**Requests to B (additive; C's mocks implement them, and hybrid falls back to mocks on 404):**
+**Requests to B (additive) — all four live on `feat/intel` 6cd93fd (2026-11-29). C calls them with no mock fallback in hybrid mode; C's mocks mirror them for mock mode only:**
 1. `GET /api/incidents/{id}/assignments` → `Assignment[]`. Incident Command lists assignments with deadlines; today the only way to get them is `POST …/assign`, which replaces them.
 2. `GET /api/reports?incident_id=` → `CitizenReport[]` for the reports linked to an incident. `?ids=` needs ids C does not have.
 3. `POST /api/incidents/{id}/reopen` → `Incident`. The spec asks Incident Command for close/reopen; B has close only.
-4. Optional: let `optimise` accept edited action assumptions (`actions_override: {id, effect_low, effect_high, cost_inr}[]`). Until then the Studio says plainly that the optimiser uses catalogue values and edits apply to the manual scenario.
+4. `optimise` accepts `actions_override: [{id, effect_low?, effect_high?, cost_inr?}]` for that request only; the portfolio id ends in `_edited`. The Studio sends the person's edits and labels such portfolios "uses your edited assumptions".
+   Reopen returns the furthest stage reached (`verifying` › `action_assigned` › `awaiting_approval` › `detected`); C's mock does the same.
 
 **Mock-only:** C's mock `simulate`/`optimise` compute from the hypotheses' contribution ranges and the catalogue (greedy). B computes the real scenarios. Closing an incident in mock mode creates a verification from the Bhogi template, retargeted and labelled mock.
+
+## C9 · hybrid mode against laptop 1 (log)
+
+Config: `apps/authority/.env.local` (git-ignored) with `VITE_API_MODE=hybrid`, `VITE_DATA_API=http://192.168.1.17:8000/api` and `VITE_INTEL_API=http://192.168.1.17:8001/api`.
+
+| When | Finding | Fix / owner |
+|---|---|---|
+| 2026-11-29 | Laptop 2 (192.168.29.122, gateway 192.168.29.1) cannot reach 192.168.1.17: ping and HTTP time out. The laptops are on different subnets, so not the same network. | Network setup, not code: both laptops must join the same Wi-Fi or hotspot. |
+| 2026-11-29 | B in `PORTS_MODE=http` uses A's live ward ids (`W` + GHMC number, e.g. `W059`). Only B's fixture incidents keep the short ids (`kukatpally`). | C needs no remap: ward names come from A's `/api/meta/wards`. A short fixture id shows as the raw id. |
+| 2026-11-29 | A has no Diwali replay yet. Live incidents come from A's `construction_synthetic` replay (ward `W059`). | The demo path runs on whichever incident B opens. The Diwali flow needs B in stub mode, or A's Diwali replay. |

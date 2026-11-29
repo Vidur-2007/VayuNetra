@@ -67,3 +67,12 @@ test('optimiser error is shown; picker when no incident is given', async ({ page
   await enter(page, './mitigation', { speed: 12 });
   await expect(page.getByTestId('mitigation-incidents')).toBeVisible({ timeout: 20_000 });
 });
+
+test('edited assumptions reach the optimiser (actions_override)', async ({ page }) => {
+  await enter(page, URL, { speed: 12 });
+  await expect(page.getByTestId('approval')).toContainText('Run the optimiser and choose a portfolio', { timeout: 40_000 });
+  await page.getByTestId('cost-act_burning_patrol').fill('5000');
+  await expect(page.getByTestId('optimiser-basis')).toContainText('1 edited assumption');
+  await page.getByTestId('run-optimiser').click();
+  await expect(page.getByTestId('portfolio-card').first()).toContainText('uses your edited assumptions');
+});

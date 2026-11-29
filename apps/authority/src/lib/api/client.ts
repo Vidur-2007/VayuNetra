@@ -135,6 +135,8 @@ export interface RequestOptions {
   signal?: AbortSignal;
   headers?: Record<string, string>;
   mode?: ApiMode;
+  /** Hybrid only: false = never fall back to mocks for this call (the real endpoint exists). */
+  fallback?: boolean;
 }
 
 export async function request<T>(service: Service, method: 'GET' | 'POST', path: string, opts: RequestOptions = {}): Promise<T> {
@@ -144,7 +146,7 @@ export async function request<T>(service: Service, method: 'GET' | 'POST', path:
   try {
     return await viaLive<T>(service, method, path, opts.query, opts.body, opts.signal, opts.headers);
   } catch (e) {
-    if ((e as Error)?.name === 'AbortError' || !shouldFallback(e)) throw e;
+    if ((e as Error)?.name === 'AbortError' || opts.fallback === false || !shouldFallback(e)) throw e;
     console.info('[mock-fallback]', service, path);
     useMockFallbacks.getState().record(`${service}:${path}`);
     return viaMock<T>(service, method, path, opts.query, opts.body, opts.signal);

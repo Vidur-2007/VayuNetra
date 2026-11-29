@@ -52,6 +52,12 @@ export interface WardNaqi {
 export type WindField = { header: Record<string, number | string>; data: number[] }[];
 export type IncidentDetail = Incident & { investigation?: Investigation };
 export type Objective = Portfolio['objective'];
+export interface ActionOverride {
+  id: string;
+  effect_low?: number;
+  effect_high?: number;
+  cost_inr?: number;
+}
 
 const A = 'data' as const;
 const B = 'intel' as const;
@@ -91,15 +97,17 @@ export const api = {
   dismiss: (id: string, reason: string) => request<Incident>(B, 'POST', `/incidents/${encodeURIComponent(id)}/dismiss`, { body: { reason } }),
   assign: (id: string, portfolio_id: string) => request<Assignment[]>(B, 'POST', `/incidents/${encodeURIComponent(id)}/assign`, { body: { portfolio_id } }),
   close: (id: string) => request<Incident>(B, 'POST', `/incidents/${encodeURIComponent(id)}/close`, { body: {} }),
-  // Additive, requested from B (docs/contract-notes/C.md); hybrid falls back to mocks on 404.
-  reopen: (id: string) => request<Incident>(B, 'POST', `/incidents/${encodeURIComponent(id)}/reopen`, { body: {} }),
-  assignments: (id: string, signal?: AbortSignal) => request<Assignment[]>(B, 'GET', `/incidents/${encodeURIComponent(id)}/assignments`, { signal }),
-  reportsForIncident: (incident_id: string, signal?: AbortSignal) => request<CitizenReport[]>(B, 'GET', '/reports', { query: { incident_id }, signal }),
+  // Additive B endpoints, live on feat/intel (6cd93fd): no mock fallback in hybrid mode.
+  reopen: (id: string) => request<Incident>(B, 'POST', `/incidents/${encodeURIComponent(id)}/reopen`, { body: {}, fallback: false }),
+  assignments: (id: string, signal?: AbortSignal) => request<Assignment[]>(B, 'GET', `/incidents/${encodeURIComponent(id)}/assignments`, { signal, fallback: false }),
+  reportsForIncident: (incident_id: string, signal?: AbortSignal) => request<CitizenReport[]>(B, 'GET', '/reports', { query: { incident_id }, signal, fallback: false }),
   investigation: (id: string, signal?: AbortSignal) => request<Investigation>(B, 'GET', `/investigations/${encodeURIComponent(id)}`, { signal }),
   actions: (signal?: AbortSignal) => request<Action[]>(B, 'GET', '/mitigation/actions', { signal }),
   /** `reductions` are fractions 0–1 per source; B's additive `action_ids` simulates catalogue actions instead. */
   simulate: (body: { incident_id: string; reductions?: Partial<Record<SourceCategory, number>>; action_ids?: string[] }) => request<ScenarioResult>(B, 'POST', '/mitigation/simulate', { body }),
-  optimise: (body: { incident_id: string; budget_inr: number; max_lead_time_h: number; objective: Objective }) => request<Portfolio>(B, 'POST', '/mitigation/optimise', { body }),
+  /** `actions_override` (B, additive): edited assumptions for this request only; the portfolio id then ends in `_edited`. */
+  optimise: (body: { incident_id: string; budget_inr: number; max_lead_time_h: number; objective: Objective; actions_override?: ActionOverride[] }) =>
+    request<Portfolio>(B, 'POST', '/mitigation/optimise', { body, fallback: body.actions_override?.length ? false : undefined }),
   verification: (incidentId: string, signal?: AbortSignal) => request<Verification>(B, 'GET', `/verification/${encodeURIComponent(incidentId)}`, { signal }),
   alerts: (q: { ward_id?: string; audience?: Alert['audience'] } = {}, signal?: AbortSignal) => request<Alert[]>(B, 'GET', '/alerts', { query: q, signal }),
   createAlert: (body: { ward_id: string; kind: Alert['kind']; severity: Alert['severity']; message_en: string }) =>

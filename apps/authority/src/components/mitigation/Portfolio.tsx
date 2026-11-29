@@ -36,6 +36,7 @@ export function PortfolioCard({
         <h3 className="text-[16px] font-semibold">{label}</h3>
         <span className="text-text-2 text-[12px]">
           {p.method === 'lp' ? 'Linear programme' : 'Greedy'} · {objectiveLabel(p.objective)}
+          {p.id.endsWith('_edited') && ' · uses your edited assumptions'}
         </span>
       </div>
       <p className="mt-2 text-[14px]">

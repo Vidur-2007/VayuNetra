@@ -219,12 +219,19 @@ on('intel', 'POST', '/incidents/:id/close', async ({ params }) => {
   }
   return setIncident(s, inc.id, { status: 'closed' });
 });
-// Additive (requested from B in docs/contract-notes/C.md): reopen, read assignments.
+// B's additive endpoints (feat/intel 6cd93fd), mirrored for mock mode: reopen, read assignments.
 on('intel', 'POST', '/incidents/:id/reopen', async ({ params }) => {
   const { s, inc } = await findIncident(params[0]);
-  if (inc.status !== 'closed' && inc.status !== 'dismissed') throw new MockHttpError(409, 'incident_not_closed', 'incident is open');
-  const approved = s.assignments.some((a) => a.incident_id === inc.id);
-  return setIncident(s, inc.id, { status: approved ? 'action_assigned' : 'awaiting_approval' });
+  if (inc.status !== 'closed' && inc.status !== 'dismissed') throw new MockHttpError(409, 'not_closed', 'incident is not closed or dismissed');
+  // Like B: back to the furthest stage its work reached.
+  const status = s.verifications.some((v) => v.incident_id === inc.id)
+    ? 'verifying'
+    : s.assignments.some((a) => a.incident_id === inc.id)
+      ? 'action_assigned'
+      : inc.investigation_id
+        ? 'awaiting_approval'
+        : 'detected';
+  return setIncident(s, inc.id, { status });
 });
 on('intel', 'GET', '/incidents/:id/assignments', async ({ params }) => {
   const { s, inc } = await findIncident(params[0]);
@@ -388,10 +395,18 @@ async function optimise(body: Record<string, unknown>): Promise<Portfolio> {
   const inc = s.incidents.find((i) => i.id === incidentId);
   const inv = s.full.get(inc?.investigation_id ?? 'inv_diwali_kkp');
   if (!inv) throw notFound('investigation');
-  const catalogue = await fixture<Action[]>('b_actions');
+  // B's actions_override: edits apply to this request only; unknown ids or low > high → 422.
+  const overrides = (Array.isArray(body.actions_override) ? body.actions_override : []) as { id: string; effect_low?: number; effect_high?: number; cost_inr?: number }[];
+  const base = await fixture<Action[]>('b_actions');
+  for (const o of overrides) {
+    const a = base.find((x) => x.id === o.id);
+    if (!a) throw new MockHttpError(422, 'validation_error', `unknown action ${o.id}`);
+    if ((o.effect_low ?? a.effect_low) > (o.effect_high ?? a.effect_high)) throw new MockHttpError(422, 'validation_error', `effect_low > effect_high for ${o.id}`);
+  }
+  const catalogue = base.map((a) => ({ ...a, ...overrides.find((o) => o.id === a.id), id: a.id }));
   // The recorded LP portfolios (with greedy comparison) answer their own budgets exactly.
   const exact = inv.portfolios?.find((p) => p.budget_inr === budget && p.objective === objective && p.method === 'lp' && p.id.startsWith('pf_diwali'));
-  if (exact && maxLead >= Math.max(...exact.actions.map((id) => catalogue.find((a) => a.id === id)?.lead_time_h ?? 0))) return exact;
+  if (!overrides.length && exact && maxLead >= Math.max(...exact.actions.map((id) => catalogue.find((a) => a.id === id)?.lead_time_h ?? 0))) return exact;
   const pool = catalogue.filter((a) => a.lead_time_h <= maxLead && a.cost_inr <= budget);
   const chosen: Action[] = [];
   let cost = 0;
@@ -411,13 +426,17 @@ async function optimise(body: Record<string, unknown>): Promise<Portfolio> {
   }
   if (!chosen.length) throw new MockHttpError(422, 'infeasible', 'No action fits this budget and lead time.');
   const pf: Portfolio = {
-    id: `pf_mock_${incidentId}_${budget}_${maxLead}_${objective}`,
+    id: `pf_mock_${incidentId}_${budget}_${maxLead}_${objective}${overrides.length ? '_edited' : ''}`,
     incident_id: incidentId,
     budget_inr: budget,
     objective,
     actions: chosen.map((a) => a.id),
     total_cost_inr: cost,
-    scenario: scenarioFor(s, incidentId, chosen),
+    scenario: (() => {
+      const sc = scenarioFor(s, incidentId, chosen);
+      if (overrides.length) sc.assumptions = [...sc.assumptions, `Edited for this run: ${overrides.map((o) => o.id).join(', ')}.`];
+      return sc;
+    })(),
     method: 'greedy',
   };
   // Like B: the portfolio is stored on the investigation so it can be approved or assigned.

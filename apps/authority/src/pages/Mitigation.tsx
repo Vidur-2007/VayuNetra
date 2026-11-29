@@ -104,7 +104,16 @@ function Studio({ id }: { id: string }) {
 
   const optimise = useMutation({
     mutationFn: (which: 'a' | 'b') =>
-      api.optimise({ incident_id: id, budget_inr: which === 'a' ? budget : budgetB, max_lead_time_h: lead, objective: which === 'a' ? objective : objectiveB }).then((p) => ({ which, p })),
+      api
+        .optimise({
+          incident_id: id,
+          budget_inr: which === 'a' ? budget : budgetB,
+          max_lead_time_h: lead,
+          objective: which === 'a' ? objective : objectiveB,
+          // The person's edited assumptions apply to this run only (B: actions_override).
+          ...(Object.keys(edits).length ? { actions_override: Object.entries(edits).map(([aid, e]) => ({ id: aid, ...e })) } : {}),
+        })
+        .then((p) => ({ which, p })),
     onSuccess: ({ which, p }) => {
       if (which === 'a') setPA(p);
       else setPB(p);
@@ -233,7 +242,11 @@ function Studio({ id }: { id: string }) {
             <Button variant="secondary" onClick={() => optimise.mutate('a')} disabled={optimise.isPending || budget <= 0} data-testid="run-optimiser">
               {optimise.isPending && optimise.variables === 'a' ? 'Optimising…' : 'Run optimiser'}
             </Button>
-            <p className="text-text-2 basis-full text-[12px]">The optimiser uses the catalogue's assumptions. Your edits below change the manual scenario and its cost.</p>
+            <p className="text-text-2 basis-full text-[12px]" data-testid="optimiser-basis">
+              {Object.keys(edits).length
+                ? `The optimiser uses your ${Object.keys(edits).length} edited assumption${Object.keys(edits).length === 1 ? '' : 's'} for this run; the catalogue itself is unchanged.`
+                : 'The optimiser uses the catalogue assumptions. Edit any action below and the next run uses your values.'}
+            </p>
             {optimise.isError && (
               <p role="alert" className="bg-surface-2 basis-full rounded-[6px] px-3 py-2 text-[13px]" data-testid="optimiser-error">
                 {errorMessage(optimise.error)}
