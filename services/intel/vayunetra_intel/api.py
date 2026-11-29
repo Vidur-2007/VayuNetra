@@ -295,16 +295,20 @@ def list_reports(ids: str | None = None):
 # ---------- assistant, brief, metrics
 @router.post("/assistant/ask")
 async def ask(body: S.AskRequest):
-    """SSE: `data: {"delta": "..."}` … then `data: {"done": true, "citations": [...], "tools_used": [...]}`."""
-    ans = store.assistant.get(body.lang) or store.assistant["en"]
+    """SSE: `data: {"delta": "..."}` … then `data: {"done": true, "citations": [...], "tools_used": [...]}`.
+    B16: tools chosen by the LLM (validated) or keyword routing; numbers only from tool results."""
+    from starlette.concurrency import run_in_threadpool
+    from .agents.assistant import answer
+    res = await run_in_threadpool(answer, body.question, body.lang, body.ward_id, store)
 
     async def gen():
-        words = ans["answer"].split(" ")
+        words = res["answer"].split(" ")
         for i in range(0, len(words), 4):
             chunk = " ".join(words[i:i + 4]) + (" " if i + 4 < len(words) else "")
             yield format_event({"delta": chunk})
             await asyncio.sleep(0.03)
-        yield format_event({"done": True, "citations": ans["citations"], "tools_used": ans["tools_used"]})
+        yield format_event({"done": True, "citations": res["citations"], "tools_used": res["tools_used"],
+                            "ward_id": res["ward_id"], "answer_source": res["answer_source"]})
 
     return _sse(gen())
 

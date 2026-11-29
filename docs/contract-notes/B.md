@@ -76,6 +76,7 @@ The `verifier_decision` step output is `{ok, sufficient, problems[], rejected[{s
 ## Additive details
 
 - `POST /api/alerts` needs the header **`X-VayuNetra-Role: authority`** (demo role, no real auth); otherwise `403 forbidden`. B translates `message_en` into hi/te.
+- **Assistant (B16):** the final SSE message is `{done: true, citations: [{id, kind: "tool"|"evidence"|"regulation", title, url?}], tools_used: string[], ward_id, answer_source: "llm"|"deterministic"}`. The answer text cites tool and evidence ids in square brackets, e.g. `[get_naqi] [ev_sig_ratio]`, and those ids match `citations[].id`.
 - `POST /api/reports` is multipart: `kind`, `lat`, `lng`, `lang`, `consent` (must be `true`, otherwise `422 consent_required`), optional `text` and `photo` (≤ 8 MB).
 - **Web push (B13):** `GET /api/push/vapid-public-key` → `{public_key}` (additive) is the `applicationServerKey`. `POST /api/push/subscribe` takes the browser `PushSubscription` JSON plus optional `ward_id` and `lang` (`en`/`hi`/`te`). `keys.p256dh` and `keys.auth` are required. The decrypted push payload is `{title, body, lang, alert_id, ward_id, severity, url}`, with `body` in the subscriber's language. In the service worker, show `title` and `body`, and open `url` on click.
 - Table `reports` (approved plans + daily briefs) is in `1001_intel.sql` alongside the §9.1 list.
