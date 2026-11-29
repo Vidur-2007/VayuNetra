@@ -22,3 +22,10 @@ export function useAgeNow(iso?: string, origin?: Origin): number | undefined {
 
 /** Back-compat: origin-only variant. */
 export const useNowFor = (origin?: Origin) => useAgeNow(undefined, origin);
+
+/** Non-hook form of the window rule: the replay clock if `iso` lies within 7 days of it, else undefined. */
+export function replayRef(iso: string | undefined, replayNow: number | undefined): number | undefined {
+  if (replayNow === undefined || !iso) return undefined;
+  const t = Date.parse(iso);
+  return !Number.isNaN(t) && Math.abs(t - replayNow) < WINDOW_MS ? replayNow : undefined;
+}

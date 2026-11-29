@@ -19,6 +19,9 @@ export const queryClient = new QueryClient({
   },
 });
 
+/** Phones get toasts at the bottom so they never cover a page or drawer header. */
+const NARROW = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
+
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
@@ -27,8 +30,8 @@ export function Providers({ children }: { children: ReactNode }) {
           {children}
           <Toaster
             theme="dark"
-            position="top-right"
-            offset={{ top: 64, right: 16 }}
+            position={NARROW ? 'bottom-center' : 'top-right'}
+            offset={NARROW ? { bottom: 56 } : { top: 64, right: 16 }}
             toastOptions={{
               style: { background: 'var(--surface-2)', color: 'var(--text)', border: 'none', borderRadius: 10, fontFamily: 'var(--font-body)' },
             }}

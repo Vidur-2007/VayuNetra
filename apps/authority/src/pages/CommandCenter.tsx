@@ -19,7 +19,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { AGENTS, reduceSteps } from '@/lib/agentGraph';
 import { api, qk, streams } from '@/lib/api/endpoints';
 import { useIncident, useInvestigation, useWardName } from '@/lib/api/hooks';
-import { useReplayNow } from '@/lib/clock';
+import { replayRef, useReplayNow } from '@/lib/clock';
 import { ageLabel, fmt, fmtTime, humanize } from '@/lib/format';
 import { useEventStream, useStreamStatus } from '@/lib/live/useEventStream';
 import { POLLUTANT_LABEL } from '@/lib/naqi';
@@ -113,7 +113,7 @@ export default function CommandCenter() {
             <span aria-hidden>·</span>
             <OriginBadge origin={inc.is_replay ? 'replay' : 'observed'} />
             <span aria-hidden>·</span>
-            <span>detected {ageLabel(inc.detected_at, inc.is_replay ? replayNow : undefined)}</span>
+            <span>detected {ageLabel(inc.detected_at, replayRef(inc.detected_at, replayNow))}</span>
             <span aria-hidden>·</span>
             <span>{humanize(inc.severity)}</span>
           </p>

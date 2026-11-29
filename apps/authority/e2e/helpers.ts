@@ -42,3 +42,14 @@ export async function openDrawerFrom(page: Page, marker: import('@playwright/tes
   }).toPass({ timeout: 15_000 });
   return page.getByTestId('map-drawer');
 }
+
+/** Run the demo path up to approval: wait for the run, optimise at ₹3 lakh, choose, approve. */
+export async function approveDiwali(page: Page) {
+  await enter(page, './mitigation/inc_diwali_kkp', { speed: 12 });
+  await expect(page.getByTestId('approval')).toContainText('Run the optimiser and choose a portfolio', { timeout: 40_000 });
+  await page.getByTestId('run-optimiser').click();
+  await page.getByTestId('choose-portfolio').first().click();
+  await page.getByTestId('approve-assign').click();
+  await expect(page).toHaveURL(/incident\/inc_diwali_kkp/);
+  await expect(page.getByTestId('report-panel')).toBeVisible({ timeout: 30_000 });
+}
