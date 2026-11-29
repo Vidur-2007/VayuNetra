@@ -262,24 +262,41 @@ async def create_report(kind: str = Form(...), lat: float = Form(..., ge=-90, le
                         lng: float = Form(..., ge=-180, le=180), lang: S.Lang = Form("en"),
                         consent: bool = Form(False), text: str | None = Form(None),
                         photo: UploadFile | None = File(None)):
+    """B17: consent required; photo EXIF-stripped and stored; vision label; duplicates (≤ 300 m, ≤ 2 h); linked to
+    an open incident ≤ 2 km."""
+    from starlette.concurrency import run_in_threadpool
+    from . import reports
     if not consent:
         raise err(422, "consent_required", "Consent is required to submit a report")
     if kind not in ("burning", "dust", "smoke", "other"):
         raise err(422, "validation_error", "kind must be burning, dust, smoke or other")
+    data = None
     if photo is not None:
         data = await photo.read(MAX_PHOTO_BYTES + 1)
         if len(data) > MAX_PHOTO_BYTES:
             raise err(413, "photo_too_large", "Photo must be 8 MB or smaller")
-        # B17: EXIF strip, Supabase storage upload, Gemini vision label. Stub keeps no photo.
-    rep = {"id": f"rpt_{uuid.uuid4().hex[:10]}", "kind": kind, "lat": lat, "lng": lng, "lang": lang,
-           "created_at": now_iso(), "status": "received"}
-    if text:
-        rep["text"] = text[:1000]
-    inc = store.link_report(lat, lng)
-    if inc:
-        rep.update(status="linked", incident_id=inc["id"])
-    store.reports[rep["id"]] = rep
+        data = data or None
+    try:
+        rep = await run_in_threadpool(reports.create, store, kind=kind, lat=lat, lng=lng, lang=lang, text=text,
+                                      photo=data)
+    except reports.BadImage:
+        raise err(422, "bad_image", "The photo could not be read as an image")
+    if rep.get("incident_id") and rep["status"] == "linked":
+        inc = store.incidents.get(rep["incident_id"])
+        if inc:
+            intel_bus.publish("incident_updated", dict(inc))
     return out(S.CitizenReport, rep, status=201)
+
+
+@router.get("/reports/{report_id}/photo")
+def report_photo(report_id: str):
+    """Additive: locally stored, EXIF-free report photo (when Supabase Storage is not configured)."""
+    from fastapi.responses import FileResponse
+    from .reports import UPLOAD_DIR
+    path = UPLOAD_DIR / f"{report_id}.jpg"
+    if report_id not in store.reports or not path.exists():
+        raise not_found("report photo", report_id)
+    return FileResponse(path, media_type="image/jpeg")
 
 
 @router.get("/reports")

@@ -20,7 +20,7 @@ SPEC_8_2 = {
     ("POST", "/api/assistant/ask"), ("GET", "/api/brief/today"), ("GET", "/api/intel/metrics"),
     ("GET", "/api/intel/stream"), ("POST", "/api/intel/dev/inject-event"),
 }
-ADDITIVE = {("GET", "/api/push/vapid-public-key")}          # logged in docs/contract-notes/B.md
+ADDITIVE = {("GET", "/api/push/vapid-public-key"), ("GET", "/api/reports/{report_id}/photo")}          # logged in docs/contract-notes/B.md
 
 API_FIXTURES = {
     "incidents": (S.Incident, True), "investigations": (S.Investigation, True), "actions": (S.Action, True),

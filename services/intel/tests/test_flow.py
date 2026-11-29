@@ -110,12 +110,22 @@ def test_create_alert_requires_authority_and_translates(client):
     assert a.message.en == body["message_en"] and a.message.te.startswith("గాలి నాణ్యత")
 
 
-def test_reports_need_consent_and_link_to_open_incident(client):
+def _jpeg():
+    import io
+    from PIL import Image
+    b = io.BytesIO()
+    Image.new("RGB", (8, 8), (120, 120, 120)).save(b, "JPEG")
+    return b.getvalue()
+
+
+def test_reports_need_consent_and_link_to_open_incident(client, tmp_path, monkeypatch):
+    from vayunetra_intel import reports
+    monkeypatch.setattr(reports, "UPLOAD_DIR", tmp_path)
     form = {"kind": "smoke", "lat": "17.4851", "lng": "78.4140", "lang": "te", "text": "పొగ"}
     r = client.post("/api/reports", data=form)
     assert r.status_code == 422 and r.json()["error"]["code"] == "consent_required"
     r = client.post("/api/reports", data={**form, "consent": "true"},
-                    files={"photo": ("p.jpg", b"\xff\xd8\xff fake", "image/jpeg")})
+                    files={"photo": ("p.jpg", _jpeg(), "image/jpeg")})
     rep = r.json()
     assert r.status_code == 201 and rep["status"] == "linked" and rep["incident_id"] == "inc_diwali_kkp"
     assert client.get(f"/api/reports?ids={rep['id']}").json()[0]["id"] == rep["id"]

@@ -151,6 +151,16 @@ push_subscriptions = Table(
     Column("ward_id", Text), Column("lang", Text), Column("created_at", TS, server_default=func.now()),
 )
 
+citizen_reports = Table(
+    "citizen_reports", metadata,
+    Column("id", Text, primary_key=True), Column("kind", Text, nullable=False),
+    Column("lat", Float, nullable=False), Column("lng", Float, nullable=False),
+    Column("photo_url", Text), Column("photo_sha256", Text), Column("text", Text), Column("lang", Text, nullable=False),
+    Column("created_at", TS, nullable=False), Column("status", Text, nullable=False), Column("incident_id", Text),
+    Column("vision_label", Text), Column("vision_confidence", Float), Column("duplicate_of", Text),
+    Column("consent", Boolean, nullable=False),
+)
+
 reports = Table(
     "reports", metadata,
     Column("id", Text, primary_key=True), Column("incident_id", Text, nullable=False),

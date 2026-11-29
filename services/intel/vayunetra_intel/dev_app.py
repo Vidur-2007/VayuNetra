@@ -30,6 +30,8 @@ def _load_persisted():
     from .persist import load_all
     from .store import store
     n = load_all(store)
+    from .reports import load as load_reports
+    load_reports(store)
     logging.getLogger("vayunetra.intel").info("loaded %d persisted incident(s)", n)
 
 

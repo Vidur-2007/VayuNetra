@@ -11,6 +11,7 @@ numpy>=1.26
 xgboost>=2.0
 pulp>=2.8
 pywebpush>=2.0
+Pillow>=10.3
 langgraph>=1.0
 langgraph-checkpoint-postgres>=2.0
 pytest>=8
