@@ -20,6 +20,7 @@ SPEC_8_2 = {
     ("POST", "/api/assistant/ask"), ("GET", "/api/brief/today"), ("GET", "/api/intel/metrics"),
     ("GET", "/api/intel/stream"), ("POST", "/api/intel/dev/inject-event"),
 }
+ADDITIVE = {("GET", "/api/push/vapid-public-key")}          # logged in docs/contract-notes/B.md
 
 API_FIXTURES = {
     "incidents": (S.Incident, True), "investigations": (S.Investigation, True), "actions": (S.Action, True),
@@ -41,7 +42,7 @@ def _load(group, name):
 
 def test_router_covers_exactly_master_8_2():
     routes = {(m, r.path) for r in router.routes for m in r.methods}
-    assert routes == SPEC_8_2
+    assert routes == SPEC_8_2 | ADDITIVE
 
 
 @pytest.mark.parametrize("name", sorted(API_FIXTURES))

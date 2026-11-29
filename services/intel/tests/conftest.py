@@ -12,6 +12,16 @@ os.environ.update(
 )
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+
+def _test_vapid_pem() -> str:
+    from py_vapid import Vapid02
+    v = Vapid02()
+    v.generate_keys()
+    return v.private_pem().decode()
+
+
+os.environ["VAPID_PRIVATE_KEY"] = _test_vapid_pem()          # never touch services/intel/.local in tests
+
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 

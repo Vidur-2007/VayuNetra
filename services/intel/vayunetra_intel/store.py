@@ -59,6 +59,7 @@ class StubStore:
             self.event_stations: dict[str, list[str]] = {}     # incident id -> station ids of its events
             self.event_ids: dict[str, list[str]] = {}          # incident id -> PollutionEvent ids merged into it
             self.graph_assignments: dict[str, list[dict]] = {}  # investigation id -> reporter's assignments
+            self.last_push: dict[str, dict] = {}               # alert id -> web push result
 
     # ---------- runs
     def _rewrite(self, obj: Any, inc_id: str, inv_id: str) -> Any:
@@ -168,6 +169,8 @@ class StubStore:
                      "message": report["alerts"], "created_at": now_iso(), "incident_id": inc["id"]}
             self.alerts.append(alert)
             intel_bus.publish("alert_created", alert)
+            from . import push
+            self.last_push[alert["id"]] = push.send_alert(alert).as_dict()      # B13: push on approval
         intel_bus.publish("incident_updated", dict(inc))
 
     def _assign(self, inc: dict, pf: dict) -> list[dict]:

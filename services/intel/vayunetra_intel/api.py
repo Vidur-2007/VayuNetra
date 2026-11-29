@@ -219,14 +219,26 @@ def create_alert(body: S.AlertCreateRequest, role: str | None = Header(None, ali
              "created_at": now_iso()}
     store.alerts.append(alert)
     intel_bus.publish("alert_created", alert)
+    from . import push
+    store.last_push[alert["id"]] = push.send_alert(alert).as_dict()
     return out(S.Alert, alert, status=201)
 
 
 @router.post("/push/subscribe", status_code=204)
 def push_subscribe(body: S.PushSubscription):
-    if not any(s.get("endpoint") == body.endpoint for s in store.push_subscriptions):
-        store.push_subscriptions.append(body.model_dump())
+    """Browser PushSubscription JSON; optional `ward_id` and `lang` (en/hi/te) choose which alerts and language."""
+    from . import push
+    if not (body.keys or {}).get("p256dh") or not (body.keys or {}).get("auth"):
+        raise err(422, "validation_error", "subscription keys p256dh and auth are required")
+    push.subscribe(body.model_dump())
     return Response(status_code=204)
+
+
+@router.get("/push/vapid-public-key")
+def push_public_key():
+    """Additive: the VAPID public key for `pushManager.subscribe({applicationServerKey})`."""
+    from . import push
+    return {"public_key": push.public_key()}
 
 
 # ---------- citizen reports

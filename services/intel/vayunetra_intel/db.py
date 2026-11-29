@@ -145,6 +145,12 @@ assignments = Table(
     Column("created_at", TS, server_default=func.now()),
 )
 
+push_subscriptions = Table(
+    "push_subscriptions", metadata,
+    Column("endpoint", Text, primary_key=True), Column("p256dh", Text), Column("auth", Text),
+    Column("ward_id", Text), Column("lang", Text), Column("created_at", TS, server_default=func.now()),
+)
+
 reports = Table(
     "reports", metadata,
     Column("id", Text, primary_key=True), Column("incident_id", Text, nullable=False),
