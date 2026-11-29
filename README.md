@@ -8,7 +8,7 @@
 
 **AI NEXTGEN Hackathon 2026 · AI-powered smart air-pollution monitoring, root-cause identification and mitigation**
 
-[**▶ Demo video (5 min)**](docs/VayuNetra_final.mp4) · [**How the AI works**](#4-how-the-ai-works) · [**Measured results**](#5-our-models-and-results) · [**Screenshots**](#8-screenshots) · [**Run it**](#9-run-it-locally) · [**5-minute demo**](#10-demo-walkthrough) · [**Presentation (PDF, 15 slides)**](docs/vayunetra-presentation.pdf) · [**Full feature list (PDF, 345 features)**](docs/vayunetra-feature-list.pdf) · [**Master spec**](docs/specs/00-MASTER-SPEC.md)
+[**▶ Demo video (5 min)**](docs/VayuNetra_final.mp4) ([Drive](https://drive.google.com/file/d/1kL_nHCt3sykEpZi9-H30Z5EcvzaIEuXE/view?usp=sharing)) · [**How the AI works**](#4-how-the-ai-works) · [**Measured results**](#5-our-models-and-results) · [**Screenshots**](#8-screenshots) · [**Run it**](#9-run-it-locally) · [**5-minute demo**](#10-demo-walkthrough) · [**Presentation (PDF, 15 slides)**](docs/vayunetra-presentation.pdf) ([Drive](https://drive.google.com/file/d/1-lGQ947y4EAbPNPMPFHA4SEVxoZRxAZg/view?usp=sharing)) · [**Full feature list (PDF, 345 features)**](docs/vayunetra-feature-list.pdf) · [**Master spec**](docs/specs/00-MASTER-SPEC.md)
 
 ![Python](https://img.shields.io/badge/Backend-Python%203.11%20·%20FastAPI-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/Agents-LangGraph-1C3C3C)
@@ -30,13 +30,13 @@ _The landing page with live data: the worst ward right now, its pollutants, and 
 ## Deliverables
 
 > [!IMPORTANT]
-> **AI NextGen Hackathon 2026 deliverables.** Start with the video and the slides.
+> **AI NextGen Hackathon 2026 deliverables.** Start with the video and the slides. If a file does not open on GitHub, use the Google Drive copy (same file, public).
 >
-> | | Deliverable | What it is | Open it |
-> |---|---|---|---|
-> | 🎬 | **Demo video** | VayuNetra in 5 minutes | [**▶ Watch the video (MP4, 5:00)**](docs/VayuNetra_final.mp4) |
-> | 📊 | **Presentation (PPT)** | The problem, our approach, the models, the measured results, the impact | [**Open the slides (PDF, 15 slides)**](docs/vayunetra-presentation.pdf) |
-> | 💻 | **Source code** | This repository: both apps, the backend, the models, the tests | [**github.com/Vidur-2007/VayuNetra**](https://github.com/Vidur-2007/VayuNetra) |
+> | | Deliverable | What it is | Open it | Backup copy |
+> |---|---|---|---|---|
+> | 🎬 | **Demo video** | VayuNetra in 5 minutes | [**▶ Watch the video (MP4, 5:00)**](docs/VayuNetra_final.mp4) | [Google Drive](https://drive.google.com/file/d/1kL_nHCt3sykEpZi9-H30Z5EcvzaIEuXE/view?usp=sharing) |
+> | 📊 | **Presentation (PPT)** | The problem, our approach, the models, the measured results, the impact | [**Open the slides (PDF, 15 slides)**](docs/vayunetra-presentation.pdf) | [Google Drive](https://drive.google.com/file/d/1-lGQ947y4EAbPNPMPFHA4SEVxoZRxAZg/view?usp=sharing) |
+> | 💻 | **Source code** | This repository: both apps, the backend, the models, the tests | [**github.com/Vidur-2007/VayuNetra**](https://github.com/Vidur-2007/VayuNetra) | – |
 
 ---
 
@@ -657,7 +657,7 @@ npm run test:e2e -w apps/authority    # authority app end to end (mock mode)
 
 ## 10. Demo walkthrough
 
-**Watch first:** the [**5-minute demo video**](docs/VayuNetra_final.mp4) walks through VayuNetra.
+**Watch first:** the [**5-minute demo video**](docs/VayuNetra_final.mp4) walks through VayuNetra (also on [Google Drive](https://drive.google.com/file/d/1kL_nHCt3sykEpZi9-H30Z5EcvzaIEuXE/view?usp=sharing)).
 
 The demo runs in **replay mode**, so it never depends on live APIs or live LLMs. To reset to a cold start:
 
