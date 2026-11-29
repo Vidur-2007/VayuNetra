@@ -1,0 +1,11 @@
+{"delay_ms":650,"step":{"seq":1,"agent":"supervisor","kind":"step_started","at":"2026-01-14T01:30:05.270Z"}}
+{"delay_ms":650,"step":{"seq":2,"agent":"data_agent","kind":"step_started","at":"2026-01-14T01:30:05.540Z"}}
+{"delay_ms":550,"step":{"seq":3,"agent":"data_agent","kind":"tool_called","at":"2026-01-14T01:30:05.810Z","tool":"get_readings","input":{"lat":17.4534,"lng":78.5287,"radius_km":5,"hours":6}}}
+{"delay_ms":450,"step":{"seq":4,"agent":"data_agent","kind":"tool_result","at":"2026-01-14T01:30:06.007Z","tool":"get_readings","output":{"readings":72,"stations":2},"ms":77,"ok":true}}
+{"delay_ms":650,"step":{"seq":5,"agent":"sensor_validation","kind":"step_started","at":"2026-01-14T01:30:06.277Z"}}
+{"delay_ms":1100,"step":{"seq":6,"agent":"sensor_validation","kind":"finding","at":"2026-01-14T01:30:06.547Z","output":{"real_event":true}}}
+{"delay_ms":1600,"step":{"seq":7,"agent":"source_attribution","kind":"hypothesis_ranked","at":"2026-01-14T01:30:06.817Z","output":{"leading":"biomass_burning"}}}
+{"delay_ms":1300,"step":{"seq":8,"agent":"verifier","kind":"verifier_decision","at":"2026-01-14T01:30:07.087Z","output":{"ok":true,"loops":0}}}
+{"delay_ms":900,"step":{"seq":9,"agent":"human_approval","kind":"awaiting_approval","at":"2026-01-14T01:30:07.357Z"}}
+{"delay_ms":1200,"step":{"seq":10,"agent":"reporter","kind":"report_ready","at":"2026-01-14T01:30:07.627Z","output":{"report_id":"rep_bhogi_mkg"}}}
+{"delay_ms":600,"step":{"seq":11,"agent":"supervisor","kind":"run_finished","at":"2026-01-14T01:30:07.897Z"}}
