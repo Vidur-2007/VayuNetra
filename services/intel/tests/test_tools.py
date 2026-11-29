@@ -103,11 +103,11 @@ def test_forecast_episode_hotspots():
 
 def test_search_regulations_cites_title_and_url():
     out = call("search_regulations", query="PM2.5 24-hour standard limit")
-    assert out.data["hits"][0]["id"] == "naaqs_pm"
+    assert out.data["hits"][0]["doc_id"] == "naaqs_2009"
     assert all(c["url"].startswith("https://") for c in out.data["citations"])
     assert "60 µg/m³" in out.evidence[0].summary
-    assert call("search_regulations", query="GRAP stage construction dust").data["hits"][0]["id"] == "grap_stages"
-    assert call("search_regulations", query="zzz").data["hits"] == []
+    assert call("search_regulations", query="GRAP stage construction dust").data["hits"][0]["doc_id"] == "grap"
+    assert call("search_regulations", query="zzzq").data["hits"] == []
 
 
 @pytest.mark.parametrize("dt,expected", [("2025-10-20T16:30:00+00:00", "Diwali"), ("2026-01-14T01:30:00+00:00", "Bhogi"),
