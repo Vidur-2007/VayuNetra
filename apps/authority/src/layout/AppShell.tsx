@@ -1,10 +1,11 @@
 // Authority shell (C0.6): left nav, top bar, Ctrl/⌘K palette, live feeds, mock badge.
-import { Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatedOutlet } from '@/app/AnimatedOutlet';
-import { LoadingState } from '@/components/StateViews';
+import { LoadingState, StaleBanner } from '@/components/StateViews';
+import { useStreamStatus } from '@/lib/live/useEventStream';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
-import { CommandPalette } from './CommandPalette';
+const CommandPalette = lazy(() => import('./CommandPalette').then((m) => ({ default: m.CommandPalette })));
 import { LiveFeeds } from './LiveFeeds';
 import { MockBadge } from './MockBadge';
 import { SidebarBody } from './Sidebar';
@@ -14,6 +15,12 @@ export function AppShell() {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  // Load the palette chunk on first use only.
+  const [paletteUsed, setPaletteUsed] = useState(false);
+  useEffect(() => {
+    if (paletteOpen) setPaletteUsed(true);
+  }, [paletteOpen]);
+  const offline = useStreamStatus((s) => s.byPath['/stream'] === 'offline' || s.byPath['/intel/stream'] === 'offline');
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -43,13 +50,20 @@ export function AppShell() {
       </Sheet>
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar onSearch={() => setPaletteOpen(true)} onMenu={() => setMenuOpen(true)} />
+        {offline && (
+          <StaleBanner className="mx-2 mt-2 md:mx-4">Live updates paused: the server stream dropped. Screens show the last data received and reconnect on their own.</StaleBanner>
+        )}
         <main id="main" className="min-h-0 flex-1 overflow-y-auto">
           <Suspense fallback={<LoadingState className="p-6" />}>
             <AnimatedOutlet />
           </Suspense>
         </main>
       </div>
-      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+      {paletteUsed && (
+        <Suspense fallback={null}>
+          <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+        </Suspense>
+      )}
       <LiveFeeds />
       <MockBadge />
     </div>

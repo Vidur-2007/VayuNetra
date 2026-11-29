@@ -16,7 +16,7 @@ export function ProvenanceChip({ p, now, className }: { p: Provenance; now?: num
       <Popover.Trigger
         data-testid="provenance-chip"
         className={cn(
-          'bg-surface-2 hover:bg-line inline-flex min-h-7 max-w-full flex-wrap items-center gap-x-1.5 rounded-[6px] px-2 py-1 text-left text-[12px] leading-4 transition-colors',
+          'bg-surface-2 hover:bg-line inline-flex min-h-11 md:min-h-7 max-w-full flex-wrap items-center gap-x-1.5 rounded-[6px] px-2 py-1 text-left text-[12px] leading-4 transition-colors',
           className,
         )}
       >

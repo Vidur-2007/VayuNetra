@@ -83,7 +83,7 @@ export function ActionTable({ actions, edits, onEdit, selected, onToggle, inPort
                   </span>
                   {a.note && (
                     <details className="mt-0.5">
-                      <summary className="text-text-2 hover:text-text inline-flex min-h-7 cursor-pointer items-center text-[12px]">Basis</summary>
+                      <summary className="text-text-2 hover:text-text inline-flex min-h-11 cursor-pointer items-center text-[12px] md:min-h-7">Basis</summary>
                       <p className="text-text-2 max-w-md text-[12px] leading-4">{a.note}</p>
                     </details>
                   )}
@@ -101,7 +101,7 @@ export function ActionTable({ actions, edits, onEdit, selected, onToggle, inPort
                   {a.lead_time_h} h
                   <span className="text-text-2 block text-[12px]">
                     {edited && (
-                      <button type="button" className="hover:text-text min-h-7 whitespace-nowrap underline-offset-2 hover:underline" onClick={() => onEdit(a.id, null)}>
+                      <button type="button" className="hover:text-text min-h-11 whitespace-nowrap md:min-h-7 underline-offset-2 hover:underline" onClick={() => onEdit(a.id, null)}>
                         Edited · reset
                       </button>
                     )}

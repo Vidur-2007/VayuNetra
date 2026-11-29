@@ -354,7 +354,7 @@ function Studio({ id }: { id: string }) {
                           aria-checked={view === v}
                           disabled={disabled}
                           onClick={() => setView(v)}
-                          className={cn('min-h-9 rounded-[5px] px-2.5 disabled:opacity-40 md:min-h-7', view === v ? 'bg-surface text-text' : 'text-text-2 hover:text-text')}
+                          className={cn('min-h-11 rounded-[5px] px-2.5 disabled:opacity-40 md:min-h-7', view === v ? 'bg-surface text-text' : 'text-text-2 hover:text-text')}
                         >
                           {v === 'manual' ? 'Manual' : `Portfolio ${v.toUpperCase()}`}
                         </button>

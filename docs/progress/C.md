@@ -23,8 +23,8 @@ Modes: copy `.env.example` to `.env.local`, then set `VITE_API_MODE=mock|hybrid|
 |---|---|---|
 | C-P0 · toolkit + scaffold | `npm run dev` shows the shell and all six routes in mock mode; build and smoke test green | **Met** (2026-11-28) |
 | C-P1 · core screens | City Map, Command Center and Forecast in mock mode with every state; screenshots at 360/768/1440 | **Met** (2026-11-29). City Map with all layers and the drawer, the recorded stream end to end in the Command Center, and the Diwali episode in Forecast, all in mock mode with every state. 54 Playwright tests green on chromium, msedge and mobile-chrome (18 tests × 3 projects) |
-| C-P2 · decisions and trust | C5–C9 | C5–C8 and the stretch tasks C10–C12 done in mock mode. **C9 blocked:** laptop 2 cannot reach laptop 1 (different networks); waiting for Cloudflare quick-tunnel URLs for A and B |
-| C-P3 · completion | Playwright suite + Impeccable pass | Not started |
+| C-P2 · decisions and trust | C5–C9 | C5–C8 and the stretch tasks C10–C12 Working in mock mode. C9 Partial: blocked on network access to laptop 1 |
+| C-P3 · completion | Playwright suite + Impeccable pass | **Met** (2026-11-29) except the hybrid run (C9). 31 tests × 3 projects = 93 green on chromium, msedge and mobile-chrome. Impeccable audit 16/20 (Good); its three P2 findings fixed (phone touch targets, lazy command palette, shell-wide stale banner) |
 
 ## Tasks
 
@@ -45,22 +45,25 @@ Modes: copy `.env.example` to `.env.local`, then set `VITE_API_MODE=mock|hybrid|
 | C6 | Approval flow | R | Working | Choose a portfolio → note → "Approve and assign" → POST /incidents/{id}/approve → Command Center. The (mock) graph resumes: the reporter runs, and on `report_ready` the Action plan panel shows the markdown (safe renderer, no HTML injection), the citations and the three alerts (en/hi/te). Approval is only offered while the incident is awaiting approval. Tested end to end |
 | C7 | Incident Command | R | Working | Board by status (Detected, Awaiting approval, Acting, Closed, Dismissed) with progress rails. Drawer: timeline of agent steps and human actions; assignments with deadlines and overdue marking; linked citizen reports with photo (or "No photo"), text in its language, status, duplicate-of and the vision label with confidence; verification card (DiD effect, 95 % CI, method, treated vs comparison ward, warnings, observed vs counterfactual band chart, provenance; titled "Verified improvement" only when the whole CI is below zero); close / reopen. Today's brief panel. PDF per incident (jsPDF) and Excel of the board (SheetJS), both lazy-loaded. Closing shows the verification card (tested in the full demo loop). Uses three additive B endpoints (assignments, reports by incident, reopen), mocked and requested in contract notes. Tests: `e2e/incidents.spec.ts` |
 | C8 | Trust & Model Centre | R | Working | In-page nav: Data sources (provider, last success, freshness min, simulated flag, licence, status; banner when a source is failing) · Models (version, evaluated-on split, computed date, metric count; placeholder models called out) · Evaluation (MAE vs CAMS and persistence per horizon as grouped bars, the model in the accent; "beats CAMS at n of m horizons"; p10–p90 coverage per horizon; RMSE, bias, anomaly and episode precision/recall, attribution top-1/top-3, agent tool-selection and citation accuracy, unnecessary calls, latency; "Not reported yet" where a metric is absent) · Limitations in plain words. All numbers from /api/trust/metrics, /api/trust/sources and /api/intel/metrics. Fixture or stub numbers are labelled placeholders, never presented as results. Blueprint grid. Tests: `e2e/trust.spec.ts` |
-| C9 | Hybrid mode against laptop 1 | R | Not built | |
+| C9 | Hybrid mode against laptop 1 | R | **Partial** | Code is ready for B's live behaviour: B's four new endpoints are called without mock fallback, `actions_override` is sent, verifier `rejected[]` is shown, the report appears when approval returns the finished run, and hybrid falls back to mocks for B only when B is unreachable. `.env.local` is prepared (git-ignored). **Not run yet:** laptop 2 (192.168.29.x) cannot reach laptop 1 (192.168.1.x), and the Cloudflare tunnel addresses have not arrived (B's message carried placeholders). Log: `docs/contract-notes/C.md` § C9 |
 | C10 | Scenario layer on map | S | Working | "Plume and scenario" layer: a downwind cone from the newest open incident, built from the wind at that point (long and narrow in steady wind, short and wide in calm air), filled with the PM2.5 band at the source. "Baseline / With actions" switch: with actions draws the latest portfolio's smaller, lower-band cone over the dashed baseline. Labelled as a display estimate, not a dispersion model. Tested |
 | C11 | Exposure overlays, hotspot movement, replay controls | S | Working | Population overlay (neutral steps, never AQI colours); 500 m buffers around every school and hospital (canvas renderer). Hotspot snapshots per replay hour with a slider and a dotted path. Replay controls on the top-bar indicator (episode, start/restart, +1 h, play/pause every 4 s, stop) on every screen. Fixes found here: Leaflet panes were covering popovers (map now isolated), and the phone layer panel was clipped by the map edge (now scrolls inside it). Tested |
 | C12 | hi/te labels | S | Working | English / हिंदी / తెలుగు switch in the sidebar (and the phone menu); the choice persists and sets `<html lang>`, so the Noto Devanagari and Telugu faces and their +1/+2 px body sizes apply (§12.4). Translated: navigation, top bar, sign-in, command palette, the six page titles and descriptions, and the main actions (approve findings, issue advisory, run optimiser, approve and assign, close/reopen, exports, open incident). Data, board columns and detailed panels stay English. Translations were written for this build and **need a native-speaker review**. Fixed on the way: `:lang()` font sizes were overriding every size utility. Tested |
 
 ## Completion checklist (spec)
 
-- [ ] Six screens complete with loading, empty, error+retry, stale and success states
-- [ ] Demo path from master §13 (authority part) works in mock mode and in hybrid mode against laptop 1
-- [ ] Agent steps animate only on SSE events
-- [ ] Contribution shown only as ranges; every number has unit, age and origin badge
-- [ ] Nothing in master §12.9 avoid list present (Impeccable pass done)
-- [ ] Playwright green on chromium, msedge, mobile-chrome
-- [ ] `docs/progress/C.md` final
+- [x] Six screens complete with loading, empty, error+retry, stale and success states. Each is tested with the mock switches; a shell-wide banner covers a dropped live stream on every screen
+- [ ] Demo path from master §13 (authority part) works in mock mode **and in hybrid mode against laptop 1**. Mock: done and tested end to end (`e2e/incidents.spec.ts` demo loop, `e2e/map-extras.spec.ts`). Hybrid: not run, laptop 1 unreachable (see C9)
+- [x] Agent steps animate only on SSE events. The graph is a pure function of received steps; the test checks at every sample that no node or edge changed at a seq beyond what arrived
+- [x] Contribution shown only as ranges (RangeBar everywhere, no pie or single percentage); every measured or modelled number has its unit, age and origin badge. Planning numbers (costs, effects, portfolio estimates) are labelled assumptions instead
+- [x] Nothing in master §12.9 avoid list present (Impeccable pass done: the one advisory is the §12.6 blueprint grid)
+- [x] Playwright green on chromium, msedge, mobile-chrome (93/93)
+- [x] `docs/progress/C.md` final, except C9's hybrid run
+
+**Known follow-ups:** run C9 once tunnel URLs arrive; native-speaker review of the hi/te strings; A to fill `Ward.population`.
 
 ## Design process notes
 
 - The Taste skill is loaded for design judgement. Its finish gate (`gate.mjs`) is built for marketing pages (hero, one section per screen) and does not fit app screens, so it is not run here. Its applicable rules are applied: one system, visible hover and press feedback, equal edges, 44 px tap targets, contrast, focus rings, no tilt and no looping decoration. Master §12 wins where they differ.
+- Impeccable audit (2026-11-29): 16/20. P2 fixed: 44 px touch targets on phones, lazy command palette, stale banner in the shell. Kept by design: the blueprint grid (§12.6), hex colours in Leaflet SVG attributes (CSS variables don't reach them), instant transitions under reduced motion.
 - Leaflet on touch devices answers real taps; e2e tests use `tap()` on mobile (`e2e/helpers.ts`).

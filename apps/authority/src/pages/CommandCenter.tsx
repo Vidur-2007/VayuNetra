@@ -184,7 +184,7 @@ export default function CommandCenter() {
                 </span>
               </div>
               {filter && (
-                <button type="button" onClick={() => setFilter(null)} className="bg-surface-2 hover:bg-line mt-2 inline-flex min-h-8 items-center gap-1.5 rounded-[6px] px-2 text-[13px]">
+                <button type="button" onClick={() => setFilter(null)} className="bg-surface-2 hover:bg-line mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-[6px] px-2 text-[13px] md:min-h-8">
                   {LABEL.get(filter)} only <X className="size-3.5" aria-label="Show all agents" />
                 </button>
               )}

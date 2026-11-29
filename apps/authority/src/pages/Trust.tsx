@@ -93,7 +93,7 @@ export default function Trust() {
       <PageHeader title={t('page.trust')} description={t('page.trust_desc')} />
       <nav aria-label="On this page" className="mb-4 flex flex-wrap gap-2 text-[14px]">
         {SECTIONS.map(([id, label]) => (
-          <a key={id} href={`#${id}`} className="bg-surface hover:bg-surface-2 inline-flex min-h-10 items-center rounded-[6px] px-3 md:min-h-8">
+          <a key={id} href={`#${id}`} className="bg-surface hover:bg-surface-2 inline-flex min-h-11 items-center rounded-[6px] px-3 md:min-h-8">
             {label}
           </a>
         ))}

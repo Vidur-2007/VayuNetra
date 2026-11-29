@@ -282,7 +282,7 @@ export default function CityMap() {
                 disabled={m === 'actions' && !plume.hasActions}
                 title={m === 'actions' && !plume.hasActions ? 'Run the optimiser in Mitigation Studio first' : undefined}
                 onClick={() => setScenarioMode(m)}
-                className={cn('min-h-10 rounded-[5px] px-3 disabled:opacity-40 md:min-h-8', (plume.hasActions ? scenarioMode : 'baseline') === m ? 'bg-surface-2 text-text' : 'text-text-2 hover:text-text')}
+                className={cn('min-h-11 rounded-[5px] px-3 disabled:opacity-40 md:min-h-8', (plume.hasActions ? scenarioMode : 'baseline') === m ? 'bg-surface-2 text-text' : 'text-text-2 hover:text-text')}
               >
                 {m === 'baseline' ? 'Baseline' : 'With actions'}
               </button>

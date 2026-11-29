@@ -72,7 +72,7 @@ function JsonToggles({ input, output }: { input: unknown; output: unknown }) {
             type="button"
             aria-expanded={open === k}
             onClick={() => setOpen((o) => (o === k ? null : k))}
-            className={cn('text-text-2 hover:text-text hover:bg-surface-2 min-h-7 rounded-[6px] px-1.5 text-[12px]', open === k && 'bg-surface-2 text-text')}
+            className={cn('text-text-2 hover:text-text hover:bg-surface-2 min-h-11 rounded-[6px] px-2 text-[12px] md:min-h-7 md:px-1.5', open === k && 'bg-surface-2 text-text')}
           >
             {k === 'input' ? 'Input' : 'Output'} {open === k ? '▴' : '▾'}
           </button>
@@ -163,7 +163,7 @@ export function StepFeed({ steps, filter, evidence, onEvidence }: Props) {
                           key={id}
                           type="button"
                           onClick={() => onEvidence(id)}
-                          className="bg-bg hover:bg-line min-h-7 rounded-[6px] px-2 text-left text-[12px] transition-colors"
+                          className="bg-bg hover:bg-line min-h-11 rounded-[6px] px-2 text-left text-[12px] transition-colors md:min-h-7"
                           title={ev?.summary}
                         >
                           <span className="tabular">{id}</span>

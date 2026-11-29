@@ -51,7 +51,7 @@ export function ReplayControls() {
         <button
           type="button"
           data-testid="replay-indicator"
-          className="bg-surface-2 text-text hover:bg-line inline-flex h-9 items-center gap-1.5 rounded-[6px] px-2.5 text-[13px] whitespace-nowrap md:h-8"
+          className="bg-surface-2 text-text hover:bg-line inline-flex h-11 items-center gap-1.5 rounded-[6px] px-2.5 text-[13px] whitespace-nowrap md:h-8"
           aria-label={active ? `${t('shell.replay')} ${humanize(data?.episode_id ?? '')}, open replay controls` : 'Open replay controls'}
         >
           <span aria-hidden>⟲</span>
